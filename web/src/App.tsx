@@ -135,8 +135,11 @@ export function App() {
       if ((e as Error)?.name === 'AbortError') return;
       console.error('[search] failed', e);
       setRaw(null);
+      // Input-validation errors (RangeError) are fully explained by the message; no raw detail for them.
       setDetail(
-        e instanceof MotisError
+        e instanceof RangeError
+          ? ''
+          : e instanceof MotisError
           ? `${e.msg.key}: ${String(e.msg.params['error'] ?? e.msg.params['detail'] ?? '')}`
           : e instanceof Error
             ? `${e.name}: ${e.message}`
@@ -264,7 +267,7 @@ export function App() {
         <section id="results" class="results" aria-live="polite">
           {error && (
             <p class="error" role="alert">
-              {t[error]} <small class="muted">({detail})</small>
+              {t[error]} {detail && <small class="muted">({detail})</small>}
             </p>
           )}
           {!raw ? (

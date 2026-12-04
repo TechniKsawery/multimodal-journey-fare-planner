@@ -117,6 +117,8 @@
   "fromApi": "le service a renvoyé {n}",
   "budgetLeft": "Requêtes d’itinéraires restantes aujourd’hui : {n}",
   "partialCover": "Prix pour seulement {n} tronçon(s) sur {m}",
+  "partialFrom": "au moins {p}",
+  "noteOnlyPl": "Les notes de calcul de ce prix ne sont disponibles qu’en polonais.",
   "deutschlandticket": "J’ai un Deutschlandticket",
   "chipDt": "Deutschlandticket",
   "yes": "Oui",

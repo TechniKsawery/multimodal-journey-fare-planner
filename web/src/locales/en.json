@@ -117,6 +117,8 @@
   "fromApi": "service returned {n}",
   "budgetLeft": "Route requests left today: {n}",
   "partialCover": "Price for only {n} of {m} legs",
+  "partialFrom": "at least {p}",
+  "noteOnlyPl": "Calculation notes for this price are available in Polish only.",
   "deutschlandticket": "I have a Deutschlandticket",
   "chipDt": "Deutschlandticket",
   "yes": "Yes",

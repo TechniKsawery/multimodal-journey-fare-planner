@@ -59,7 +59,7 @@ const STRING_KEYS = [
   'tag_safest', 'tab_all', 'tab_fastest', 'tab_cheapest', 'tab_safest', 'filter_confirmed_only', 'filter_no_results',
   'sort', 'sort_price', 'sort_time', 'official', 'ceiling', 'estimate', 'unconfirmed',
   'official_hint', 'ceiling_hint', 'estimate_hint', 'unconfirmed_hint', 'partial', 'details', 'hide', 'source',
-  'verified', 'buy', 'tight', 'minutes', 'instead', 'warnTitle', 'warnText', 'theme', 'themeAuto',
+  'verified', 'noteOnlyPl', 'buy', 'tight', 'minutes', 'instead', 'warnTitle', 'warnText', 'theme', 'themeAuto',
   'themeLight', 'themeDark', 'lang', 'skip', 'empty', 'mode_rail', 'mode_bus', 'mode_flight',
   'mode_walk', 'mode_local', 'time', 'searching', 'placePlaceholder', 'noPlaces', 'geocodeBudget',
   'geocodeDown', 'noResults', 'errBudget', 'errBusy', 'errNetwork', 'errGeneric', 'errPlace',
@@ -77,6 +77,7 @@ export type Dict = Record<StringKey, string> & {
   fromApi: (n: number) => string;
   budgetLeft: (n: number) => string;
   partialCover: (n: number, m: number) => string;
+  partialFrom: (p: string) => string;
   otherDayLabel: (date: string, offset: number) => string;
   attrCardBest: (card: string, variant: string, price: string, saving: string) => string;
   attrUnverifiedN: (n: number) => string;
@@ -94,6 +95,8 @@ function build(lang: Lang): Dict {
     fromApi: (n) => fill(r.fromApi, { n }),
     budgetLeft: (n) => fill(r.budgetLeft, { n }),
     partialCover: (n, m) => fill(r.partialCover, { n, m }),
+    partialFrom: (p) => fill(r.partialFrom, { p }),
+
     attrCardBest: (card, variant, price, saving) => fill(r.attrCardBest, { card, variant, price, saving }),
     attrUnverifiedN: (n) => fill(r.attrUnverifiedN, { n }),
     bcTip: (name, card, without, withCard, n, saving) => fill(r.bcTip, { name, card, without, with: withCard, n, saving }),
