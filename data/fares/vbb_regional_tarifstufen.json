@@ -129,5 +129,20 @@
     "status": "odczytane z oficjalnej broszury VBB (tekst dostarczony przez właściciela projektu), 2026-11-21",
     "data": "2026-11-21",
     "url": "https://www.bvg.de/dam/jcr:1ac8cf94-6ad4-4c2e-80bf-038ecfae48d6/vbb-tarifbroschuere.pdf"
-  }
+  },
+  "relacje_zweryfikowane": [
+    {
+      "relacja": "Berlin Hbf -> Frankfurt (Oder) Bhf (S3+RE1, RE1, RE20+RB36 itd.)",
+      "tarifstufe": "R6",
+      "opis_w_zrodle": "Regionaltarif über 55 bis 65 km: Einzelfahrausweis",
+      "normalny": 13.9,
+      "ulgowy": 10.5,
+      "ulgowy_uwaga": "ulgowy (R6E) wzięty z tabeli 2.1 broszury VBB, nie odczytany osobno z wyszukiwarki",
+      "typ_ceny": "oficjalna_taryfa",
+      "price_verified": true,
+      "data_weryfikacji": "2026-12-04",
+      "zrodlo": "wyszukiwarka połączeń VBB (fahrinfo.vbb.de), wyszukanie Berlin Hbf -> Frankfurt (Oder) Bhf na piątek 2026-12-04, cena 13,90 EUR dla wszystkich pięciu pokazanych połączeń; stopień z okna szczegółów trasy",
+      "zrodlo_url": "https://fahrinfo.vbb.de/"
+    }
+  ]
 }
