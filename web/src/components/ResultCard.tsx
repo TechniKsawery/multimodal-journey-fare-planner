@@ -96,6 +96,20 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
         </div>
       </div>
 
+      {it.bahncardTip && (
+        <p class="note bc-tip">
+          💡{' '}
+          {t.bcTip(
+            it.bahncardTip.name,
+            fmtMoney(it.bahncardTip.cardPrice, it.bahncardTip.currency, lang),
+            fmtMoney(it.bahncardTip.without, it.bahncardTip.currency, lang),
+            fmtMoney(it.bahncardTip.withCard, it.bahncardTip.currency, lang),
+            it.bahncardTip.journeysPerYear,
+            fmtMoney(it.bahncardTip.savingYear, it.bahncardTip.currency, lang),
+          )}
+        </p>
+      )}
+
       <button
         class="toggle"
         aria-expanded={open}

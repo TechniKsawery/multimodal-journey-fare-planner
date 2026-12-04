@@ -156,5 +156,6 @@
   "cit_poza_UE": "Spoza UE",
   "eligibilityTitle": "Czy ulgi przysługują",
   "citizenshipHint": "Wpływa tylko na ostrzeżenia o uznawaniu ulg, nie na ceny.",
-  "flightsNote": "Loty nie są obsługiwane: szukamy tylko pociągów, autobusów i transportu miejskiego."
+  "flightsNote": "Loty nie są obsługiwane: szukamy tylko pociągów, autobusów i transportu miejskiego.",
+  "bcTip": "Tip: {name} (karta {card}/rok) może się opłacać. Bilet DB na tej trasie: ok. {with} zamiast {without} (szacunek, górna granica Flexpreis). Przy {n} podróżach/rok oszczędzisz ok. {saving}/rok po odjęciu ceny karty."
 }

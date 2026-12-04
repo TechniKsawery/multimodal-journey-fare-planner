@@ -52,6 +52,8 @@ export interface Itinerary {
   arriveDayOffset?: number;
   /** Set when the connection is NOT on the requested day (shown only when nothing runs that day). */
   otherDay?: { date: string; offset: number };
+  /** BahnCard worth buying for the DB part of this connection (estimate: Flexpreis upper bound, assumed trips a year). */
+  bahncardTip?: { name: string; cardPrice: number; without: number; withCard: number; currency: string; journeysPerYear: number; savingYear: number };
 }
 
 export interface Profile {
