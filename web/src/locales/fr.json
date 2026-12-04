@@ -4,6 +4,7 @@
   "footerAttr": "Données d’itinéraires : Transitous · Données cartographiques © contributeurs d’OpenStreetMap (ODbL) · Projet libre, gratuit et non commercial, sans lien avec aucun transporteur.",
   "footerLive": "Essayer la recherche d’itinéraires en direct (Transitous, sans prix)",
   "footerSources": "Sources des données",
+  "footerContact": "Contact et signalement de bugs (GitHub Issues)",
   "from": "De",
   "to": "À",
   "date": "Date",

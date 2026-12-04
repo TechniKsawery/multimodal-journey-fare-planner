@@ -17,6 +17,9 @@ describe('i18n', () => {
           expect(ph(RAW[l][k]), `${l}.${k}`).toBe(ph(RAW.en[k]));
       }
   });
+  it('footer has a contact link text in every language', () => {
+    for (const l of LANGS) expect(dict[l].footerContact, l).toContain('GitHub Issues');
+  });
   it('plural forms resolve in all languages', () => {
     for (const l of LANGS)
       for (const n of [0, 1, 2, 5, 22]) {

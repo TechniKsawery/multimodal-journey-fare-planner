@@ -377,6 +377,10 @@ export function App() {
           <a href="transitous-proto.html">{t.footerLive}</a> ·{' '}
           <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/blob/main/DATA_SOURCES.md" rel="noopener noreferrer">
             {t.footerSources}
+          </a>{' '}
+          ·{' '}
+          <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/issues" rel="noopener noreferrer">
+            {t.footerContact}
           </a>
         </p>
       </footer>

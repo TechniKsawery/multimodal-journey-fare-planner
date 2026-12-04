@@ -4,6 +4,7 @@
   "footerAttr": "Route data: Transitous · Map data © OpenStreetMap contributors (ODbL) · Free, non-commercial open-source project, not affiliated with any carrier.",
   "footerLive": "Try live route search (Transitous, no prices)",
   "footerSources": "Data sources",
+  "footerContact": "Contact and bug reports (GitHub Issues)",
   "from": "From",
   "to": "To",
   "date": "Date",
