@@ -812,10 +812,27 @@ def test_db_bahncard_mnozniki_przy_cenie_krajowej():
     from fares import db
 
     base = db.estimate(_db_segment()).amount
-    assert base == 97
-    assert db.estimate(_db_segment("25")).amount == round(97 * 0.75, 2)
-    assert db.estimate(_db_segment("50")).amount == 48.5
+    assert base == 82
+    assert db.estimate(_db_segment("25")).amount == round(82 * 0.75, 2)
+    assert db.estimate(_db_segment("50")).amount == 41.0
     assert db.estimate(_db_segment("100")).amount == 0.0
+
+
+def test_db_pasmo_200_300_km_zgodne_z_realnymi_cenami_bahn_de():
+    """Realne Flexpreis 2. kl. z bahn.de (odczyt 2026-12-04): 72,00-93,40 EUR dla tras ~200-290 km."""
+    import json
+    from pathlib import Path
+
+    from fares import db
+
+    probki = json.loads((Path(__file__).resolve().parents[1] / "data/fares/db_flexpreis.json").read_text(encoding="utf-8"))["probki"]
+    realne = [p for p in probki if "cena_flexpreis_eur" in p and 200 < p["km_przyblizone"] <= 300]
+    assert len(realne) >= 3
+    ceny = [p["cena_flexpreis_eur"] for p in realne]
+    # Pasmo jest średnią z próbki: mieści się w zakresie realnych cen i nie jest zawyżone (poprzednio 97).
+    assert min(ceny) <= db.flexpreis_upper_bound(250) <= max(ceny)
+    # Rozrzut pasma wobec każdej próbki nie przekracza 12 EUR (granica niepewności opisana w danych).
+    assert all(abs(db.flexpreis_upper_bound(p["km_przyblizone"]) - p["cena_flexpreis_eur"]) <= 12 for p in realne)
 
 
 def test_db_bahncard_100_potwierdzony_oficjalnie():

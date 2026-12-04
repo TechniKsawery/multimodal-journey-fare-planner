@@ -35,7 +35,7 @@ BahnCard 100 w pociągach DB Fernverkehr daje 0 EUR potwierdzone źródłem (cyt
 
 | Przewoźnik / relacja | Dziś | Źródło do zweryfikowania |
 |---|---|---|
-| DB Fernverkehr (ICE/IC) w DE | model Flexpreis (regresja), zawsze „szacunek" | ceny DB są dynamiczne, bahn.de blokuje boty; potrzebna decyzja: pokazywać „od–do" zamiast kwoty albo zostawić niepotwierdzone |
+| DB Fernverkehr (ICE/IC) w DE | model Flexpreis (regresja), zawsze „szacunek" | ceny DB są dynamiczne, bahn.de blokuje boty; potrzebna decyzja: pokazywać „od–do" zamiast kwoty albo zostawić niepotwierdzone. Od 2026-12-04 pasmo 200–300 km skorygowane (97 → 82 EUR) wg 4 realnych cen z bahn.de; pozostałe pasma bez korekty, brak próbek |
 | PKP IC EC/EIC/EIP krajowe | pasma TLK/IC jako szacunek | cennik PKP IC per relacja (intercity.pl) |
 | PKP IC / DB Warszawa–Berlin i inne PL–DE | kategoria wg linii prostej, szacunek | oferty „Bilet międzynarodowy" / SPI PL–DE na intercity.pl i bahn.de, per relacja |
 | DB Regio, ODEG, metronom, trilex, Die Länderbahn poza NRW i obszarami miast | brak (0 EUR tylko dla posiadacza Deutschlandticket/BahnCard 100, patrz niżej) | taryfy landów: VBB (Berlin-Brandenburg), VVO/Sachsentarif, Niedersachsentarif/HVV-Umland |
