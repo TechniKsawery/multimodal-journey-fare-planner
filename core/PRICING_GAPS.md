@@ -35,7 +35,7 @@ BahnCard 100 w pociągach DB Fernverkehr daje 0 EUR potwierdzone źródłem (cyt
 
 | Przewoźnik / relacja | Dziś | Źródło do zweryfikowania |
 |---|---|---|
-| DB Fernverkehr (ICE/IC) w DE | model Flexpreis (regresja), zawsze „szacunek" | ceny DB są dynamiczne, bahn.de blokuje boty; potrzebna decyzja: pokazywać „od–do" zamiast kwoty albo zostawić niepotwierdzone |
+| DB Fernverkehr (ICE/IC) w DE | model Flexpreis (regresja), zawsze „szacunek" | ceny DB są dynamiczne, bahn.de blokuje boty; potrzebna decyzja: pokazywać „od–do" zamiast kwoty albo zostawić niepotwierdzone. Od 2026-12-04 pasmo 200–300 km skorygowane (97 → 82 EUR) wg 4 realnych cen z bahn.de; pozostałe pasma bez korekty, brak próbek |
 | PKP IC EC/EIC/EIP krajowe | pasma TLK/IC jako szacunek | cennik PKP IC per relacja (intercity.pl) |
 | PKP IC / DB Warszawa–Berlin i inne PL–DE | kategoria wg linii prostej, szacunek | oferty „Bilet międzynarodowy" / SPI PL–DE na intercity.pl i bahn.de, per relacja |
 | DB Fernverkehr: pasmo 200–300 km = 97 EUR (np. Hamburg→Münster) | wartość z regresji 46 + 0,17 EUR/km (`data/fares/db_flexpreis.json`), zgodna z kodem, ale ponad jedyną próbką w tym paśmie (Berlin–Hamburg 285 km: 80–90 EUR). Wynik bety 2026-12-04: wygląda na zawyżony | nie zmieniano bez źródła; potrzebna próbka cen Flexpreis dla relacji 200–300 km (np. Hamburg–Münster, Hannover–Köln) z datą, albo decyzja o widełkach „od–do" |
