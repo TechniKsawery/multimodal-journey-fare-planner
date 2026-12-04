@@ -300,3 +300,10 @@ legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; padding: 0;
 .tag-other { background: var(--warn-bg, #fff3cd); color: var(--warn-fg, #5c4400); }
 .extras { margin-top: 0.75rem; } .extras > summary { cursor: pointer; font-weight: 600; } .extras label { display: block; margin-top: 0.5rem; } .extras .check { display: flex; }
 .day-offset { font-size: 0.7em; font-weight: 700; color: var(--warn, var(--muted)); }
+
+
+/* attractions and city cards */
+.attractions { margin-top: 1rem; }
+.attractions h2 { margin: 0; font-size: 1.05rem; }
+.attr-list { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .75rem; }
+.attr-list li { padding-bottom: .5rem; border-bottom: 1px solid var(--border, rgba(128,128,128,.25)); }
