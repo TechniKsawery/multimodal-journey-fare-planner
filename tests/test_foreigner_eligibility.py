@@ -30,7 +30,7 @@ def test_pkp_ulga_studencka_ue_ostrzega_o_karcie_pobytu():
     )
     warnings = warnings_for(profile)
     assert len(warnings) == 1
-    assert "karty pobytu" in warnings[0]
+    assert "stałego pobytu" in warnings[0]
 
 
 def test_krakow_ulgowy_ostrzega_o_isic():

@@ -388,7 +388,7 @@ def test_ostrzezenia_dla_cudzoziemcow_pokrywaja_wszystkie_klucze_foreign():
     msgs = _all_foreigner_warnings()
     assert all(isinstance(m, Msg) for m in msgs)
     assert {m.key for m in msgs} == {k for k in PL if k.startswith("foreign.")}
-    assert any("karty pobytu" in m for m in msgs) and any(
+    assert any("stałego pobytu" in m for m in msgs) and any(
         "spoza UE" in m for m in msgs
     )  # polski bez zmian
 

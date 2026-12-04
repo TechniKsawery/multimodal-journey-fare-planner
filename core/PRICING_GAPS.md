@@ -49,3 +49,7 @@ BahnCard 100 w pociągach DB Fernverkehr daje 0 EUR potwierdzone źródłem (cyt
 | FlixTrain, RegioJet, BlaBlaBus | brak | strony przewoźników; ceny dynamiczne |
 | Transport miejski poza 5 miastami PL i 4 miastami DE (np. Drezno, Lipsk, Hanower, Frankfurt, Stuttgart, Katowice, Łódź MPK, Szczecin, Gdańsk) | ryczałt 4 zł (niepotwierdzony) albo brak | taryfy VVO, MDV, GVH, RMV, VVS, KZK GOP, MPK Łódź, ZDiTM, ZTM Gdańsk |
 | Loty | poza zakresem (Travelpayouts to API afiliacyjne) | decyzja z planu: bez cen lotów na żywo |
+
+
+## PKP IC: Karta Polaka (odnotowane 2026-12-04, nie wdrożone)
+Tabele_ulg_ustawowych_03-01-2025.pdf, poz. 21: posiadacze ważnej Karty Polaka mają ulgę 37% tylko na bilety jednorazowe (TLK/IC/EIC/EIP, osob./posp.), bez biletów miesięcznych. Brak pola w profilu; wymaga decyzji Ksaviego.
