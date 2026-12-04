@@ -152,5 +152,6 @@
   "cit_poza_UE": "Fuera de la UE",
   "eligibilityTitle": "¿Te corresponden los descuentos?",
   "citizenshipHint": "Solo influye en los avisos de reconocimiento, nunca en los precios.",
-  "flightsNote": "No se admiten vuelos: solo buscamos trenes, autobuses y transporte urbano."
+  "flightsNote": "No se admiten vuelos: solo buscamos trenes, autobuses y transporte urbano.",
+  "bcTip": "Consejo: {name} ({card}/año) puede compensar. El billete DB en esta ruta: unos {with} en lugar de {without} (estimación, límite superior Flexpreis). Con {n} viajes al año ahorrarías unos {saving} al año tras descontar el precio de la tarjeta."
 }

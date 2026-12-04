@@ -152,5 +152,6 @@
   "cit_poza_UE": "Outside the EU",
   "eligibilityTitle": "Do the discounts apply to you",
   "citizenshipHint": "Only affects eligibility warnings, never prices.",
-  "flightsNote": "Flights are not supported: we only search trains, buses and local transport."
+  "flightsNote": "Flights are not supported: we only search trains, buses and local transport.",
+  "bcTip": "Tip: {name} ({card}/year) may pay off. The DB ticket on this route: about {with} instead of {without} (estimate, Flexpreis upper bound). With {n} trips a year you would save about {saving} a year after the card price."
 }

@@ -152,5 +152,6 @@
   "cit_poza_UE": "Hors UE",
   "eligibilityTitle": "Les réductions s'appliquent-elles à toi ?",
   "citizenshipHint": "N'influence que les avertissements de reconnaissance, jamais les prix.",
-  "flightsNote": "Les vols ne sont pas pris en charge : nous cherchons uniquement des trains, des bus et les transports locaux."
+  "flightsNote": "Les vols ne sont pas pris en charge : nous cherchons uniquement des trains, des bus et les transports locaux.",
+  "bcTip": "Astuce : la {name} ({card}/an) peut être rentable. Le billet DB sur ce trajet : environ {with} au lieu de {without} (estimation, plafond Flexpreis). Avec {n} voyages par an, vous économiseriez environ {saving} par an, prix de la carte déduit."
 }
