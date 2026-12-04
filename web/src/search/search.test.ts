@@ -195,3 +195,23 @@ describe('eligibility warnings', () => {
     expect(keys).not.toContain('foreign.krakow');
   });
 });
+
+describe("BahnCard tip on the result card", () => {
+  it("suggests a card for a DB leg (values straight from core/cards.ts, trips a year assumed)", () => {
+    const [r] = buildResults([iceDomestic], none);
+    expect(r.bahncardTip).toBeDefined();
+    const tip = r.bahncardTip!;
+    expect(tip.name).toBe("BahnCard 25");
+    expect(tip.currency).toBe("EUR");
+    expect(tip.journeysPerYear).toBe(2);
+    expect(tip.withCard).toBeLessThan(tip.without);
+    expect(tip.savingYear).toBeGreaterThan(0);
+  });
+  it("shows no tip when the user already owns BahnCard 50 or a BahnCard 100", () => {
+    expect(buildResults([iceDomestic], { ...none, bahncard: "50" })[0].bahncardTip).toBeUndefined();
+    expect(buildResults([iceDomestic], { ...none, bahncard: "100" })[0].bahncardTip).toBeUndefined();
+  });
+  it("shows no tip for a connection without a DB Fernverkehr leg", () => {
+    expect(buildResults([icDomestic], none)[0].bahncardTip).toBeUndefined();
+  });
+});
