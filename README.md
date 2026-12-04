@@ -135,6 +135,38 @@ An end-to-end clean-machine verification was completed on 2026-11-12 on Windows/
 
 The migration plan (free PWA + APK, routing via the public Transitous API) is tracked in the pull requests.
 
+## Project status
+
+_Last README update: 2026-12-04._
+
+**Where we stopped.** The routing/pricing core has been ported from Python to TypeScript (`core/`), and the beta web app (`web/`, a PWA in six languages) searches journeys live through the public [Transitous](https://transitous.org/) API and prices them from `core/` using the curated tables in `data/`. A beta build is published at <https://techniksawery.github.io/multimodal-journey-fare-planner/>. The Python implementation is kept as a reference and test oracle. Still open: the Android build is an unsigned Capacitor shell (no store release), live behaviour against Transitous from a browser/Capacitor is verified manually, flights have no live prices, and the known fare gaps are listed in [`core/PRICING_GAPS.md`](core/PRICING_GAPS.md).
+
+**Data dates.**
+
+- Timetables: the web app does not ship feeds; it queries Transitous live. For the local Python/MOTIS pipeline, GTFS/OSM are downloaded on demand and not committed (see [`DATA_SOURCES.md`](DATA_SOURCES.md)); the last clean-machine run was 2026-11-12.
+- Fare tables (`data/fares/*.json`) carry per-record `data_weryfikacji` / `price_verified` / `zrodlo_url`. Latest verification dates per group (from the repository data, 2026-12-04):
+
+| Group | Latest recorded date |
+|---|---|
+| Deutschlandticket, Trilex, VBB (Anschlusstarif PL, Brandenburg cities), VVO | 2026-11-20 |
+| PKP Intercity, VBB regional bands, KD Dresden promotion | 2026-11-21 |
+| ZTM Lublin | 2026-11-03 (price_verified: true) |
+| BVG, MPK Kraków, ZTM Warszawa, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 to 2026-10-15 |
+| HVV, MVV, VRS, MPK Wrocław | 2026-10-07 to 2026-10-11 |
+| DB Flexpreis, BahnCard, FlixBus, PKP SPI PL–DE, PolRegio, SKM Trójmiasto, ZVON and others | no verification date recorded: treat as estimates |
+
+A recorded date means the number was checked against a cited source on that day, not that it is still current; most dynamic fares (Sparpreis, FlixBus, some IC) are estimates by nature.
+
+## Attribution
+
+- Journey data: [Transitous](https://transitous.org/) (public routing API; its sources are listed at <https://transitous.org/sources/>).
+- Map and place data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+- Timetable licences per feed: see [`DATA_SOURCES.md`](DATA_SOURCES.md). The same notice is shown in the app footer.
+
+## Use of AI
+
+AI tools (Anthropic's Claude and Google's Gemini) were used openly and substantially for code, tests, translations and research. The German, Spanish, French and Dutch UI translations were machine-written and are **not yet reviewed by native speakers**; corrections are welcome. AI-produced research and prices are treated as unverified until checked against a primary source.
+
 ## Legal and licensing notes
 
 - This is an independent project and is not affiliated with PKP Intercity, Deutsche Bahn, FlixBus, VRR, HVV, MVV, VRS, ZTM or any attraction operator.
