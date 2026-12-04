@@ -150,5 +150,22 @@
   "cit_poza_UE": "Outside the EU",
   "eligibilityTitle": "Do the discounts apply to you",
   "citizenshipHint": "Only affects eligibility warnings, never prices.",
-  "flightsNote": "Flights are not supported: we only search trains, buses and local transport."
+  "flightsNote": "Flights are not supported: we only search trains, buses and local transport.",
+  "attrTitle": "Attractions and city cards",
+  "attrHint": "Tick what you want to see and we show the best city card. Prices come from operators' price lists, with a link and the check date.",
+  "attrFrom": "from",
+  "attrPriceVerified": "price confirmed at source",
+  "attrPriceUnverified": "price not confirmed",
+  "attrCardsTitle": "City cards",
+  "attrPickHint": "Tick attractions to compare with a card.",
+  "attrCardBest": "{card} ({variant}) pays off: card {price}, you save about {saving} in total.",
+  "attrNoCard": "No card pays off for the selected attractions.",
+  "attrCardPriceUnverified": "card price not confirmed",
+  "attrUnverifiedN": "For {n} of the selected attractions we have no confirmed card discount, counted as 0%.",
+  "attrNoTransit": "The comparison does not include local transport costs.",
+  "cat_sport": "Sport and stadiums",
+  "cat_turystyka_kultura": "Sights and heritage",
+  "cat_rozrywka": "Entertainment and viewpoints",
+  "cat_gastronomia": "Food",
+  "cat_natura": "Nature and parks"
 }

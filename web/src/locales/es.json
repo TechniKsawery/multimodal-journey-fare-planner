@@ -150,5 +150,22 @@
   "cit_poza_UE": "Fuera de la UE",
   "eligibilityTitle": "¿Te corresponden los descuentos?",
   "citizenshipHint": "Solo influye en los avisos de reconocimiento, nunca en los precios.",
-  "flightsNote": "No se admiten vuelos: solo buscamos trenes, autobuses y transporte urbano."
+  "flightsNote": "No se admiten vuelos: solo buscamos trenes, autobuses y transporte urbano.",
+  "attrTitle": "Atracciones y tarjetas urbanas",
+  "attrHint": "Marca lo que quieres ver y mostramos la mejor tarjeta urbana. Precios de las tarifas de los operadores, con enlace y fecha de comprobación.",
+  "attrFrom": "desde",
+  "attrPriceVerified": "precio confirmado en la fuente",
+  "attrPriceUnverified": "precio sin confirmar",
+  "attrCardsTitle": "Tarjetas urbanas",
+  "attrPickHint": "Marca atracciones para compararlas con una tarjeta.",
+  "attrCardBest": "{card} ({variant}) compensa: tarjeta {price}, ahorras unos {saving} en total.",
+  "attrNoCard": "Para las atracciones elegidas ninguna tarjeta compensa.",
+  "attrCardPriceUnverified": "precio de la tarjeta sin confirmar",
+  "attrUnverifiedN": "Para {n} de las atracciones elegidas no tenemos descuento confirmado de la tarjeta; se cuenta como 0 %.",
+  "attrNoTransit": "La comparación no incluye el coste del transporte local.",
+  "cat_sport": "Deporte y estadios",
+  "cat_turystyka_kultura": "Turismo y monumentos",
+  "cat_rozrywka": "Ocio y miradores",
+  "cat_gastronomia": "Gastronomía",
+  "cat_natura": "Naturaleza y parques"
 }

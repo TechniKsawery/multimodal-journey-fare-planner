@@ -150,5 +150,22 @@
   "cit_poza_UE": "Außerhalb der EU",
   "eligibilityTitle": "Gelten die Ermäßigungen für dich",
   "citizenshipHint": "Beeinflusst nur die Hinweise zur Anerkennung, nie die Preise.",
-  "flightsNote": "Flüge werden nicht unterstützt: Wir suchen nur Züge, Busse und den Nahverkehr."
+  "flightsNote": "Flüge werden nicht unterstützt: Wir suchen nur Züge, Busse und den Nahverkehr.",
+  "attrTitle": "Attraktionen und Citycards",
+  "attrHint": "Wähle aus, was du sehen willst, und wir zeigen die beste Citycard. Preise aus den Preislisten der Betreiber, mit Link und Prüfdatum.",
+  "attrFrom": "ab",
+  "attrPriceVerified": "Preis an der Quelle bestätigt",
+  "attrPriceUnverified": "Preis nicht bestätigt",
+  "attrCardsTitle": "Citycards",
+  "attrPickHint": "Attraktionen anhaken, um sie mit einer Karte zu vergleichen.",
+  "attrCardBest": "{card} ({variant}) lohnt sich: Karte {price}, du sparst insgesamt etwa {saving}.",
+  "attrNoCard": "Für die gewählten Attraktionen lohnt sich keine Karte.",
+  "attrCardPriceUnverified": "Kartenpreis nicht bestätigt",
+  "attrUnverifiedN": "Für {n} der gewählten Attraktionen haben wir keine bestätigte Kartenermäßigung, gerechnet mit 0 %.",
+  "attrNoTransit": "Der Vergleich enthält keine Kosten für den Nahverkehr.",
+  "cat_sport": "Sport und Stadien",
+  "cat_turystyka_kultura": "Sehenswürdigkeiten",
+  "cat_rozrywka": "Unterhaltung und Aussichtspunkte",
+  "cat_gastronomia": "Essen",
+  "cat_natura": "Natur und Parks"
 }

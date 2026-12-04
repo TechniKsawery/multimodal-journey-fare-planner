@@ -150,5 +150,22 @@
   "cit_poza_UE": "Hors UE",
   "eligibilityTitle": "Les réductions s'appliquent-elles à toi ?",
   "citizenshipHint": "N'influence que les avertissements de reconnaissance, jamais les prix.",
-  "flightsNote": "Les vols ne sont pas pris en charge : nous cherchons uniquement des trains, des bus et les transports locaux."
+  "flightsNote": "Les vols ne sont pas pris en charge : nous cherchons uniquement des trains, des bus et les transports locaux.",
+  "attrTitle": "Attractions et cartes de ville",
+  "attrHint": "Cochez ce que vous voulez voir et nous montrons la meilleure carte de ville. Prix issus des tarifs des opérateurs, avec lien et date de vérification.",
+  "attrFrom": "dès",
+  "attrPriceVerified": "prix confirmé à la source",
+  "attrPriceUnverified": "prix non confirmé",
+  "attrCardsTitle": "Cartes de ville",
+  "attrPickHint": "Cochez des attractions pour les comparer à une carte.",
+  "attrCardBest": "{card} ({variant}) est rentable : carte {price}, vous économisez environ {saving} au total.",
+  "attrNoCard": "Aucune carte n'est rentable pour les attractions choisies.",
+  "attrCardPriceUnverified": "prix de la carte non confirmé",
+  "attrUnverifiedN": "Pour {n} des attractions choisies, nous n'avons pas de réduction de carte confirmée, comptée à 0 %.",
+  "attrNoTransit": "La comparaison n'inclut pas le coût des transports locaux.",
+  "cat_sport": "Sport et stades",
+  "cat_turystyka_kultura": "Tourisme et monuments",
+  "cat_rozrywka": "Loisirs et points de vue",
+  "cat_gastronomia": "Gastronomie",
+  "cat_natura": "Nature et parcs"
 }
