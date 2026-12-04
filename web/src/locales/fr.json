@@ -167,5 +167,6 @@
   "cat_turystyka_kultura": "Tourisme et monuments",
   "cat_rozrywka": "Loisirs et points de vue",
   "cat_gastronomia": "Gastronomie",
-  "cat_natura": "Nature et parcs"
+  "cat_natura": "Nature et parcs",
+  "bcTip": "Astuce : la {name} ({card}/an) peut être rentable. Le billet DB sur ce trajet : environ {with} au lieu de {without} (estimation, plafond Flexpreis). Avec {n} voyages par an, vous économiseriez environ {saving} par an, prix de la carte déduit."
 }

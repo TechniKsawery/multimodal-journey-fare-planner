@@ -167,5 +167,6 @@
   "cat_turystyka_kultura": "Bezienswaardigheden",
   "cat_rozrywka": "Entertainment en uitzichtpunten",
   "cat_gastronomia": "Eten",
-  "cat_natura": "Natuur en parken"
+  "cat_natura": "Natuur en parken",
+  "bcTip": "Tip: {name} ({card}/jaar) kan lonen. Het DB-ticket op deze route: ongeveer {with} in plaats van {without} (schatting, Flexpreis-bovengrens). Met {n} reizen per jaar bespaar je ongeveer {saving} per jaar na aftrek van de kaartprijs."
 }

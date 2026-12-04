@@ -80,6 +80,7 @@ export type Dict = Record<StringKey, string> & {
   otherDayLabel: (date: string, offset: number) => string;
   attrCardBest: (card: string, variant: string, price: string, saving: string) => string;
   attrUnverifiedN: (n: number) => string;
+  bcTip: (name: string, card: string, without: string, withCard: string, n: number, saving: string) => string;
 };
 
 function build(lang: Lang): Dict {
@@ -95,6 +96,7 @@ function build(lang: Lang): Dict {
     partialCover: (n, m) => fill(r.partialCover, { n, m }),
     attrCardBest: (card, variant, price, saving) => fill(r.attrCardBest, { card, variant, price, saving }),
     attrUnverifiedN: (n) => fill(r.attrUnverifiedN, { n }),
+    bcTip: (name, card, without, withCard, n, saving) => fill(r.bcTip, { name, card, without, with: withCard, n, saving }),
     otherDayLabel: (date, offset) => fill(offset > 0 ? r.otherDayLater : r.otherDayEarlier, { date, n: Math.abs(offset) }),
   };
 }

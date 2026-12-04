@@ -167,5 +167,6 @@
   "cat_turystyka_kultura": "Sights and heritage",
   "cat_rozrywka": "Entertainment and viewpoints",
   "cat_gastronomia": "Food",
-  "cat_natura": "Nature and parks"
+  "cat_natura": "Nature and parks",
+  "bcTip": "Tip: {name} ({card}/year) may pay off. The DB ticket on this route: about {with} instead of {without} (estimate, Flexpreis upper bound). With {n} trips a year you would save about {saving} a year after the card price."
 }

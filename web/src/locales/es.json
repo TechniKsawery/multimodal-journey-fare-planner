@@ -167,5 +167,6 @@
   "cat_turystyka_kultura": "Turismo y monumentos",
   "cat_rozrywka": "Ocio y miradores",
   "cat_gastronomia": "Gastronomía",
-  "cat_natura": "Naturaleza y parques"
+  "cat_natura": "Naturaleza y parques",
+  "bcTip": "Consejo: {name} ({card}/año) puede compensar. El billete DB en esta ruta: unos {with} en lugar de {without} (estimación, límite superior Flexpreis). Con {n} viajes al año ahorrarías unos {saving} al año tras descontar el precio de la tarjeta."
 }

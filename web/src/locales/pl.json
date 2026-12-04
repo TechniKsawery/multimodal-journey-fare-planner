@@ -171,5 +171,6 @@
   "cat_turystyka_kultura": "Turystyka i zabytki",
   "cat_rozrywka": "Rozrywka i punkty widokowe",
   "cat_gastronomia": "Gastronomia",
-  "cat_natura": "Natura i parki"
+  "cat_natura": "Natura i parki",
+  "bcTip": "Tip: {name} (karta {card}/rok) może się opłacać. Bilet DB na tej trasie: ok. {with} zamiast {without} (szacunek, górna granica Flexpreis). Przy {n} podróżach/rok oszczędzisz ok. {saving}/rok po odjęciu ceny karty."
 }
