@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildResults, isValidItinerary } from "./adapt";
+import { arriveDayOffset, buildResults, cleanNote, isValidItinerary } from "./adapt";
 import { toDiscountProfile } from "./profile";
 import { eicDomestic, iceDomestic, icDomestic, impossible, mixed } from "./fixtures/poznan-berlin";
 import type { Profile } from "../types";
@@ -193,5 +193,22 @@ describe('eligibility warnings', () => {
     const keys = warningsFor(toDiscountProfile({ ...stud, idCountry: 'de', overrides: { ztm_poznan_ulgowy: true } })).map((m) => m.key);
     expect(keys).toContain('foreign.poznan');
     expect(keys).not.toContain('foreign.krakow');
+  });
+});
+
+describe("cleanNote / arriveDayOffset", () => {
+  it("removes internal file and field names from notes, keeps the content", () => {
+    const n = cleanNote(
+      "Podział wg linii prostej — patrz _uwaga_bahncard w danych źródłowych i BORDER_CROSSING_PL_DE w routing/pricing.py.",
+    );
+    expect(n).toBe("Podział wg linii prostej.");
+    expect(cleanNote('Super Promo (przedział w breakdown["zakres_cen"], gdy relacja jest w cenniku SPI).')).not.toMatch(/breakdown|zakres_cen/);
+    expect(cleanNote("Cena wg data/fares/pkp_intercity.json oraz reszta.")).not.toMatch(/\.json/);
+    expect(cleanNote("TLK/IC 2. klasy — patrz pole _zrodlo w data/fares/pkp_intercity.json. Nie obejmuje promocji.")).toBe("TLK/IC 2. klasy. Nie obejmuje promocji.");
+    expect(cleanNote("Zwykła notatka o cenie 12 PLN.")).toBe("Zwykła notatka o cenie 12 PLN.");
+  });
+  it("counts calendar days between departure and arrival in local time zones", () => {
+    expect(arriveDayOffset("2026-12-04T19:25:00Z", "Europe/Warsaw", "2026-12-05T06:10:00Z", "Europe/Berlin")).toBe(1);
+    expect(arriveDayOffset("2026-12-04T08:00:00Z", "Europe/Warsaw", "2026-12-04T16:00:00Z", "Europe/Berlin")).toBe(0);
   });
 });

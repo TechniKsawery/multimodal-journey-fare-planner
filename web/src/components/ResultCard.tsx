@@ -21,7 +21,7 @@ function LegRow({ leg, t, lang }: { leg: Leg; t: Dict; lang: Lang }) {
         </div>
         <div class="muted">{leg.carrier}</div>
         {leg.reason && <div class="note">{t[`reason_${leg.reason}` as keyof Dict] as string}</div>}
-        {leg.note && <div class="note">{leg.note}</div>}
+        {leg.note && <div class="note">{lang === 'pl' ? leg.note : t.noteOnlyPl}</div>}
         {leg.status === 'unconfirmed' ? (
           <div class="source">{t.unconfirmed_hint}</div>
         ) : (
@@ -69,6 +69,7 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
         <div class="times">
           <span class="big">
             {first.depart} → {last.arrive}
+            {!!it.arriveDayOffset && it.arriveDayOffset > 0 && <sup class="day-offset"> +{it.arriveDayOffset}</sup>}
           </span>
           <span class="muted">
             {fmtDuration(it.durationMin, lang)} · {t.transfersN(it.transfers.length)}
@@ -80,8 +81,9 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
             <span class="big">{t.noPrice}</span>
           ) : it.partial ? (
             <>
+              <span class="partial-label">{t.partial}</span>
+              <span class="partial-amount">{t.partialFrom(total)}</span>
               <span class="partial-cover">{t.partialCover(it.pricedLegs ?? 0, it.totalLegs ?? 0)}</span>
-              <span class="muted">{total}</span>
             </>
           ) : (
             <span class="big">{total}</span>

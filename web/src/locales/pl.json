@@ -119,6 +119,8 @@
   "fromApi": "usługa zwróciła {n}",
   "budgetLeft": "Pozostało dziś zapytań o trasy: {n}",
   "partialCover": "Cena tylko {n} z {m} odc.",
+  "partialFrom": "co najmniej {p}",
+  "noteOnlyPl": "Notatka do tej ceny",
   "deutschlandticket": "Mam Deutschlandticket",
   "chipDt": "Deutschlandticket",
   "yes": "Tak",

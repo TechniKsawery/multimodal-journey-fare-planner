@@ -115,6 +115,8 @@
   "fromApi": "de dienst gaf {n} terug",
   "budgetLeft": "Resterende routeaanvragen vandaag: {n}",
   "partialCover": "Prijs voor slechts {n} van {m} trajecten",
+  "partialFrom": "minstens {p}",
+  "noteOnlyPl": "De toelichting bij deze prijs is alleen in het Pools beschikbaar.",
   "deutschlandticket": "Ik heb een Deutschlandticket",
   "chipDt": "Deutschlandticket",
   "yes": "Ja",

@@ -77,12 +77,46 @@ export function priceOne(leg: CoreLeg, discounts: DiscountProfile): PricedLeg {
     sourceUrl: url,
     verified,
     reason: official ? undefined : pl.carrier === "db" ? "dbModel" : !verified ? "noVerifiedDate" : undefined,
-    note: pl.notes || undefined,
+    note: cleanNote(pl.notes) || undefined,
   };
   return { ...pl, breakdown: { ...bd, ui } };
 }
 
 const metaOf = (pl: PricedLeg): PriceMeta => (pl.breakdown["ui"] as PriceMeta | undefined) ?? { status: "official" };
+
+/**
+ * core/ notes are written for developers too and keep parity with the Python oracle. For the UI, drop the
+ * pointers to internal files/fields (never shown to a traveller) without touching the price-relevant text.
+ */
+export function cleanNote(note: string | undefined): string {
+  if (!note) return "";
+  return note
+    .replace(/\s*[—-]\s*patrz\s+_uwaga_bahncard[\s\S]*?pricing\.py\.?/g, ".")
+    .replace(/\s*\(przedział w breakdown\["zakres_cen"\][^)]*\)/g, " (przedział cen widoczny w sumie)")
+    .replace(/\s*[—-]\s*patrz pole _\w+ w [\w./-]+\.json\./g, ".")
+    .replace(/\s*\(?\b[\w./-]*(?:data|routing|fares)\/[\w./-]+\.(?:json|py|ts)\b\)?/g, "")
+    .replace(/\bbreakdown\[[^\]]*\]|\b_uwaga_\w+|\bBORDER_CROSSINGS?_PL_DE\b/g, "")
+    .replace(/\.\s*\./g, ".")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/** Calendar date (YYYY-MM-DD) of an instant in the given time zone. */
+function dayKey(iso: string, tz?: string): string {
+  const d = new Date(iso);
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  } catch {
+    return new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  }
+}
+
+/** Whole calendar days between departure (local date at the origin) and arrival (local date at the destination). */
+export function arriveDayOffset(startIso: string, startTz: string | undefined, endIso: string, endTz: string | undefined): number {
+  const a = Date.parse(`${dayKey(startIso, startTz)}T00:00:00Z`);
+  const b = Date.parse(`${dayKey(endIso, endTz)}T00:00:00Z`);
+  return Math.round((b - a) / 86_400_000);
+}
 
 function clock(iso: string, tz?: string): string {
   const d = new Date(iso);
@@ -168,7 +202,7 @@ function plainItinerary(it: TItinerary, index: number): Itinerary | null {
     transfers.push({ place: transit[k].to.name, minutes: gap, risk: "ok" });
   }
   const dur = Math.round((Date.parse(transit[transit.length - 1].endTime) - Date.parse(transit[0].startTime)) / 60000);
-  return { id: `p${index}-${it.startTime}`, legs, transfers, totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length };
+  return { id: `p${index}-${it.startTime}`, legs, transfers, totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length, arriveDayOffset: arriveDayOffset(transit[0].startTime, transit[0].from.tz, transit[transit.length - 1].endTime, transit[transit.length - 1].to.tz) };
 }
 
 /** Prices every itinerary for the given profile and ranks it with core/. Pure: same input, same output. */
@@ -291,6 +325,7 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
       noPrice: !known,
       pricedLegs: uiLegs.filter((l) => l.price !== undefined).length,
       totalLegs: uiLegs.length,
+      arriveDayOffset: arriveDayOffset(b.transit[0].startTime, b.transit[0].from.tz, b.transit[b.transit.length - 1].endTime, b.transit[b.transit.length - 1].to.tz),
     };
   }
 }
