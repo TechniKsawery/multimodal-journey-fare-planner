@@ -381,7 +381,9 @@ export function App() {
           ·{' '}
           <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/issues" rel="noopener noreferrer">
             {t.footerContact}
-          </a>
+          </a>{' '}
+          ·{' '}
+          {t.footerEmail}: <a href="mailto:blochksawery@gmail.com">blochksawery@gmail.com</a>
         </p>
       </footer>
     </>

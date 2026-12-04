@@ -19,6 +19,7 @@ describe('i18n', () => {
   });
   it('footer has a contact link text in every language', () => {
     for (const l of LANGS) expect(dict[l].footerContact, l).toContain('GitHub Issues');
+    for (const l of LANGS) expect(dict[l].footerEmail, l).not.toBe('');
   });
   it('plural forms resolve in all languages', () => {
     for (const l of LANGS)
