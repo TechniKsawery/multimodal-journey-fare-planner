@@ -78,6 +78,7 @@ export type Dict = Record<StringKey, string> & {
   budgetLeft: (n: number) => string;
   partialCover: (n: number, m: number) => string;
   otherDayLabel: (date: string, offset: number) => string;
+  bcTip: (name: string, card: string, without: string, withCard: string, n: number, saving: string) => string;
 };
 
 function build(lang: Lang): Dict {
@@ -91,6 +92,7 @@ function build(lang: Lang): Dict {
     fromApi: (n) => fill(r.fromApi, { n }),
     budgetLeft: (n) => fill(r.budgetLeft, { n }),
     partialCover: (n, m) => fill(r.partialCover, { n, m }),
+    bcTip: (name, card, without, withCard, n, saving) => fill(r.bcTip, { name, card, without, with: withCard, n, saving }),
     otherDayLabel: (date, offset) => fill(offset > 0 ? r.otherDayLater : r.otherDayEarlier, { date, n: Math.abs(offset) }),
   };
 }

@@ -18,7 +18,11 @@ import { OTHER_DAY_MAX_DAYS, OTHER_DAY_MAX_VARIANTS, localDate } from "../../../
 import { priceLeg as corePriceLeg } from "../../../core/src/routing/pricing";
 import { buildItinerary, pickRecommendations } from "../../../core/src/routing/scoring";
 import type { Itinerary, Leg, Mode, PriceStatus, Profile, Transfer } from "../types";
+import { suggestBahncardForItinerary } from "../../../core/src/routing/cardSuggestions";
 import { toDiscountProfile } from "./profile";
+
+/** Assumed trips a year for the BahnCard tip (same default as core/ and the old app). */
+export const BAHNCARD_TIP_JOURNEYS = 2;
 
 // Raw Transitous (MOTIS v6) itinerary/leg: only what this adapter reads.
 interface TPlace { name: string; lat: number; lon: number; tz?: string }
@@ -279,6 +283,7 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
     const known = nonWalk.some((pl) => priceKnown(pl) && metaOf(pl).status !== "unconfirmed");
     const status = uiLegs.reduce<PriceStatus>((w, l) => (RANK[l.status] > RANK[w] ? l.status : w), "official");
     return {
+      bahncardTip: bahncardTipFor(b.core, profile),
       id: `${b.index}-${b.it.startTime}`,
       tag: tags.get(b.core),
       legs: uiLegs,
@@ -292,5 +297,26 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
       pricedLegs: uiLegs.filter((l) => l.price !== undefined).length,
       totalLegs: uiLegs.length,
     };
+  }
+}
+
+/** The best BahnCard worth buying for the DB part of one connection, or undefined (no DB leg, card already owned, not worth it). */
+export function bahncardTipFor(core: CoreItinerary, profile: Profile): Itinerary["bahncardTip"] {
+  try {
+    const owned = profile.bahncard === "none" ? null : profile.bahncard;
+    const age = Number.isFinite(profile.age) ? profile.age : null;
+    const best = suggestBahncardForItinerary(core, age, BAHNCARD_TIP_JOURNEYS, owned).find((x) => x.rekomendowana);
+    if (!best) return undefined;
+    return {
+      name: best.nazwa.split(" (")[0],
+      cardPrice: best.cena_karty,
+      without: best.cena_biletu_bez_karty,
+      withCard: best.cena_biletu_z_karta,
+      currency: best.waluta,
+      journeysPerYear: BAHNCARD_TIP_JOURNEYS,
+      savingYear: best.oszczednosc_rocznie,
+    };
+  } catch {
+    return undefined;
   }
 }
