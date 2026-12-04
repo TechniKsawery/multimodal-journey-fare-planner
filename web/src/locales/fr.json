@@ -5,7 +5,7 @@
   "footerLive": "Essayer la recherche d’itinéraires en direct (Transitous, sans prix)",
   "footerSources": "Sources des données",
   "footerContact": "Contact et signalement de bugs (GitHub Issues)",
-  "footerEmail": "E-mail",
+  "footerIssuesHint": "Merci de signaler de préférence via GitHub Issues",
   "from": "De",
   "to": "À",
   "date": "Date",
