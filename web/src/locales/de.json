@@ -150,5 +150,6 @@
   "cit_poza_UE": "Außerhalb der EU",
   "eligibilityTitle": "Gelten die Ermäßigungen für dich",
   "citizenshipHint": "Beeinflusst nur die Hinweise zur Anerkennung, nie die Preise.",
-  "flightsNote": "Flüge werden nicht unterstützt: Wir suchen nur Züge, Busse und den Nahverkehr."
+  "flightsNote": "Flüge werden nicht unterstützt: Wir suchen nur Züge, Busse und den Nahverkehr.",
+  "bcTip": "Tipp: {name} ({card}/Jahr) kann sich lohnen. Das DB-Ticket auf dieser Strecke: ca. {with} statt {without} (Schätzung, Flexpreis-Obergrenze). Bei {n} Reisen im Jahr sparst du etwa {saving} pro Jahr nach Abzug des Kartenpreises."
 }
