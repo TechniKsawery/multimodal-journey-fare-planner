@@ -397,7 +397,7 @@ export function App() {
             {t.footerContact}
           </a>{' '}
           ·{' '}
-          {t.footerEmail}: <a href="mailto:blochksawery@gmail.com">blochksawery@gmail.com</a>
+          {t.footerIssuesHint}
         </p>
       </footer>
     </>

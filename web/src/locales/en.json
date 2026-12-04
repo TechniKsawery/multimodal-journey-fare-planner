@@ -5,7 +5,7 @@
   "footerLive": "Try live route search (Transitous, no prices)",
   "footerSources": "Data sources",
   "footerContact": "Contact and bug reports (GitHub Issues)",
-  "footerEmail": "E-mail",
+  "footerIssuesHint": "Please report issues via GitHub Issues",
   "from": "From",
   "to": "To",
   "date": "Date",

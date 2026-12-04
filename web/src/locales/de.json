@@ -5,7 +5,7 @@
   "footerLive": "Live-Routensuche ausprobieren (Transitous, ohne Preise)",
   "footerSources": "Datenquellen",
   "footerContact": "Kontakt und Fehlermeldungen (GitHub Issues)",
-  "footerEmail": "E-Mail",
+  "footerIssuesHint": "Meldungen bitte am besten über GitHub Issues",
   "from": "Von",
   "to": "Nach",
   "date": "Datum",

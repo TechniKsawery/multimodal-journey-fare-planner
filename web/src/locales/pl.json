@@ -5,7 +5,7 @@
   "footerLive": "Wypróbuj wyszukiwanie tras na żywo (Transitous, bez cen)",
   "footerSources": "Źródła danych",
   "footerContact": "Kontakt i zgłoszenia błędów (GitHub Issues)",
-  "footerEmail": "E-mail",
+  "footerIssuesHint": "Zgłoszenia najlepiej przez GitHub Issues",
   "from": "Skąd",
   "to": "Dokąd",
   "date": "Data",

@@ -5,7 +5,7 @@
   "footerLive": "Live routezoeker uitproberen (Transitous, zonder prijzen)",
   "footerSources": "Gegevensbronnen",
   "footerContact": "Contact en foutmeldingen (GitHub Issues)",
-  "footerEmail": "E-mail",
+  "footerIssuesHint": "Meld problemen bij voorkeur via GitHub Issues",
   "from": "Van",
   "to": "Naar",
   "date": "Datum",
