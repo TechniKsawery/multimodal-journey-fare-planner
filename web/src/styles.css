@@ -118,6 +118,8 @@ input:not([type='radio']), select {
 .swap { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 12px; }
 .side { z-index: 5; }
 .foot { position: relative; z-index: 0; }
+.partial-label { font-size: 0.8rem; font-weight: 700; color: var(--warn, var(--muted)); text-transform: uppercase; letter-spacing: 0.03em; }
+.partial-amount { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
 .partial-cover { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .icon-btn {
   min-width: 48px; min-height: 48px; border-radius: 50%; border: 2px solid var(--accent);
@@ -297,6 +299,8 @@ legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; padding: 0;
 .check input { width: 1.25rem; height: 1.25rem; }
 .tag-other { background: var(--warn-bg, #fff3cd); color: var(--warn-fg, #5c4400); }
 .extras { margin-top: 0.75rem; } .extras > summary { cursor: pointer; font-weight: 600; } .extras label { display: block; margin-top: 0.5rem; } .extras .check { display: flex; }
+.day-offset { font-size: 0.7em; font-weight: 700; color: var(--warn, var(--muted)); }
+
 
 /* attractions and city cards */
 .attractions { margin-top: 1rem; }
