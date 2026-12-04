@@ -3,6 +3,7 @@ import { dict, detectLang, isLang, LANGS, LANG_NAMES, type Dict, type Lang } fro
 import { load, save } from './storage';
 import type { Profile } from './types';
 import { ResultCard } from './components/ResultCard';
+import { Attractions } from './components/Attractions';
 import { ActiveSettings } from './components/ActiveSettings';
 import { SearchPanel, type Query } from './components/SearchPanel';
 import { BudgetExceededError } from './transitous';
@@ -61,6 +62,7 @@ export function App() {
   const [detail, setDetail] = useState('');
   const [sent, setSent] = useState('');
   const [sentDate, setSentDate] = useState('');
+  const [sentTo, setSentTo] = useState('');
   const [left, setLeft] = useState(() => planBudget.remaining());
   const abort = useRef<AbortController | null>(null);
   const [sort, setSort] = useState<Sort>('price');
@@ -127,6 +129,7 @@ export function App() {
       setRaw(itineraries);
       setSent(`${from.name} → ${to.name}, ${override?.date ?? query.date} ${override?.time ?? query.time}`);
       setSentDate(override?.date ?? query.date);
+      setSentTo(to.name);
       if (itineraries.length === 0) console.warn('[search] empty itineraries for', from.lat, from.lon, to.lat, to.lon, when.toISOString());
     } catch (e) {
       if ((e as Error)?.name === 'AbortError') return;
@@ -367,6 +370,7 @@ export function App() {
               )}
             </>
           )}
+          {raw && sentTo && <Attractions destination={sentTo} profile={profile} t={t} lang={lang} />}
           <p class="muted small-note">{t.budgetLeft(left)}</p>
         </section>
       </main>
@@ -377,7 +381,13 @@ export function App() {
           <a href="transitous-proto.html">{t.footerLive}</a> ·{' '}
           <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/blob/main/DATA_SOURCES.md" rel="noopener noreferrer">
             {t.footerSources}
-          </a>
+          </a>{' '}
+          ·{' '}
+          <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/issues" rel="noopener noreferrer">
+            {t.footerContact}
+          </a>{' '}
+          ·{' '}
+          {t.footerEmail}: <a href="mailto:blochksawery@gmail.com">blochksawery@gmail.com</a>
         </p>
       </footer>
     </>
