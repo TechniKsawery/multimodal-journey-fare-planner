@@ -124,6 +124,38 @@ Rekordy taryf zawierają `zrodlo_url`, `data_weryfikacji` i `price_verified`. Wa
 
 Weryfikacja end-to-end na czystej maszynie została wykonana 2026-11-12 na Windows/Python 3.13 i obejmowała testy, walidację danych, scalenie OSM, import MOTIS, zapytania API oraz wyszukiwanie w Streamlit. Konkretna migawka danych nie jest trwała — aktualne feedy trzeba pobierać ponownie.
 
+## Stan projektu
+
+_Ostatnia aktualizacja README: 2026-12-04._
+
+**Gdzie się zatrzymaliśmy.** Rdzeń routingu i wyceny został przeniesiony z Pythona do TypeScriptu (`core/`), a wersja beta aplikacji (`web/`, PWA w sześciu językach) wyszukuje połączenia na żywo przez publiczne API [Transitous](https://transitous.org/) i wycenia je z `core/` na podstawie tabel w `data/`. Beta jest dostępna pod adresem <https://techniksawery.github.io/multimodal-journey-fare-planner/>. Implementacja w Pythonie zostaje jako wzorzec i wyrocznia testowa. Jeszcze otwarte: wersja na Androida to niepodpisana powłoka Capacitor (bez wydania w sklepie), działanie na żywo z Transitous w przeglądarce i Capacitorze jest sprawdzane ręcznie, loty nie mają cen na żywo, a znane luki cenowe opisuje [`core/PRICING_GAPS.md`](core/PRICING_GAPS.md).
+
+**Daty danych.**
+
+- Rozkłady: aplikacja webowa nie dostarcza feedów, tylko pyta Transitous na żywo. Lokalny pipeline Python/MOTIS pobiera GTFS/OSM na żądanie i ich nie commituje (patrz [`DATA_SOURCES.md`](DATA_SOURCES.md)); ostatni przebieg na czystej maszynie: 2026-11-12.
+- Tabele taryf (`data/fares/*.json`) mają przy rekordach `data_weryfikacji` / `price_verified` / `zrodlo_url`. Najnowsze daty weryfikacji wg grup (z danych w repozytorium, 2026-12-04):
+
+| Grupa | Najnowsza zapisana data |
+|---|---|
+| Deutschlandticket, Trilex, VBB (taryfa dojazdowa PL, miasta Brandenburgii), VVO | 2026-11-20 |
+| PKP Intercity, pasma regionalne VBB, promocja KD Dresden | 2026-11-21 |
+| ZTM Lublin | 2026-11-03 (price_verified: true) |
+| BVG, MPK Kraków, ZTM Warszawa, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 do 2026-10-15 |
+| HVV, MVV, VRS, MPK Wrocław | 2026-10-07 do 2026-10-11 |
+| DB Flexpreis, BahnCard, FlixBus, PKP SPI PL–DE, PolRegio, SKM Trójmiasto, ZVON i inne | brak zapisanej daty weryfikacji: traktować jako szacunki |
+
+Zapisana data oznacza, że liczbę sprawdzono w podanym źródle tego dnia, a nie że nadal jest aktualna; ceny dynamiczne (Sparpreis, FlixBus, część IC) są z natury szacunkami.
+
+## Atrybucja
+
+- Dane o połączeniach: [Transitous](https://transitous.org/) (publiczne API routingu; lista źródeł: <https://transitous.org/sources/>).
+- Dane map i miejsc: © [współtwórcy OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
+- Licencje rozkładów dla poszczególnych feedów: [`DATA_SOURCES.md`](DATA_SOURCES.md). Ta sama informacja jest w stopce aplikacji.
+
+## Użycie AI
+
+Narzędzia AI (Claude firmy Anthropic i Gemini firmy Google) były używane jawnie i w dużym zakresie do kodu, testów, tłumaczeń i researchu. Tłumaczenia interfejsu na niemiecki, hiszpański, francuski i niderlandzki zrobiła maszyna i **nie zostały jeszcze sprawdzone przez native speakerów**; poprawki są mile widziane. Research i ceny pochodzące od AI traktujemy jako niezweryfikowane, dopóki nie sprawdzimy ich w źródle pierwotnym.
+
 ## Informacje prawne i licencje
 
 - To niezależny projekt, niepowiązany z PKP Intercity, Deutsche Bahn, FlixBus, VRR, HVV, MVV, VRS, ZTM ani operatorami atrakcji.
