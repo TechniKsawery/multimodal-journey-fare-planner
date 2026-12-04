@@ -46,6 +46,23 @@ function LegRow({ leg, t, lang }: { leg: Leg; t: Dict; lang: Lang }) {
   );
 }
 
+/** The BahnCard tip is shown once above the result list (not per variant). */
+export function BahnCardTip({ tip, t, lang }: { tip: NonNullable<Itinerary['bahncardTip']>; t: Dict; lang: Lang }) {
+  return (
+    <p class="note bc-tip">
+      💡{' '}
+      {t.bcTip(
+        tip.name,
+        fmtMoney(tip.cardPrice, tip.currency, lang),
+        fmtMoney(tip.without, tip.currency, lang),
+        fmtMoney(tip.withCard, tip.currency, lang),
+        tip.journeysPerYear,
+        fmtMoney(tip.savingYear, tip.currency, lang),
+      )}
+    </p>
+  );
+}
+
 export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang }) {
   const [open, setOpen] = useState(false);
   const first = it.legs[0];
@@ -95,20 +112,6 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
           )}
         </div>
       </div>
-
-      {it.bahncardTip && (
-        <p class="note bc-tip">
-          💡{' '}
-          {t.bcTip(
-            it.bahncardTip.name,
-            fmtMoney(it.bahncardTip.cardPrice, it.bahncardTip.currency, lang),
-            fmtMoney(it.bahncardTip.without, it.bahncardTip.currency, lang),
-            fmtMoney(it.bahncardTip.withCard, it.bahncardTip.currency, lang),
-            it.bahncardTip.journeysPerYear,
-            fmtMoney(it.bahncardTip.savingYear, it.bahncardTip.currency, lang),
-          )}
-        </p>
-      )}
 
       <button
         class="toggle"

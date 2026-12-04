@@ -204,8 +204,9 @@ describe("cleanNote / arriveDayOffset", () => {
     expect(n).toBe("Podział wg linii prostej.");
     expect(cleanNote('Super Promo (przedział w breakdown["zakres_cen"], gdy relacja jest w cenniku SPI).')).not.toMatch(/breakdown|zakres_cen/);
     expect(cleanNote("Cena wg data/fares/pkp_intercity.json oraz reszta.")).not.toMatch(/\.json/);
-    expect(cleanNote("TLK/IC 2. klasy — patrz pole _zrodlo w data/fares/pkp_intercity.json. Nie obejmuje promocji.")).toBe("TLK/IC 2. klasy. Nie obejmuje promocji.");
+    expect(cleanNote("TLK/IC 2. klasy — patrz pole _zrodlo w data/fares/pkp_intercity.json. Nie obejmuje promocji.")).toBe("TLK/IC 2. klasy. Źródło: cennik usług przewozowych PKP Intercity (intercity.pl). Nie obejmuje promocji.");
     expect(cleanNote("Zwykła notatka o cenie 12 PLN.")).toBe("Zwykła notatka o cenie 12 PLN.");
+    expect(cleanNote("(Preisstufe A/B), patrz data/fares/vrr_eezy.json.")).toBe("(Preisstufe A/B). Źródło: Preistabelle VRR 2026 (vrr.de).");
   });
   it("counts calendar days between departure and arrival in local time zones", () => {
     expect(arriveDayOffset("2026-12-04T19:25:00Z", "Europe/Warsaw", "2026-12-05T06:10:00Z", "Europe/Berlin")).toBe(1);
