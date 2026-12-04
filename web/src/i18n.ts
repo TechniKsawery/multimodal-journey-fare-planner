@@ -52,7 +52,7 @@ function plural(lang: Lang, base: string, n: number): string {
 }
 
 const STRING_KEYS = [
-  'title', 'demo', 'footerAttr', 'footerLive', 'footerSources', 'from', 'to', 'date', 'swap',
+  'attrTitle', 'attrHint', 'attrFrom', 'attrPriceVerified', 'attrPriceUnverified', 'attrCardsTitle', 'attrPickHint', 'attrNoCard', 'attrCardPriceUnverified', 'attrNoTransit', 'cat_sport', 'cat_turystyka_kultura', 'cat_rozrywka', 'cat_gastronomia', 'cat_natura', 'title', 'demo', 'footerAttr', 'footerLive', 'footerSources', 'from', 'to', 'date', 'swap',
   'search', 'profile', 'profileSummary', 'who_none', 'who_student', 'who_pupil', 'idCountry',
   'pl', 'de', 'age', 'bahncard', 'bc_none', 'deutschlandticket', 'chipDt', 'sortHintPrice', 'flightsNote', 'citizenship', 'cit_none', 'cit_PL', 'cit_UE', 'cit_poza_UE', 'eligibilityTitle', 'citizenshipHint', 'moreOptions', 'moreOptionsHint', 'pkpRelief', 'pkpAuto', 'childWithGuardian', 'resetExtras', 'kind_reduced', 'kind_free', 'kind_child', 'kind_disabled', 'pkp_brak', 'pkp_dzieci_do_4_lat', 'pkp_dzieci_mlodziez_szkolna_do_24_lat', 'pkp_student_do_26_lat_doktorant_do_35_lat', 'pkp_emeryci_rencisci_2_przejazdy_rok', 'pkp_niezdolni_do_samodzielnej_egzystencji', 'pkp_niewidomi_niezdolni_do_samodzielnej_egzystencji', 'pkp_opiekun_lub_przewodnik_osoby_niepelnosprawnej', 'pkp_zolnierze_niezawodowej_sluzby_wojskowej', 'otherDayTitle', 'otherDayHint', 'yes', 'no', 'results', 'active', 'inactive', 'change',
   'chipDiscount', 'chipId', 'chipBc', 'chipNone', 'chipHint', 'tag_cheapest', 'tag_fastest',
@@ -78,6 +78,8 @@ export type Dict = Record<StringKey, string> & {
   budgetLeft: (n: number) => string;
   partialCover: (n: number, m: number) => string;
   otherDayLabel: (date: string, offset: number) => string;
+  attrCardBest: (card: string, variant: string, price: string, saving: string) => string;
+  attrUnverifiedN: (n: number) => string;
   bcTip: (name: string, card: string, without: string, withCard: string, n: number, saving: string) => string;
 };
 
@@ -92,6 +94,8 @@ function build(lang: Lang): Dict {
     fromApi: (n) => fill(r.fromApi, { n }),
     budgetLeft: (n) => fill(r.budgetLeft, { n }),
     partialCover: (n, m) => fill(r.partialCover, { n, m }),
+    attrCardBest: (card, variant, price, saving) => fill(r.attrCardBest, { card, variant, price, saving }),
+    attrUnverifiedN: (n) => fill(r.attrUnverifiedN, { n }),
     bcTip: (name, card, without, withCard, n, saving) => fill(r.bcTip, { name, card, without, with: withCard, n, saving }),
     otherDayLabel: (date, offset) => fill(offset > 0 ? r.otherDayLater : r.otherDayEarlier, { date, n: Math.abs(offset) }),
   };
