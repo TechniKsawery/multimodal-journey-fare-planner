@@ -381,7 +381,13 @@ export function App() {
           <a href="transitous-proto.html">{t.footerLive}</a> ·{' '}
           <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/blob/main/DATA_SOURCES.md" rel="noopener noreferrer">
             {t.footerSources}
-          </a>
+          </a>{' '}
+          ·{' '}
+          <a href="https://github.com/TechniKsawery/multimodal-journey-fare-planner/issues" rel="noopener noreferrer">
+            {t.footerContact}
+          </a>{' '}
+          ·{' '}
+          {t.footerEmail}: <a href="mailto:blochksawery@gmail.com">blochksawery@gmail.com</a>
         </p>
       </footer>
     </>
