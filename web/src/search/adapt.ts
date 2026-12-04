@@ -70,7 +70,7 @@ export function priceOne(leg: CoreLeg, discounts: DiscountProfile): PricedLeg {
   }
   const bd = pl.breakdown;
   if (!priceKnown(pl) || bd["price_verified"] === false || truthy(bd["wartosc_zastepcza"])) {
-    return unconfirmed(leg, "coreFallback", str(bd["powod_szacunku"]) ?? (bd["kategoria_pociagu"] ? str(pl.notes) : undefined));
+    return unconfirmed(leg, "coreFallback", str(bd["powod_szacunku"]) ?? (bd["kategoria_pociagu"] ? cleanNote(str(pl.notes)) || undefined : undefined));
   }
   const url = str(bd["zrodlo_url"]) ?? str(bd["zrodlo_url_cennik"]) ?? (pl.carrier === "db" ? DB_SOURCE_URL : undefined);
   const verified = str(bd["data_weryfikacji"]);
@@ -97,7 +97,10 @@ export function cleanNote(note: string | undefined): string {
   return note
     .replace(/\s*[—-]\s*patrz\s+_uwaga_bahncard[\s\S]*?pricing\.py\.?/g, ".")
     .replace(/\s*\(przedział w breakdown\["zakres_cen"\][^)]*\)/g, " (przedział cen widoczny w sumie)")
+    .replace(/\s*[—-]\s*patrz pole _zrodlo w data\/fares\/pkp_intercity\.json\./g, ". Źródło: cennik usług przewozowych PKP Intercity (intercity.pl).")
     .replace(/\s*[—-]\s*patrz pole _\w+ w [\w./-]+\.json\./g, ".")
+    .replace(/\s*\(Preisstufe A\/B\),\s*patrz\s+data\/fares\/vrr_eezy\.json\./g, " (Preisstufe A/B). Źródło: Preistabelle VRR 2026 (vrr.de).")
+    .replace(/,?\s*patrz\s+(?:pełna tabela\s+)?(?:w\s+)?[\w./-]*(?:data|fares)\/[\w./-]+\.json/g, "")
     .replace(/\s*\(?\b[\w./-]*(?:data|routing|fares)\/[\w./-]+\.(?:json|py|ts)\b\)?/g, "")
     .replace(/\bbreakdown\[[^\]]*\]|\b_uwaga_\w+|\bBORDER_CROSSINGS?_PL_DE\b/g, "")
     .replace(/\.\s*\./g, ".")

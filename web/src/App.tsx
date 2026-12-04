@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { dict, detectLang, isLang, LANGS, LANG_NAMES, type Dict, type Lang } from './i18n';
 import { load, save } from './storage';
-import type { Profile } from './types';
-import { ResultCard } from './components/ResultCard';
+import type { Itinerary, Profile } from './types';
+import { BahnCardTip, ResultCard } from './components/ResultCard';
 import { Attractions } from './components/Attractions';
 import { ActiveSettings } from './components/ActiveSettings';
 import { SearchPanel, type Query } from './components/SearchPanel';
@@ -359,6 +359,13 @@ export function App() {
                   <b>{t.otherDayTitle}</b> {t.otherDayHint}
                 </p>
               )}
+              {(() => {
+                const tip = results.reduce<Itinerary['bahncardTip']>(
+                  (best, it) => (it.bahncardTip && (!best || it.bahncardTip.savingYear > best.savingYear) ? it.bahncardTip : best),
+                  undefined,
+                );
+                return tip ? <BahnCardTip tip={tip} t={t} lang={lang} /> : null;
+              })()}
               {results.length === 0 ? (
                 <div class="muted">
                   <p>{t.filter_no_results}</p>
