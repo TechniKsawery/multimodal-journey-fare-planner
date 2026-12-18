@@ -17,7 +17,7 @@ import { itineraryToLegs, type Raw } from "../../../core/src/routing/motis";
 import { OTHER_DAY_MAX_DAYS, OTHER_DAY_MAX_VARIANTS, localDate } from "../../../core/src/routing/variants";
 import { priceLeg as corePriceLeg } from "../../../core/src/routing/pricing";
 import { buildItinerary, pickRecommendations } from "../../../core/src/routing/scoring";
-import type { Itinerary, Leg, Mode, PriceStatus, Profile, Transfer } from "../types";
+import type { Itinerary, Leg, Mode, PriceStatus, Profile, Transfer, Walk } from "../types";
 import { suggestBahncardForItinerary } from "../../../core/src/routing/cardSuggestions";
 import { toDiscountProfile } from "./profile";
 
@@ -26,7 +26,7 @@ export const BAHNCARD_TIP_JOURNEYS = 2;
 
 // Raw Transitous (MOTIS v6) itinerary/leg: only what this adapter reads.
 interface TPlace { name: string; lat: number; lon: number; tz?: string }
-interface TLeg { mode: string; from: TPlace; to: TPlace; startTime: string; endTime: string; agencyName?: string | null; routeShortName?: string | null }
+interface TLeg { mode: string; from: TPlace; to: TPlace; startTime: string; endTime: string; agencyName?: string | null; routeShortName?: string | null; duration?: number; distance?: number }
 interface TItinerary { startTime: string; endTime: string; legs: TLeg[] }
 
 const RAIL_MODES = new Set(["HIGHSPEED_RAIL", "LONG_DISTANCE", "NIGHT_RAIL", "REGIONAL_FAST_RAIL", "REGIONAL_RAIL", "RAIL"]);
@@ -189,6 +189,24 @@ export function isValidItinerary(it: unknown): it is TItinerary {
   );
 }
 
+/** Walking sections of an itinerary, read from the answer already fetched (no extra API call). Walks under a minute are dropped. */
+export function walksOf(it: TItinerary): Walk[] {
+  const walks: Walk[] = [];
+  let transitSeen = 0;
+  for (const l of it.legs) {
+    if (l.mode !== "WALK") {
+      transitSeen++;
+      continue;
+    }
+    const secs = typeof l.duration === "number" && Number.isFinite(l.duration) ? l.duration : (Date.parse(l.endTime) - Date.parse(l.startTime)) / 1000;
+    const minutes = Math.round(secs / 60);
+    if (!(minutes >= 1)) continue;
+    const meters = typeof l.distance === "number" && Number.isFinite(l.distance) && l.distance > 0 ? Math.round(l.distance) : undefined;
+    walks.push({ before: transitSeen, from: l.from.name, to: l.to.name, minutes, meters });
+  }
+  return walks;
+}
+
 /** Connection without any price (used when pricing fails): legs and times only, everything unconfirmed. */
 function plainItinerary(it: TItinerary, index: number): Itinerary | null {
   const transit = it.legs.filter((l) => l.mode !== "WALK");
@@ -209,7 +227,7 @@ function plainItinerary(it: TItinerary, index: number): Itinerary | null {
     transfers.push({ place: transit[k].to.name, minutes: gap, risk: "ok" });
   }
   const dur = Math.round((Date.parse(transit[transit.length - 1].endTime) - Date.parse(transit[0].startTime)) / 60000);
-  return { id: `p${index}-${it.startTime}`, legs, transfers, totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length, arriveDayOffset: arriveDayOffset(transit[0].startTime, transit[0].from.tz, transit[transit.length - 1].endTime, transit[transit.length - 1].to.tz) };
+  return { id: `p${index}-${it.startTime}`, legs, transfers, walks: walksOf(it), totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length, arriveDayOffset: arriveDayOffset(transit[0].startTime, transit[0].from.tz, transit[transit.length - 1].endTime, transit[transit.length - 1].to.tz) };
 }
 
 /** Prices every itinerary for the given profile and ranks it with core/. Pure: same input, same output. */
@@ -325,6 +343,7 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
       tag: tags.get(b.core),
       legs: uiLegs,
       transfers,
+      walks: walksOf(b.it),
       totalPln: b.core.total_price_pln,
       totalPlnHigh: b.core.total_price_pln_high ?? undefined,
       durationMin: Math.round((last.arrive.getTime() - first.depart.getTime()) / 60000),
