@@ -1,0 +1,35 @@
+{
+  "_uwaga": "Orientacyjne trasy lotnicze (loty BEZ cen i BEZ rozkładu). Wpis jest tylko wtedy, gdy trasa ma lot bezpośredni potwierdzony w publicznym źródle (pole zrodlo + data_weryfikacji). Czas lotu to typowa wartość ze źródła, nie rozkład konkretnego rejsu. Ceny celowo nie są podawane: nie mamy publicznego źródła cen na żywo, więc apka odsyła do przewoźnika. Nowy wpis dodajemy dopiero po sprawdzeniu, że loty bezpośrednie istnieją (patrz historia LUZ-DTM i WAW-CGN w routing/demo_route.py). Trasa działa w obu kierunkach.",
+  "trasy": [
+    {
+      "id": "waw-dus",
+      "a": { "iata": "WAW", "miasto": "Warszawa", "stacja": { "name": "Warszawa Lotnisko Chopina", "lat": 52.1657, "lon": 20.9671 } },
+      "b": { "iata": "DUS", "miasto": "Düsseldorf", "stacja": { "name": "Düsseldorf Hbf", "lat": 51.22, "lon": 6.7944 } },
+      "czas_lotu_min": 105,
+      "przewoznicy": [
+        { "iata": "LO", "nazwa": "LOT Polish Airlines", "url": "https://www.lot.com/" },
+        { "iata": "EW", "nazwa": "Eurowings", "url": "https://www.eurowings.com/" }
+      ],
+      "zrodlo": "https://www.flightconnections.com/flights-from-waw-to-dus",
+      "data_weryfikacji": "2026-12-18",
+      "uwaga_zrodla": "Źródło (agregator) podaje 2 przewoźników, ok. 1 h 45 min, ok. 16 rejsów tygodniowo (stan z grudnia 2026). Wcześniejsza weryfikacja LOT + Eurowings: 2026-10-03."
+    },
+    {
+      "id": "waw-dtm",
+      "a": { "iata": "WAW", "miasto": "Warszawa", "stacja": { "name": "Warszawa Lotnisko Chopina", "lat": 52.1657, "lon": 20.9671 } },
+      "b": { "iata": "DTM", "miasto": "Dortmund", "stacja": { "name": "Dortmund Hbf", "lat": 51.5172, "lon": 7.4595 } },
+      "czas_lotu_min": 110,
+      "przewoznicy": [
+        { "iata": "W6", "nazwa": "Wizz Air", "url": "https://www.wizzair.com/" }
+      ],
+      "zrodlo": "https://www.flightconnections.com/flights-from-waw-to-dtm",
+      "data_weryfikacji": "2026-12-18",
+      "uwaga_zrodla": "Źródło (agregator) podaje jednego przewoźnika (Wizz Air), ok. 1 h 50 min, ok. 5 rejsów tygodniowo (stan z listopada 2026); inny agregator podaje 1 h 55 min."
+    }
+  ],
+  "odrzucone": [
+    { "id": "krk-dtm", "powod": "Agregator (2026-12-18) nie pokazuje już lotów bezpośrednich KRK-DTM (tylko z przesiadką); wcześniejsza weryfikacja z 2026-10-03 jest nieaktualna. Nie pokazujemy." },
+    { "id": "waw-cgn", "powod": "Brak lotów bezpośrednich (sprawdzone 2026-10-03)." },
+    { "id": "luz-dtm", "powod": "Brak lotów bezpośrednich z Lublina do Niemiec." }
+  ]
+}

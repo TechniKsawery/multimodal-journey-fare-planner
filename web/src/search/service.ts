@@ -13,6 +13,7 @@ import {
 import { fold, localQuery } from "../../../core/src/places/aliases";
 import { MotisError } from "../../../core/src/routing/errors";
 import { HUB_MAX_COUNT, selectHubs } from "../../../core/src/routing/hubs";
+import { FLIGHT_HINT_REQUESTS, FLIGHT_MAX_HINTS, egressSearchTime, estimateFlightTrip, selectFlightHints, type FlightEstimate, type FlightHint } from "../../../core/src/routing/flightHints";
 import { combineViaHub, dedupeVia, pickFirstLeg, pickSecondLeg, secondLegTime, type RawItin } from "./hubs";
 import { BudgetExceededError, DEFAULT_DAILY_GEOCODE_BUDGET, DEFAULT_DAILY_PLAN_BUDGET, QueryBudget } from "../transitous";
 
@@ -123,4 +124,38 @@ export async function searchViaHubs(
     }
   }
   return { itineraries: dedupeVia(direct as RawItin[], combined), tried };
+}
+
+export { FLIGHT_HINT_REQUESTS };
+
+/** Flight routes that make sense for this pair of places, decided offline (0 requests). */
+export const flightHintsFor = (from: GeocodeSuggestion, to: GeocodeSuggestion): FlightHint[] =>
+  selectFlightHints([from.lat, from.lon], [to.lat, to.lon], { max: FLIGHT_MAX_HINTS });
+
+/**
+ * Rail part of an indicative flight trip: origin -> airport station, then (after the airport time, the typical
+ * flight and the landing buffer) airport station -> destination. Two requests, only on the user's click; the daily
+ * budget is checked first and identical queries come from the cache for free. Null = no rail connection found.
+ */
+export async function estimateFlightTripVia(
+  from: GeocodeSuggestion,
+  to: GeocodeSuggestion,
+  hint: FlightHint,
+  whenIso: string,
+  requestDate: string,
+  signal?: AbortSignal,
+): Promise<FlightEstimate | null> {
+  if (planBudget.remaining() < FLIGHT_HINT_REQUESTS) throw new BudgetExceededError();
+  return metered(planBudget, async () => {
+    const budget = new SearchBudget(FLIGHT_HINT_REQUESTS);
+    const opts = { numItineraries: FAST_QUERY_ITINERARIES, maxTransfers: 5, budget, signal };
+    const a = hint.from.station;
+    const b = hint.to.station;
+    const first = pickFirstLeg(allItineraries(await client.plan(`${from.lat},${from.lon}`, `${a.lat},${a.lon}`, whenIso, opts)) as RawItin[], requestDate);
+    if (!first) return null;
+    const at = egressSearchTime(first.endTime, hint.route.flightMin);
+    const secondRaw = allItineraries(await client.plan(`${b.lat},${b.lon}`, `${to.lat},${to.lon}`, at, opts)) as RawItin[];
+    const second = pickSecondLeg(secondRaw, Date.parse(at));
+    return second ? estimateFlightTrip(first, second, hint.route.flightMin) : null;
+  });
 }

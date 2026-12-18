@@ -312,3 +312,6 @@ legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; padding: 0;
 
 .assume { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--warn-fg); background: var(--warn-bg); color: var(--warn-fg); font-size: 0.9rem; border-radius: 4px; }
 .assume ul { margin: 4px 0; padding-left: 20px; }
+.flight-hints { margin-top: 12px; }
+.flight-hint { border-top: 1px solid var(--border, rgba(127, 127, 127, 0.3)); padding-top: 6px; margin-top: 8px; }
+.flight-hint p { margin: 4px 0; }

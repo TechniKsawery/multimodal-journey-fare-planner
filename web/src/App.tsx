@@ -10,7 +10,9 @@ import { BudgetExceededError } from './transitous';
 import { BudgetExceededError as PerSearchBudgetError } from '../../core/src/routing/errors';
 import { MotisError } from '../../core/src/routing/errors';
 import { HubCompare } from './components/HubCompare';
-import { HUB_REQUESTS, hubsFor, planBudget, searchRoutes, searchViaHubs, suggest, type GeocodeSuggestion } from './search/service';
+import { FlightHints, type FlightState } from './components/FlightHints';
+import type { FlightHint } from '../../core/src/routing/flightHints';
+import { FLIGHT_HINT_REQUESTS, estimateFlightTripVia, flightHintsFor, HUB_REQUESTS, hubsFor, planBudget, searchRoutes, searchViaHubs, suggest, type GeocodeSuggestion } from './search/service';
 import { compareHubs } from './search/hubs';
 import { buildResults } from './search/adapt';
 import { comparePrice } from './search/sort';
@@ -62,6 +64,7 @@ export function App() {
   const [hubRaw, setHubRaw] = useState<unknown[]>([]);
   const [hubTried, setHubTried] = useState<string[] | undefined>(undefined);
   const [hubBusy, setHubBusy] = useState(false);
+  const [flightStates, setFlightStates] = useState<Record<string, FlightState>>({});
   const lastSearch = useRef<{ from: GeocodeSuggestion; to: GeocodeSuggestion; whenIso: string; date: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrKey | null>(null);
@@ -117,6 +120,7 @@ export function App() {
     setDetail('');
     setHubRaw([]);
     setHubTried(undefined);
+    setFlightStates({});
     lastSearch.current = null;
     document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
@@ -184,6 +188,40 @@ export function App() {
       setLeft(planBudget.remaining());
     }
   }
+
+  async function runFlight(h: FlightHint) {
+    const ctx = lastSearch.current;
+    if (!ctx || flightStates[h.route.id]) return;
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    const id = h.route.id;
+    setFlightStates((s) => ({ ...s, [id]: 'busy' }));
+    try {
+      const est = await estimateFlightTripVia(ctx.from, ctx.to, h, ctx.whenIso, ctx.date, ctrl.signal);
+      if (ctrl.signal.aborted) return;
+      setFlightStates((s) => ({ ...s, [id]: est ?? 'none' }));
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return;
+      // no rail connection to/from the airport: an answer, not an error; anything else is reported
+      if (e instanceof MotisError && e.msg.key === 'err.motis_no_itinerary') {
+        setFlightStates((s) => ({ ...s, [id]: 'none' }));
+        return;
+      }
+      console.error('[flight] failed', e);
+      setFlightStates((s) => {
+        const { [id]: _drop, ...rest } = s;
+        return rest;
+      });
+      setError(errorKey(e));
+    } finally {
+      setLeft(planBudget.remaining());
+    }
+  }
+
+  const flightHints = useMemo(() => {
+    const c = lastSearch.current;
+    return c ? flightHintsFor(c.from, c.to) : [];
+  }, [raw]);
 
   const allResults = useMemo(() => {
     try {
@@ -323,6 +361,7 @@ export function App() {
               <button type="button" class="link-btn" onClick={tryTomorrow}>
                 {t.tryTomorrow}
               </button>
+              <FlightHints hints={flightHints} states={flightStates} requestsPerRun={FLIGHT_HINT_REQUESTS} budgetLeft={left} onRun={(h) => void runFlight(h)} t={t} lang={lang} />
             </div>
           ) : (
             <>
@@ -414,6 +453,7 @@ export function App() {
                 t={t}
                 lang={lang}
               />
+              <FlightHints hints={flightHints} states={flightStates} requestsPerRun={FLIGHT_HINT_REQUESTS} budgetLeft={left} onRun={(h) => void runFlight(h)} t={t} lang={lang} />
               {results.length === 0 ? (
                 <div class="muted">
                   <p>{t.filter_no_results}</p>
