@@ -26,7 +26,7 @@ The application combines public timetable data, walking routes, rail and local-t
 | Transport | Rail, selected city transit, FlixBus and optional flights | Coverage depends on available feeds and APIs |
 | Pricing | PKP Intercity, selected Polish and German fares, city tariffs, discounts and cards | Estimates can be incomplete or out of date |
 | Passenger profiles | Adult, student, senior, child and selected BahnCard/PKP/VRR options | Multiple passengers and several cards are not modelled |
-| Travel extras | Selected city cards and 91 attractions in 10 cities | Prices are indicative and not always independently verified |
+| Travel extras | Selected city cards and 93 attractions in 10 cities | Prices are indicative and not always independently verified |
 | Booking | Route and price estimation only | Ticket purchase and payment are not implemented |
 
 The default setup covers Polish rail, German long-distance/regional rail, Lublin and NRW. A production-like configuration additionally includes Warsaw, Hamburg, Munich and Cologne/Bonn. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the feeds, licences and freshness notes.
@@ -139,7 +139,7 @@ The migration plan (free PWA + APK, routing via the public Transitous API) is tr
 
 _Last README update: 2026-12-18._
 
-**Where we stopped.** The routing/pricing core has been ported from Python to TypeScript (`core/`), and the beta web app (`web/`, a PWA in six languages) searches journeys live through the public [Transitous](https://transitous.org/) API and prices them from `core/` using the curated tables in `data/`. A beta build is published at <https://techniksawery.github.io/multimodal-journey-fare-planner/>. The Python implementation is kept as a reference and test oracle. Recent additions: comparing the same trip through other transfer hubs (on demand), walking sections in route details, a 37% PKP discount for Karta Polaka holders, warnings where a price assumes an age-based discount, an indicative flight panel (Warsaw–Düsseldorf/Dortmund; route and duration only, no prices) and city completion for Berlin and Kraków (tariffs, attractions, city cards). Still open: the Android build is an unsigned Capacitor shell (no store release), live behaviour against Transitous from a browser/Capacitor is verified manually, flights have no prices at all in the web app, and the known fare gaps are listed in [`core/PRICING_GAPS.md`](core/PRICING_GAPS.md).
+**Where we stopped.** The routing/pricing core has been ported from Python to TypeScript (`core/`), and the beta web app (`web/`, a PWA in six languages) searches journeys live through the public [Transitous](https://transitous.org/) API and prices them from `core/` using the curated tables in `data/`. A beta build is published at <https://techniksawery.github.io/multimodal-journey-fare-planner/>. The Python implementation is kept as a reference and test oracle. Recent additions: comparing the same trip through other transfer hubs (on demand), walking sections in route details, a 37% PKP discount for Karta Polaka holders, warnings where a price assumes an age-based discount, an indicative flight panel (Warsaw–Düsseldorf/Dortmund; route and duration only, no prices) and city completion for Berlin, Kraków and Warsaw (tariffs, attractions, city cards). Still open: the Android build is an unsigned Capacitor shell (no store release), live behaviour against Transitous from a browser/Capacitor is verified manually, flights have no prices at all in the web app, and the known fare gaps are listed in [`core/PRICING_GAPS.md`](core/PRICING_GAPS.md).
 
 **Data dates.**
 
@@ -151,8 +151,8 @@ _Last README update: 2026-12-18._
 | Deutschlandticket, Trilex, VBB (Anschlusstarif PL, Brandenburg cities), VVO | 2026-11-20 |
 | PKP Intercity, VBB regional bands, KD Dresden promotion | 2026-11-21 |
 | ZTM Lublin | 2026-11-03 (price_verified: true) |
-| BVG (tariff from 1 Jan 2027) | 2026-12-18 |
-| MPK Kraków, ZTM Warszawa, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 to 2026-10-15 |
+| BVG (tariff from 1 Jan 2027), ZTM Warszawa | 2026-12-18 |
+| MPK Kraków, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 to 2026-10-15 |
 | HVV, MVV, VRS, MPK Wrocław | 2026-10-07 to 2026-10-11 |
 | DB Flexpreis, BahnCard, FlixBus, PKP SPI PL–DE, PolRegio, SKM Trójmiasto, ZVON and others | no verification date recorded: treat as estimates (for Flexpreis only the 150–300 km bands were cross-checked, on 2026-12-04 and 2026-12-18, from a handful of samples; shorter bands have no public source) |
 
