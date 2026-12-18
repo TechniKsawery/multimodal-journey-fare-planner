@@ -5,12 +5,15 @@
 import { allItineraries } from "../../../core/src/routing/motis";
 import {
   FAST_QUERY_ITINERARIES,
+  QueryBudget as SearchBudget,
   createTransitousClient,
   fastBudget,
   type GeocodeSuggestion,
 } from "../../../core/src/routing/transitousClient";
 import { fold, localQuery } from "../../../core/src/places/aliases";
 import { MotisError } from "../../../core/src/routing/errors";
+import { HUB_MAX_COUNT, selectHubs } from "../../../core/src/routing/hubs";
+import { combineViaHub, dedupeVia, pickFirstLeg, pickSecondLeg, secondLegTime, type RawItin } from "./hubs";
 import { BudgetExceededError, DEFAULT_DAILY_GEOCODE_BUDGET, DEFAULT_DAILY_PLAN_BUDGET, QueryBudget } from "../transitous";
 
 export type { GeocodeSuggestion };
@@ -68,4 +71,56 @@ export async function searchRoutes(
     if (e instanceof MotisError && e.msg.key === "err.motis_no_itinerary") return [];
     throw e;
   }
+}
+
+/** /plan requests one hub costs (origin -> hub, hub -> destination). */
+export const HUB_REQUESTS = 2;
+
+/** Hubs that make sense for this pair of places, decided offline (0 requests). */
+export const hubsFor = (from: GeocodeSuggestion, to: GeocodeSuggestion) =>
+  selectHubs([from.lat, from.lon], [to.lat, to.lon], { max: HUB_MAX_COUNT, exclude: [from.name, to.name] });
+
+export interface HubSearchResult {
+  /** Combined raw itineraries (each carries `viaHub`), duplicates of the direct ones removed. */
+  itineraries: unknown[];
+  /** Hubs that were really queried (they cost requests even when nothing was found). */
+  tried: string[];
+}
+
+/**
+ * The same trip through other transfer hubs: for each hub two requests (origin -> hub, then hub -> destination
+ * from the arrival plus the transfer buffer), one hub after another. Only on the user's explicit request; the daily
+ * budget is checked before every hub, identical queries come from the cache for free.
+ */
+export async function searchViaHubs(
+  from: GeocodeSuggestion,
+  to: GeocodeSuggestion,
+  whenIso: string,
+  requestDate: string,
+  direct: unknown[],
+  signal?: AbortSignal,
+): Promise<HubSearchResult> {
+  const combined: RawItin[] = [];
+  const tried: string[] = [];
+  for (const { hub } of hubsFor(from, to)) {
+    if (planBudget.remaining() < HUB_REQUESTS) break;
+    const at = `${hub.ref.lat},${hub.ref.lon}`;
+    tried.push(hub.ref.name);
+    try {
+      const joined = await metered(planBudget, async () => {
+        const budget = new SearchBudget(HUB_REQUESTS);
+        const opts = { numItineraries: FAST_QUERY_ITINERARIES, maxTransfers: 5, budget, signal };
+        const first = pickFirstLeg(allItineraries(await client.plan(`${from.lat},${from.lon}`, at, whenIso, opts)) as RawItin[], requestDate);
+        if (!first) return null;
+        const secondRaw = allItineraries(await client.plan(at, `${to.lat},${to.lon}`, secondLegTime(first), opts)) as RawItin[];
+        const second = pickSecondLeg(secondRaw, Date.parse(first.endTime));
+        return second ? combineViaHub(first, second, hub.ref.name) : null;
+      });
+      if (joined) combined.push(joined);
+    } catch (e) {
+      // no connection to/from this hub: just no variant through it; anything else (abort, budget, network) is reported
+      if (!(e instanceof MotisError)) throw e;
+    }
+  }
+  return { itineraries: dedupeVia(direct as RawItin[], combined), tried };
 }

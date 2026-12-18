@@ -27,7 +27,7 @@ export const BAHNCARD_TIP_JOURNEYS = 2;
 // Raw Transitous (MOTIS v6) itinerary/leg: only what this adapter reads.
 interface TPlace { name: string; lat: number; lon: number; tz?: string }
 interface TLeg { mode: string; from: TPlace; to: TPlace; startTime: string; endTime: string; agencyName?: string | null; routeShortName?: string | null }
-interface TItinerary { startTime: string; endTime: string; legs: TLeg[] }
+interface TItinerary { startTime: string; endTime: string; legs: TLeg[]; viaHub?: string }
 
 const RAIL_MODES = new Set(["HIGHSPEED_RAIL", "LONG_DISTANCE", "NIGHT_RAIL", "REGIONAL_FAST_RAIL", "REGIONAL_RAIL", "RAIL"]);
 const SOURCE_LABELS: Record<string, string> = {
@@ -209,7 +209,7 @@ function plainItinerary(it: TItinerary, index: number): Itinerary | null {
     transfers.push({ place: transit[k].to.name, minutes: gap, risk: "ok" });
   }
   const dur = Math.round((Date.parse(transit[transit.length - 1].endTime) - Date.parse(transit[0].startTime)) / 60000);
-  return { id: `p${index}-${it.startTime}`, legs, transfers, totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length, arriveDayOffset: arriveDayOffset(transit[0].startTime, transit[0].from.tz, transit[transit.length - 1].endTime, transit[transit.length - 1].to.tz) };
+  return { id: `p${index}-${it.startTime}`, viaHub: it.viaHub, legs, transfers, totalPln: 0, durationMin: dur, status: "unconfirmed", partial: true, noPrice: true, pricedLegs: 0, totalLegs: legs.length, arriveDayOffset: arriveDayOffset(transit[0].startTime, transit[0].from.tz, transit[transit.length - 1].endTime, transit[transit.length - 1].to.tz) };
 }
 
 /** Prices every itinerary for the given profile and ranks it with core/. Pure: same input, same output. */
@@ -321,6 +321,7 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
     const status = uiLegs.reduce<PriceStatus>((w, l) => (RANK[l.status] > RANK[w] ? l.status : w), "official");
     return {
       bahncardTip: bahncardTipFor(b.core, profile),
+      viaHub: b.it.viaHub,
       id: `${b.index}-${b.it.startTime}`,
       tag: tags.get(b.core),
       legs: uiLegs,

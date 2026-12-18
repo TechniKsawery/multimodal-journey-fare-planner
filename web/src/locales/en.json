@@ -172,5 +172,21 @@
   "cat_rozrywka": "Entertainment and viewpoints",
   "cat_gastronomia": "Food",
   "cat_natura": "Nature and parks",
-  "bcTip": "Tip: {name} ({card}/year) may pay off. The DB ticket on this route: about {with} instead of {without} (estimate, Flexpreis upper bound). With {n} trips a year you would save about {saving} a year after the card price."
+  "bcTip": "Tip: {name} ({card}/year) may pay off. The DB ticket on this route: about {with} instead of {without} (estimate, Flexpreis upper bound). With {n} trips a year you would save about {saving} a year after the card price.",
+  "hubTitle": "Compare via other hubs",
+  "hubHint": "I will check the same trip with a change at: {hubs}. That is up to {n} extra requests to the routing service (they count towards the daily limit). Results are added to the list.",
+  "hubRun": "Compare",
+  "hubRunning": "Checking hubs…",
+  "hubNoBudget": "Not enough requests left in the daily limit to check more hubs.",
+  "hubVia": "via {hub}",
+  "hubNone": "There is no separate same-day connection via {hubs} (or it repeats a direct result).",
+  "hubCompareTitle": "Hubs compared with the direct route",
+  "hubNoPrice": "no full price to compare",
+  "hubSame": "same",
+  "hubCheaper": "{d} cheaper",
+  "hubDearer": "{d} more",
+  "hubLonger": "{d} longer",
+  "hubShorter": "{d} shorter",
+  "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
+  "hubNote": "The comparison only uses variants with a full price. The legs are bought as separate tickets; prices are estimates as marked on each leg."
 }

@@ -172,5 +172,21 @@
   "cat_rozrywka": "Ocio y miradores",
   "cat_gastronomia": "Gastronomía",
   "cat_natura": "Naturaleza y parques",
-  "bcTip": "Consejo: {name} ({card}/año) puede compensar. El billete DB en esta ruta: unos {with} en lugar de {without} (estimación, límite superior Flexpreis). Con {n} viajes al año ahorrarías unos {saving} al año tras descontar el precio de la tarjeta."
+  "bcTip": "Consejo: {name} ({card}/año) puede compensar. El billete DB en esta ruta: unos {with} en lugar de {without} (estimación, límite superior Flexpreis). Con {n} viajes al año ahorrarías unos {saving} al año tras descontar el precio de la tarjeta.",
+  "hubTitle": "Comparar por otros nodos",
+  "hubHint": "Comprobaré el mismo viaje con transbordo en: {hubs}. Son hasta {n} consultas más al servicio de rutas (cuentan para el límite diario). Los resultados se añaden a la lista.",
+  "hubRun": "Comparar",
+  "hubRunning": "Comprobando nodos…",
+  "hubNoBudget": "Quedan pocas consultas en el límite diario para comprobar más nodos.",
+  "hubVia": "vía {hub}",
+  "hubNone": "Vía {hubs} no hay una conexión distinta el mismo día (o repite un resultado directo).",
+  "hubCompareTitle": "Nodos frente a la ruta directa",
+  "hubNoPrice": "sin precio completo para comparar",
+  "hubSame": "igual",
+  "hubCheaper": "{d} más barato",
+  "hubDearer": "{d} más caro",
+  "hubLonger": "{d} más largo",
+  "hubShorter": "{d} más corto",
+  "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
+  "hubNote": "La comparación solo usa variantes con precio completo. Los tramos se compran como billetes separados; los precios son estimaciones, como se indica en cada tramo."
 }

@@ -9,7 +9,9 @@ import { SearchPanel, type Query } from './components/SearchPanel';
 import { BudgetExceededError } from './transitous';
 import { BudgetExceededError as PerSearchBudgetError } from '../../core/src/routing/errors';
 import { MotisError } from '../../core/src/routing/errors';
-import { planBudget, searchRoutes, suggest, type GeocodeSuggestion } from './search/service';
+import { HubCompare } from './components/HubCompare';
+import { HUB_REQUESTS, hubsFor, planBudget, searchRoutes, searchViaHubs, suggest, type GeocodeSuggestion } from './search/service';
+import { compareHubs } from './search/hubs';
 import { buildResults } from './search/adapt';
 import { comparePrice } from './search/sort';
 import { warningsFor } from '../../core/src/fares/foreignerEligibility';
@@ -57,6 +59,10 @@ export function App() {
     time: nowHHMM(),
   });
   const [raw, setRaw] = useState<unknown[] | null>(null);
+  const [hubRaw, setHubRaw] = useState<unknown[]>([]);
+  const [hubTried, setHubTried] = useState<string[] | undefined>(undefined);
+  const [hubBusy, setHubBusy] = useState(false);
+  const lastSearch = useRef<{ from: GeocodeSuggestion; to: GeocodeSuggestion; whenIso: string; date: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrKey | null>(null);
   const [detail, setDetail] = useState('');
@@ -109,6 +115,9 @@ export function App() {
     setBusy(true);
     setError(null);
     setDetail('');
+    setHubRaw([]);
+    setHubTried(undefined);
+    lastSearch.current = null;
     document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
       const when = new Date(`${override?.date ?? query.date}T${override?.time ?? query.time}`);
@@ -127,6 +136,7 @@ export function App() {
       if (ctrl.signal.aborted) return;
       console.info('[search] itineraries from Transitous:', itineraries.length);
       setRaw(itineraries);
+      lastSearch.current = { from, to, whenIso: when.toISOString(), date: override?.date ?? query.date };
       setSent(`${from.name} → ${to.name}, ${override?.date ?? query.date} ${override?.time ?? query.time}`);
       setSentDate(override?.date ?? query.date);
       setSentTo(to.name);
@@ -154,14 +164,41 @@ export function App() {
     }
   }
 
+  async function runHubs() {
+    const ctx = lastSearch.current;
+    if (!ctx || !raw || hubBusy) return;
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    setHubBusy(true);
+    try {
+      const r = await searchViaHubs(ctx.from, ctx.to, ctx.whenIso, ctx.date, raw, ctrl.signal);
+      if (ctrl.signal.aborted) return;
+      setHubRaw(r.itineraries);
+      setHubTried(r.tried);
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return;
+      console.error('[hubs] failed', e);
+      setError(errorKey(e));
+    } finally {
+      setHubBusy(false);
+      setLeft(planBudget.remaining());
+    }
+  }
+
   const allResults = useMemo(() => {
     try {
-      return raw ? buildResults(raw, profile, sentDate || undefined) : [];
+      return raw ? buildResults([...raw, ...hubRaw], profile, sentDate || undefined) : [];
     } catch (e) {
       console.error('buildResults failed', e);
       return [];
     }
-  }, [raw, profile, sentDate]);
+  }, [raw, hubRaw, profile, sentDate]);
+
+  const hubRows = useMemo(() => compareHubs(allResults, (i) => i.viaHub), [allResults]);
+  const hubNames = useMemo(() => {
+    const c = lastSearch.current;
+    return c ? hubsFor(c.from, c.to).map((x) => x.hub.ref.name) : [];
+  }, [raw]);
 
   const fullyPricedCount = useMemo(
     () => allResults.filter((it) => !it.partial && !it.noPrice).length,
@@ -366,6 +403,17 @@ export function App() {
                 );
                 return tip ? <BahnCardTip tip={tip} t={t} lang={lang} /> : null;
               })()}
+              <HubCompare
+                hubs={hubNames}
+                requestsPerRun={hubNames.length * HUB_REQUESTS}
+                budgetLeft={left}
+                busy={hubBusy}
+                tried={hubTried}
+                rows={hubRows}
+                onRun={() => void runHubs()}
+                t={t}
+                lang={lang}
+              />
               {results.length === 0 ? (
                 <div class="muted">
                   <p>{t.filter_no_results}</p>

@@ -172,5 +172,21 @@
   "cat_rozrywka": "Entertainment en uitzichtpunten",
   "cat_gastronomia": "Eten",
   "cat_natura": "Natuur en parken",
-  "bcTip": "Tip: {name} ({card}/jaar) kan lonen. Het DB-ticket op deze route: ongeveer {with} in plaats van {without} (schatting, Flexpreis-bovengrens). Met {n} reizen per jaar bespaar je ongeveer {saving} per jaar na aftrek van de kaartprijs."
+  "bcTip": "Tip: {name} ({card}/jaar) kan lonen. Het DB-ticket op deze route: ongeveer {with} in plaats van {without} (schatting, Flexpreis-bovengrens). Met {n} reizen per jaar bespaar je ongeveer {saving} per jaar na aftrek van de kaartprijs.",
+  "hubTitle": "Vergelijk via andere knooppunten",
+  "hubHint": "Ik controleer dezelfde reis met overstap in: {hubs}. Dat zijn maximaal {n} extra verzoeken aan de routeservice (ze tellen mee voor de daglimiet). De resultaten komen in de lijst.",
+  "hubRun": "Vergelijken",
+  "hubRunning": "Knooppunten controleren…",
+  "hubNoBudget": "Te weinig verzoeken over in de daglimiet om meer knooppunten te controleren.",
+  "hubVia": "via {hub}",
+  "hubNone": "Via {hubs} is er geen aparte verbinding op dezelfde dag (of ze herhaalt een direct resultaat).",
+  "hubCompareTitle": "Knooppunten vergeleken met de directe route",
+  "hubNoPrice": "geen volledige prijs om te vergelijken",
+  "hubSame": "gelijk",
+  "hubCheaper": "{d} goedkoper",
+  "hubDearer": "{d} duurder",
+  "hubLonger": "{d} langer",
+  "hubShorter": "{d} korter",
+  "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
+  "hubNote": "De vergelijking gebruikt alleen varianten met een volledige prijs. De trajecten worden als losse tickets gekocht; prijzen zijn schattingen, zoals bij elk traject aangegeven."
 }
