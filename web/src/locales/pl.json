@@ -199,5 +199,6 @@
   "assume_pkpYouth": "PKP: z wieku zakładamy ulgę 37% dla dzieci i młodzieży szkolnej; wymaga ona legitymacji szkolnej, a dziecko 4–6 lat bez legitymacji może mieć inne zasady. Sprawdź warunki u przewoźnika.",
   "assume_wroclawPupil": "Wrocław: z wieku 8–17 lat zakładamy, że masz legitymację szkolną (uczniowie jeżdżą bezpłatnie). Bez niej bilet kosztuje więcej.",
   "assume_lublinPupil": "Lublin: z wieku zakładamy, że jesteś uczniem z legitymacją szkolną (przejazd bezpłatny lub ulgowy). Wiek sam tego nie dowodzi.",
+  "assume_krakowPupil": "Kraków: ulga 50% z wieku kończy się na 16. roku życia; w wieku 16–17 lat zakładamy, że masz legitymację szkolną. Bez niej bilet kosztuje tyle co dla dorosłych.",
   "assume_zvonPupil": "Görlitz–Zgorzelec: bilet ulgowy dotyczy uczniów do 15. urodzin; zakładamy status ucznia, którego wiek sam nie potwierdza."
 }

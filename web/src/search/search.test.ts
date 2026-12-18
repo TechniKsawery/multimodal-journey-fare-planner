@@ -278,7 +278,8 @@ describe("assumptions (age-only discounts)", () => {
   it("lists the active rules per profile", () => {
     const keys = (p: Profile) => activeAssumptions(p).map((r) => r.key);
     expect(keys({ ...kid, age: 12 })).toEqual(["pkpYouth", "wroclawPupil", "lublinPupil", "zvonPupil"]);
-    expect(keys({ ...kid, age: 16 })).toEqual(["pkpYouth", "wroclawPupil", "lublinPupil"]);
+    expect(keys({ ...kid, age: 16 })).toEqual(["pkpYouth", "wroclawPupil", "lublinPupil", "krakowPupil"]);
+    expect(keys({ ...kid, age: 16, overrides: { mpk_krakow_ulgowy: false } })).not.toContain("krakowPupil");
     expect(keys({ ...kid, age: 3 })).toEqual(["zvonPupil"]);
     expect(keys({ ...kid, age: 30 })).toEqual([]);
     expect(keys({ ...kid, overrides: { mpk_wroclaw_bezplatny: false } })).not.toContain("wroclawPupil");

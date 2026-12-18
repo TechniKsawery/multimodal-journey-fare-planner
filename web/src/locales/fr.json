@@ -195,5 +195,6 @@
   "assume_pkpYouth": "PKP : d’après votre âge, nous supposons la réduction de 37 % pour enfants et scolaires ; elle exige une carte scolaire, et un enfant de 4 à 6 ans sans carte peut être traité autrement. Vérifiez les conditions du transporteur.",
   "assume_wroclawPupil": "Wrocław : d’après votre âge (8–17 ans), nous supposons que vous avez une carte scolaire (les élèves voyagent gratuitement). Sans elle, le billet coûte plus cher.",
   "assume_lublinPupil": "Lublin : d’après votre âge, nous supposons que vous êtes élève avec carte scolaire (trajet gratuit ou réduit). L’âge seul ne le prouve pas.",
+  "assume_krakowPupil": "Cracovie : le demi-tarif lié à l'âge s'arrête à 16 ans ; à 16–17 ans nous supposons que tu as une carte scolaire. Sans elle, le billet coûte le tarif adulte.",
   "assume_zvonPupil": "Görlitz–Zgorzelec : le billet réduit s’adresse aux élèves jusqu’à 15 ans ; nous supposons le statut d’élève, que l’âge seul ne confirme pas."
 }

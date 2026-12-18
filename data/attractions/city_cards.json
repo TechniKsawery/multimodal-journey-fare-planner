@@ -180,7 +180,11 @@
       "custom_discounts": {
         "krakow_stadion_wisly": 0.0,
         "krakow_wawel": 0.0,
-        "krakow_schindler_factory": 0.0
+        "krakow_schindler_factory": 0.0,
+        "krakow_mnk_sukiennice": 100.0,
+        "krakow_czartoryski": 100.0,
+        "krakow_kopiec_kosciuszki": 100.0,
+        "krakow_rynek_underground": 0.0
       },
       "variants": [
         {
@@ -252,6 +256,41 @@
         "krakow_schindler_factory": {
           "stara_znizka_proc": 20.0,
           "powod": "dopasowanie produktu niepotwierdzone (źródło: Krakowska Karta Turystyczna z krakow.travel, nasz wpis: Krakow City Pass z discovercracow.com) — 0% z flagą | 2026-10-12 kontrola krzyżowa: Krakow City Pass nie obejmuje Fabryki Schindlera -> jawne 0% bez flagi"
+        }
+      },
+      "custom_discount_sources": {
+        "krakow_mnk_sukiennice": {
+          "source_url": "https://discovercracow.com/krakow-city-pass-smart-way-to-explore-krakow/",
+          "verified_date": "2026-12-18"
+        },
+        "krakow_czartoryski": {
+          "source_url": "https://discovercracow.com/krakow-city-pass-smart-way-to-explore-krakow/",
+          "verified_date": "2026-12-18"
+        },
+        "krakow_kopiec_kosciuszki": {
+          "source_url": "https://discovercracow.com/krakow-city-pass-smart-way-to-explore-krakow/",
+          "verified_date": "2026-12-18"
+        }
+      },
+      "_zrodla_znizek_2026_12_18": {
+        "krakow_mnk_sukiennice": {
+          "znizka_proc": 100.0,
+          "cytat": "Attractions Included: 8. Gallery of 19th-Century Polish Art in the Sukiennice",
+          "uwaga": "Wstęp wliczony w Krakow City Pass (discovercracow.com), więc zniżka 100%."
+        },
+        "krakow_czartoryski": {
+          "znizka_proc": 100.0,
+          "cytat": "Attractions Included: 20. The Princes Czartoryski Museum",
+          "uwaga": "Wstęp wliczony w Krakow City Pass, więc zniżka 100%."
+        },
+        "krakow_kopiec_kosciuszki": {
+          "znizka_proc": 100.0,
+          "cytat": "Attractions Included: 11. Kościuszko Mound",
+          "uwaga": "Wstęp wliczony w Krakow City Pass; strona kopca potwierdza honorowanie 'Karty Krakowskiej' bez kwoty."
+        },
+        "krakow_rynek_underground": {
+          "znizka_proc": 0.0,
+          "uwaga": "Nie ma go na liście 21 obiektów Krakow City Pass (sprawdzone 2026-12-18), więc jawne 0% bez flagi."
         }
       }
     },
