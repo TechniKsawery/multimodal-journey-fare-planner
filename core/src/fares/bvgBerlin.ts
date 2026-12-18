@@ -29,6 +29,22 @@ function chooseTicket(durationMin: number, strefa: string | null, bilety: Table[
   return pickTicket(bilety, durationMin);
 }
 
+const pl = (kwota: number): string => formatFixed(kwota, 2).replace(".", ",");
+
+/** Hint about cheaper multi-ride tickets; description only, the ride amount stays the single-ticket price. */
+function wskazowkaWielokrotna(bilet: Table, ulgowy: boolean): string {
+  const klucz = ulgowy ? "ulgowy" : "normalny";
+  const czesci: string[] = [];
+  const cztery = bilet["cztery_przejazdy"]?.[klucz];
+  if (cztery !== undefined && cztery !== null) {
+    czesci.push(`4-Fahrten-Karte ${pl(cztery)} € (ok. ${pl(cztery / 4)} € za przejazd)`);
+  }
+  const doba = bilet["doba"]?.[klucz];
+  if (doba !== undefined && doba !== null) czesci.push(`24-Stunden-Karte ${pl(doba)} €`);
+  if (czesci.length === 0) return "";
+  return " Przy kilku przejazdach taniej: " + czesci.join(" lub ") + ".";
+}
+
 export function estimate(segment: Segment): PriceEstimate {
   if (segment.carrier !== Carrier.BVG_BERLIN) {
     throw new ValueError(`nieprawidłowy przewoźnik dla kalkulatora BVG Berlin: ${segment.carrier}`);
@@ -84,6 +100,7 @@ export function estimate(segment: Segment): PriceEstimate {
         ? ` Czas jazdy (${formatFixed(duration, 0)} min) przekracza najdłuższy dostępny ` +
           `bilet (${bilet["wazny_min"]} min) — cena to szacunek.`
         : "") +
+      (amount > 0 ? wskazowkaWielokrotna(bilet, ulgowy) : "") +
       (wiekUlgowy && !segment.discounts.bvg_berlin_ulgowy && !schwerbehindert
         ? " Taryfa ulgowa z wieku (Ermäßigungstarif 6-14 lat)."
         : ""),
