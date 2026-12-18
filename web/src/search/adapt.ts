@@ -20,6 +20,7 @@ import { buildItinerary, pickRecommendations } from "../../../core/src/routing/s
 import type { Itinerary, Leg, Mode, PriceStatus, Profile, Transfer, Walk } from "../types";
 import { suggestBahncardForItinerary } from "../../../core/src/routing/cardSuggestions";
 import { toDiscountProfile } from "./profile";
+import { activeAssumptions, type AssumptionKey } from "./assumptions";
 
 /** Assumed trips a year for the BahnCard tip (same default as core/ and the old app). */
 export const BAHNCARD_TIP_JOURNEYS = 2;
@@ -84,6 +85,23 @@ export function priceOne(leg: CoreLeg, discounts: DiscountProfile): PricedLeg {
     note: cleanNote(pl.notes) || undefined,
   };
   return { ...pl, breakdown: { ...bd, ui } };
+}
+
+/** Assumptions (age-only defaults) that this leg's price depends on: the leg is priced again without them and compared. */
+export function assumptionsOf(
+  leg: CoreLeg,
+  priced: PricedLeg,
+  discounts: DiscountProfile,
+  rules: ReturnType<typeof activeAssumptions>,
+): AssumptionKey[] {
+  if (leg.mode === LegMode.WALK || rules.length === 0 || metaOf(priced).status === "unconfirmed") return [];
+  const out: AssumptionKey[] = [];
+  for (const r of rules) {
+    if (r.carrier && priced.carrier !== r.carrier) continue;
+    const alt = priceOne(leg, r.without(discounts));
+    if (priceKnown(alt) && (alt.amount !== priced.amount || alt.currency !== priced.currency)) out.push(r.key);
+  }
+  return out;
 }
 
 const metaOf = (pl: PricedLeg): PriceMeta => (pl.breakdown["ui"] as PriceMeta | undefined) ?? { status: "official" };
@@ -257,14 +275,16 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
   const valid = input.filter(isValidItinerary);
   const { list: raw, other } = requestDate ? splitByDay(valid, requestDate) : { list: valid, other: new Map<TItinerary, { date: string; offset: number }>() };
   const discounts = toDiscountProfile(profile);
+  const rules = activeAssumptions(profile);
   const fallbacks: Itinerary[] = [];
   const built = raw.flatMap((it, index) => {
     try {
       const coreLegs = itineraryToLegs(it as unknown as Raw);
       const priced = coreLegs.map((leg) => priceOne(leg, discounts));
+      const assumed = priced.map((pl, k) => assumptionsOf(coreLegs[k], pl, discounts, rules));
       const core = buildItinerary(`v${index}`, priced);
       const transit = it.legs.filter((l) => l.mode !== "WALK");
-      return [{ index, it, coreLegs, priced, core, transit }];
+      return [{ index, it, coreLegs, priced, assumed, core, transit }];
     } catch (e) {
       // A pricing problem must never hide the connection itself: show it without a price.
       console.error("pricing failed for itinerary", index, e);
@@ -315,7 +335,13 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
 
   function toUi(b: (typeof usable)[number]): Itinerary {
     const nonWalk = b.priced.filter((pl) => pl.leg.mode !== LegMode.WALK);
-    const uiLegs = nonWalk.map((pl, k) => toUiLeg(b.transit[k], pl));
+    const assumedByLeg = new Map(b.priced.map((pl, k) => [pl, b.assumed[k]] as const));
+    const uiLegs = nonWalk.map((pl, k) => {
+      const leg = toUiLeg(b.transit[k], pl);
+      const a = assumedByLeg.get(pl) ?? [];
+      return a.length ? { ...leg, assumptions: a } : leg;
+    });
+    const assumptions = [...new Set(uiLegs.flatMap((l) => l.assumptions ?? []))];
     const transfers: Transfer[] = [];
     for (let k = 0; k + 1 < nonWalk.length; k++) {
       const a = nonWalk[k].leg;
@@ -343,6 +369,7 @@ export function buildResults(input: unknown[], profile: Profile, requestDate?: s
       id: `${b.index}-${b.it.startTime}`,
       tag: tags.get(b.core),
       legs: uiLegs,
+      ...(assumptions.length ? { assumptions } : {}),
       transfers,
       walks: walksOf(b.it),
       totalPln: b.core.total_price_pln,

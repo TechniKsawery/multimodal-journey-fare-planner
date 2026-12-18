@@ -128,6 +128,18 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
         </div>
       </div>
 
+      {!!it.assumptions?.length && (
+        <div class="assume" role="note">
+          <b>⚠ {t.assumeTitle}</b>
+          <ul>
+            {it.assumptions.map((k) => (
+              <li key={k}>{t[`assume_${k}` as keyof Dict] as string}</li>
+            ))}
+          </ul>
+          <span class="muted">{t.assumeHint}</span>
+        </div>
+      )}
+
       <button
         class="toggle"
         aria-expanded={open}

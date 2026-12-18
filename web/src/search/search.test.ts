@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arriveDayOffset, buildResults, cleanNote, isValidItinerary, walksOf } from "./adapt";
 import { toDiscountProfile } from "./profile";
+import { activeAssumptions } from "./assumptions";
 import { eicDomestic, iceDomestic, icDomestic, impossible, mixed } from "./fixtures/poznan-berlin";
 import type { Profile } from "../types";
 
@@ -255,5 +256,31 @@ describe("walksOf", () => {
   it("is attached to built itineraries", () => {
     const [r] = buildResults([mixed], none);
     expect(r.walks?.some((w) => w.minutes === 5 && w.before === 1)).toBe(true);
+  });
+});
+
+describe("assumptions (age-only discounts)", () => {
+  const kid: Profile = { status: 'none', idCountry: 'pl', age: 10, bahncard: 'none' };
+  it("warns when the PKP price rests on the age-only youth relief", () => {
+    const [r] = buildResults([icDomestic], kid);
+    expect(r.assumptions).toEqual(["pkpYouth"]);
+    expect(r.legs[0].assumptions).toEqual(["pkpYouth"]);
+  });
+  it("no warning for an adult, a confirmed pupil, or a hand-picked relief", () => {
+    expect(buildResults([icDomestic], none)[0].assumptions).toBeUndefined();
+    expect(buildResults([icDomestic], { ...kid, status: 'pupil' })[0].assumptions).toBeUndefined();
+    expect(buildResults([icDomestic], { ...kid, overrides: { pkp_ulga_kod: 'dzieci_mlodziez_szkolna_do_24_lat' } })[0].assumptions).toBeUndefined();
+  });
+  it("no warning on a leg the assumption does not change (DB leg, same price with or without)", () => {
+    const [r] = buildResults([iceDomestic], kid);
+    expect(r.assumptions).toBeUndefined();
+  });
+  it("lists the active rules per profile", () => {
+    const keys = (p: Profile) => activeAssumptions(p).map((r) => r.key);
+    expect(keys({ ...kid, age: 12 })).toEqual(["pkpYouth", "wroclawPupil", "lublinPupil", "zvonPupil"]);
+    expect(keys({ ...kid, age: 16 })).toEqual(["pkpYouth", "wroclawPupil", "lublinPupil"]);
+    expect(keys({ ...kid, age: 3 })).toEqual(["zvonPupil"]);
+    expect(keys({ ...kid, age: 30 })).toEqual([]);
+    expect(keys({ ...kid, overrides: { mpk_wroclaw_bezplatny: false } })).not.toContain("wroclawPupil");
   });
 });
