@@ -18,7 +18,8 @@
       "custom_discounts": {
         "berlin_fernsehturm": 25.0,
         "berlin_olympiastadion": 22.7,
-        "berlin_museumsinsel": 0.0
+        "berlin_museumsinsel": 0.0,
+        "berlin_dom": 26.7
       },
       "variants": [
         {
@@ -80,6 +81,10 @@
         "berlin_olympiastadion": {
           "source_url": "https://www.berlin-welcomecard.de/de/partner/olympiastadion-berlin-besucherzentrum",
           "verified_date": "2026-10-12"
+        },
+        "berlin_dom": {
+          "source_url": "https://www.berlinerdom.de/en/visiting/visitor-offers/",
+          "verified_date": "2026-12-18"
         }
       },
       "_zrodla_znizek_2026_10_12": {
@@ -104,6 +109,13 @@
           "uwaga": "Kontrola krzyżowa 2026-10-12 (B3): Classic nie daje żadnej zniżki na Museumsinsel (znany brak zniżki, nie luka w danych). Wstęp bezpłatny dają tylko 'Berlin WelcomeCard Museumsinsel' oraz 'Berlin WelcomeCard all inclusive' (tego wariantu nie mamy w katalogu).",
           "data": "2026-10-12",
           "weryfikacja": "źródło wg Gemini, niezweryfikowane niezależnie (research/zrodla-krzyzowa-kontrola.md, gałąź gemini/zrodla-krzyz); domeny operatorów zablokowane dla CCR"
+        }
+      },
+      "_zrodla_znizek_2026_12_18": {
+        "berlin_dom": {
+          "znizka_proc": 26.7,
+          "cytat": "Standard 15 EUR; Berlin WelcomeCard 11 EUR (oficjalna strona katedry, zakładka oferta dla zwiedzających)",
+          "uwaga": "(15-11)/15 = 26,7%; zniżkę zweryfikowano na stronie operatora katedry, nie na liście partnerów WelcomeCard."
         }
       }
     },

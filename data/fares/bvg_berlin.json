@@ -13,7 +13,10 @@
     "data_weryfikacji": "2026-10-15"
   },
   "wiek_ulgowy": {
-    "zakres_wieku": [6, 14],
+    "zakres_wieku": [
+      6,
+      14
+    ],
     "zrodlo_url": "https://www.bvg.de/de/abos-und-tickets/alle-tickets/einzelfahrscheine/einzelfahrausweis",
     "drugie_zrodlo_url": "https://www.vbb.de/tickets/einzelfahrausweise/einzelfahrausweis/",
     "cytat": "Ermäßigungstarif: für Kinder von 6 bis 14 Jahren",
@@ -32,12 +35,58 @@
     "data_weryfikacji": "2026-10-12",
     "bvg_cytat": "Tarifbereich C: Berliner Umfeld (ca. 15 km um das Land Berlin) einschließlich der Stadt Potsdam und Flughafen BER ... ABC: Gesamtes Gebiet inkl. Flughafen BER",
     "vbb_cytat": "Wer ein Ticket für den Bereich Berlin AB besitzt und beispielsweise zum Flughafen BER muss, kann mit einem Anschlussticket für den Tarifbereich C dorthin fahren.",
-    "dodatkowe_url": ["https://www.bvg.de/de/touristen/an-und-abreise/flughafen-berlin-brandenburg", "https://www.vbb.de/pendlerinfos/weiterfahren-mit-der-bahn/"],
+    "dodatkowe_url": [
+      "https://www.bvg.de/de/touristen/an-und-abreise/flughafen-berlin-brandenburg",
+      "https://www.vbb.de/pendlerinfos/weiterfahren-mit-der-bahn/"
+    ],
     "uwaga": "Oficjalne źródła tego, że lotnisko BER leży w strefie C (bilet ABC) — vbb.de i bvg.de, data wg raportu research/zrodla-znizek-kart.md (gałąź gemini/zrodla-znizek). Źródło wg Gemini, niezweryfikowane niezależnie (domeny przewoźników niedostępne z chmury). Ceny (bilety_czasowe) bez zmian."
   },
   "bilety_czasowe": [
-    {"wazny_min": 15, "normalny": 2.80, "ulgowy": 2.10, "strefa": "Kurzstrecke"},
-    {"wazny_min": 120, "normalny": 4.00, "ulgowy": 2.50, "strefa": "AB"},
-    {"wazny_min": 120, "normalny": 5.00, "ulgowy": 3.50, "strefa": "ABC"}
-  ]
+    {
+      "wazny_min": 15,
+      "normalny": 2.8,
+      "ulgowy": 2.1,
+      "strefa": "Kurzstrecke"
+    },
+    {
+      "wazny_min": 120,
+      "normalny": 4.0,
+      "ulgowy": 2.5,
+      "strefa": "AB"
+    },
+    {
+      "wazny_min": 120,
+      "normalny": 5.0,
+      "ulgowy": 3.5,
+      "strefa": "ABC"
+    }
+  ],
+  "taryfa_od_2027": {
+    "obowiazuje_od": "2027-01-01",
+    "zrodlo_url": "https://www.bvg.de/dam/jcr:222a1091-b48d-4efe-abdc-f86b21bcff43/preise-2027.pdf",
+    "drugie_zrodlo_url": "https://www.vbb.de/news/neue-fahrpreise-im-vbb-zum-1-januar-2027/",
+    "data_weryfikacji": "2026-12-18",
+    "cytat": "BVG 'Preise 2027' (Bartarif Einzelfahrausweis, Regeltarif / Ermäßigungstarif): Kurzstrecke 2,90 € / 2,10 €; AB 4,00 € / 2,50 €; ABC 5,20 € / 3,60 €. VBB: 'Einzelticket Berlin AB kostet weiterhin 4,00 Euro', Kurzstrecke 2,90 € (wcześniej 2,80 €), ABC 5,20 €.",
+    "bilety_czasowe": [
+      {
+        "wazny_min": 15,
+        "normalny": 2.9,
+        "ulgowy": 2.1,
+        "strefa": "Kurzstrecke"
+      },
+      {
+        "wazny_min": 120,
+        "normalny": 4.0,
+        "ulgowy": 2.5,
+        "strefa": "AB"
+      },
+      {
+        "wazny_min": 120,
+        "normalny": 5.2,
+        "ulgowy": 3.6,
+        "strefa": "ABC"
+      }
+    ],
+    "_ceny_nieuzyte_2027": "Ceny z PDF 2027 jeszcze niemodelowane (kalkulator liczy pojedyncze przejazdy): 4-Fahrten-Karte AB 13,20 € / ulg. 8,00 €, ABC 17,60 € / 12,00 €; 24-Stunden-Karte AB 11,50 € / ulg. 7,60 €, ABC 13,20 € / 8,20 €; Kleingruppe AB 36,00 €, ABC 39,10 €."
+  }
 }

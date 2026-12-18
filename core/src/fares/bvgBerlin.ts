@@ -7,15 +7,26 @@ import { pickTicket, sortedTickets } from "./timed";
 
 const TABLE: Table = table;
 const BILETY = sortedTickets(TABLE);
+const TARYFA_2027 = TABLE["taryfa_od_2027"] as Table;
+const BILETY_2027 = sortedTickets(TARYFA_2027);
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Price list for the travel day: from the VBB price change (1.01.2027) the new prices; without a date (or with a malformed one) the 2026 list stays, so the result does not depend on the clock. */
+function priceList(travelDate: string | null): { bilety: Table[]; zrodlo: Table; rok: string } {
+  if (travelDate && travelDate >= TARYFA_2027["obowiazuje_od"] && ISO_DATE.test(travelDate)) {
+    return { bilety: BILETY_2027, zrodlo: TARYFA_2027, rok: "2027" };
+  }
+  return { bilety: BILETY, zrodlo: TABLE, rok: "2026" };
+}
 
 /** For a leg in zone C (strefa "ABC", e.g. BER airport) only the ABC ticket is valid. */
-function chooseTicket(durationMin: number, strefa: string | null): Table {
+function chooseTicket(durationMin: number, strefa: string | null, bilety: Table[]): Table {
   if (strefa === "ABC") {
-    const abc = BILETY.find((b) => b["strefa"] === "ABC");
+    const abc = bilety.find((b) => b["strefa"] === "ABC");
     if (!abc) throw new Error("StopIteration");
     return abc;
   }
-  return pickTicket(BILETY, durationMin);
+  return pickTicket(bilety, durationMin);
 }
 
 export function estimate(segment: Segment): PriceEstimate {
@@ -28,7 +39,8 @@ export function estimate(segment: Segment): PriceEstimate {
   if (dzieckoPonizej6(segment)) return bezplatneDziecko(segment, TABLE);
 
   const duration = segment.ride_duration_min;
-  const bilet = chooseTicket(duration, segment.tariff_zone);
+  const { bilety, zrodlo, rok } = priceList(segment.travel_date);
+  const bilet = chooseTicket(duration, segment.tariff_zone, bilety);
   const schwerbehindert = segment.discounts.bvg_berlin_schwerbehindert;
   const age = segment.discounts.age;
   const wiekUlgowy = age !== null && 6 <= age && age <= 14;
@@ -58,11 +70,11 @@ export function estimate(segment: Segment): PriceEstimate {
       bilet_wazny_min: bilet["wazny_min"],
       typ_biletu: typBiletu,
       strefa: bilet["strefa"] ?? "AB",
-      zrodlo_url: TABLE["zrodlo_url"] ?? null,
-      data_weryfikacji: TABLE["data_weryfikacji"] ?? null,
+      zrodlo_url: zrodlo["zrodlo_url"] ?? null,
+      data_weryfikacji: zrodlo["data_weryfikacji"] ?? null,
     },
     notes:
-      `Taryfa BVG/VBB Berlin (${TABLE["nazwa_przewoznika"]}, ważna od 1.01.2026): dobrano ` +
+      `Taryfa BVG/VBB Berlin (${TABLE["nazwa_przewoznika"]}, ważna od 1.01.${rok}): dobrano ` +
       `bilet ${bilet["strefa"]} (ważny ${bilet["wazny_min"]} min).` +
       (segment.tariff_zone === "ABC"
         ? " Odcinek zaczyna się lub kończy w strefie C (lotnisko BER) — bilet AB tam nie " +

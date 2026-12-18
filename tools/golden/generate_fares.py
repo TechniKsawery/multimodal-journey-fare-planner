@@ -155,7 +155,14 @@ def extras_for(carrier: Carrier) -> list[dict]:
             {"german_portion_fraction": 1.7},
         ]
     if carrier is C.BVG_BERLIN:
-        return [{}, {"tariff_zone": "ABC"}]
+        return [
+            {},
+            {"tariff_zone": "ABC"},
+            {"travel_date": "2026-12-31"},
+            {"travel_date": "2027-01-01"},
+            {"travel_date": "2027-01-01", "tariff_zone": "ABC"},
+            {"travel_date": "not-a-date"},
+        ]
     if carrier in (C.ZTM_LUBLIN, C.ZTM_WARSZAWA, C.MPK_KRAKOW, C.ZTM_POZNAN):
         return [
             {},

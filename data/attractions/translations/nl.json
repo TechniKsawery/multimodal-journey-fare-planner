@@ -81,11 +81,17 @@
     "poznan_fotoplastykon": "Toestel uit de 19e eeuw om stereoscopische 3D-foto's te bekijken, een van de weinige die in Europa nog werken.",
     "poznan_rogalowe_muzeum": "Interactieve workshop/show over de geschiedenis van de Sint-Maartenshoorn (rogal świętomarciński), met proeverij. De prijs is opgegeven als 'vanaf': hij kan verschillen per rondleidingsvariant.",
     "poznan_palmiarnia": "Een van de grootste palmenkassen van Europa, in het Wilsonpark, met collecties tropische planten en een kleine dierentuin (vogels, vissen). Prijslijst geldig vanaf 1-01-2025.",
-    "poznan_park_cytadela": "Het grootste park van Poznań, op het terrein van de voormalige Pruisische citadel. Toegang tot het park is gratis (de musea op het terrein hebben aparte tickets)."
+    "poznan_park_cytadela": "Het grootste park van Poznań, op het terrein van de voormalige Pruisische citadel. Toegang tot het park is gratis (de musea op het terrein hebben aparte tickets).",
+    "berlin_ddr_museum": "Interactief museum over het dagelijks leven in de DDR tegenover het Museumeiland: zit in een Trabant, stap een prefabflat binnen en open laden vol voorwerpen.",
+    "berlin_humboldt_forum": "Het herbouwde Berlijnse Stadspaleis met etnologische en Aziatische kunstcollecties en de geschiedenis van Berlijn; sommige delen (o.a. de beeldenhal en de kasteelkelder) zijn gratis toegankelijk.",
+    "berlin_dhm": "Het centrale museum over de Duitse geschiedenis aan Unter den Linden: vaste tentoonstelling van de middeleeuwen tot nu en wisseltentoonstellingen.",
+    "berlin_dom": "Monumentale kathedraal op het Museumeiland; het ticket omvat een audiogids en toegang tot het interieur, een jaar geldig vanaf aankoop.",
+    "berlin_zoo": "De oudste dierentuin van Duitsland met een van de grootste soortencollecties ter wereld, in de Tiergarten bij Zoologischer Garten."
   },
   "notes": {
     "essen_zeche_zollverein": "'vanaf'-prijs: de exploitant heeft meer dan 20 rondleidingsvarianten (1 uur vanaf 12,50 €, 2 uur vanaf 16,50 €); de ermäßigt-korting vanaf 9,50 € (1 uur) / 13,50 € (2 uur), maar wie er bij rondleidingen recht op heeft en de kinder-/gezinskortingen worden niet vermeld: kortingen mogelijk, bedrag onbevestigd",
     "berlin_fernsehturm": "'vanaf'-prijs: dynamische prijzen afhankelijk van tijd en dag (bijv. 24-29,50 € op één dag); kortingen (kinderen van 4-14 jaar enz.) bestaan, maar hun bedrag verandert mee met de prijs: kortingen mogelijk, bedrag onbevestigd, controleer aan de kassa/bij de reservering",
-    "koln_zoo": "'vanaf'-prijs: onlineprijzen zijn dynamisch (volwassene 22,50-29,50 €; kind 10,50-15 €; gereduceerd/senior 63+ 16,10-23 €): kortingen mogelijk, het bedrag hangt af van de datum"
+    "koln_zoo": "'vanaf'-prijs: onlineprijzen zijn dynamisch (volwassene 22,50-29,50 €; kind 10,50-15 €; gereduceerd/senior 63+ 16,10-23 €): kortingen mogelijk, het bedrag hangt af van de datum",
+    "berlin_zoo": "onlineprijs; aan de kassa kost een volwassenenticket 25 EUR (gereduceerd 14 EUR, kind 12,50 EUR)"
   }
 }

@@ -2279,6 +2279,178 @@
       ],
       "price_verified": false,
       "price_check_note": "2026-10-12: nie znaleziono oficjalnej strony parku z informacją o wstępie (strona poznan.pl o spacerze po parku podaje 'Wstęp wolny' tylko dla wydarzenia, nie dla parku); do potwierdzenia ręcznie"
+    },
+    {
+      "id": "berlin_ddr_museum",
+      "name": "DDR Museum",
+      "city": "berlin",
+      "category": "turystyka_kultura",
+      "description": "Interaktywne muzeum codziennego życia w NRD naprzeciw Wyspy Muzeów: można wsiąść do trabanta, wejść do mieszkania w bloku z wielkiej płyty i otwierać szuflady z eksponatami.",
+      "normal_price": 13.9,
+      "currency": "EUR",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: partnerstwa z Berlin WelcomeCard nie sprawdzono na stronie partnerów karty, więc zniżki nie liczymy.",
+      "address": "Karl-Liebknecht-Straße 1, 10178 Berlin",
+      "official_url": "https://www.ddr-museum.de/en/visit",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "muzeum",
+        "NRD",
+        "historia",
+        "interaktywne"
+      ],
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci poniżej 6 lat (bezpłatnie)",
+        "max_age": 5,
+        "source_url": "https://www.ddr-museum.de/en/visit",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      },
+      "student_price": {
+        "price": 8.5,
+        "label": "Uczeń/student (cena ulgowa, z legitymacją)",
+        "requires_status": "ważna legitymacja ucznia/studenta",
+        "source_url": "https://www.ddr-museum.de/en/visit",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "berlin_humboldt_forum",
+      "name": "Humboldt Forum",
+      "city": "berlin",
+      "category": "turystyka_kultura",
+      "description": "Odbudowany Pałac Berliński z wystawami kolekcji etnologicznych i sztuki azjatyckiej oraz historią Berlina; część przestrzeni (m.in. hala rzeźb, piwnica zamkowa) jest dostępna bezpłatnie.",
+      "normal_price": 14.0,
+      "currency": "EUR",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: Berlin WelcomeCard Classic nie figuruje wśród zniżek na stronie biletów Humboldt Forum (wstęp bezpłatny dają Museum Pass i Berlin Ticket S), więc zniżki nie liczymy.",
+      "_UWAGA_cena": "Cena biletu dziennego na wystawy od 13.07.2026 (14 EUR; ulgowy 7 EUR; bilet dwudniowy 18/9 EUR). Strona biletów nie wspomina o tarasie, nie sprawdzono.",
+      "address": "Schloßplatz, 10178 Berlin",
+      "official_url": "https://www.humboldtforum.org/en/visit/admission",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "muzeum",
+        "kultura",
+        "pałac",
+        "architektura"
+      ],
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci i młodzież do 19. roku życia (bezpłatnie)",
+        "max_age": 18,
+        "source_url": "https://www.humboldtforum.org/en/visit/admission",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      },
+      "student_price": {
+        "price": 7.0,
+        "label": "Uczeń/student do 30 lat (50% zniżki)",
+        "requires_status": "uczeń, student, wolontariusz lub praktykant do 30. roku życia",
+        "source_url": "https://www.humboldtforum.org/en/visit/admission",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "berlin_dhm",
+      "name": "Deutsches Historisches Museum",
+      "city": "berlin",
+      "category": "turystyka_kultura",
+      "description": "Główne muzeum historii Niemiec przy Unter den Linden: stała wystawa od średniowiecza po współczesność oraz wystawy czasowe.",
+      "normal_price": 7.0,
+      "currency": "EUR",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: partnerstwa z Berlin WelcomeCard nie sprawdzono, więc zniżki nie liczymy.",
+      "_UWAGA_cena": "Bilet pojedynczy 7 EUR (ulgowy 3,50 EUR), bilet łączony na wszystkie wystawy 10 EUR (ulgowy 5 EUR). Wstęp bezpłatny w 2027 r.: 27 stycznia, 8 marca, 23 maja, 20 czerwca. Strona nie wymienia studentów osobno, więc student_price nie jest wpisane.",
+      "address": "Unter den Linden 2, 10117 Berlin",
+      "official_url": "https://www.dhm.de/en/visit/",
+      "price_verified": true,
+      "highlight": false,
+      "tags": [
+        "muzeum",
+        "historia",
+        "Niemcy"
+      ],
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci i młodzież do 18 lat (bezpłatnie)",
+        "max_age": 17,
+        "source_url": "https://www.dhm.de/en/visit/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "berlin_dom",
+      "name": "Berliner Dom (Katedra Berlińska)",
+      "city": "berlin",
+      "category": "turystyka_kultura",
+      "description": "Monumentalna katedra na Wyspie Muzeów; w cenie biletu audioprzewodnik i wejście do wnętrza, ważne rok od zakupu.",
+      "normal_price": 15.0,
+      "currency": "EUR",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: zniżka 26,7% tylko dla Berlin WelcomeCard (custom_discounts karty ze źródłem); oficjalna strona katedry: 15 EUR vs 11 EUR z kartą.",
+      "address": "Am Lustgarten, 10178 Berlin",
+      "official_url": "https://www.berlinerdom.de/en/visiting/visitor-offers/",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "katedra",
+        "architektura",
+        "zabytek"
+      ],
+      "student_price": {
+        "price": 12.0,
+        "label": "Uczeń/student (cena ulgowa, z legitymacją)",
+        "requires_status": "ważna legitymacja ucznia/studenta",
+        "source_url": "https://www.berlinerdom.de/en/visiting/visitor-offers/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "berlin_zoo",
+      "name": "Zoo Berlin",
+      "city": "berlin",
+      "category": "rozrywka",
+      "description": "Najstarszy ogród zoologiczny w Niemczech z jedną z największych kolekcji gatunków na świecie, w Tiergarten przy Zoologischer Garten.",
+      "normal_price": 16.0,
+      "currency": "EUR",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: partnerstwa z Berlin WelcomeCard nie sprawdzono, więc zniżki nie liczymy.",
+      "_UWAGA_cena": "Ceny online (w kasie drożej): dorośli 16 EUR (kasa 25 EUR), ulgowy/studenci 9 EUR (kasa 14 EUR), dzieci 4-15 lat 7,50 EUR (kasa 12,50 EUR). Bilet Zoo + Akwarium: 24 EUR online (kasa 37 EUR), ulgowy 13/20 EUR, dzieci 11/17,50 EUR.",
+      "price_is_from": true,
+      "variable_pricing_note": "cena online; w kasie na miejscu bilet dla dorosłych kosztuje 25 EUR (ulgowy 14 EUR, dziecko 12,50 EUR)",
+      "address": "Hardenbergplatz 8, 10787 Berlin",
+      "official_url": "https://www.zoo-berlin.de/en/tickets/day-tickets",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "zoo",
+        "zwierzęta",
+        "rodzina"
+      ],
+      "child_price": {
+        "price": 7.5,
+        "label": "Dziecko 4-15 lat (cena online)",
+        "min_age": 4,
+        "max_age": 15,
+        "source_url": "https://www.zoo-berlin.de/en/tickets/day-tickets",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      },
+      "student_price": {
+        "price": 9.0,
+        "label": "Student od 16 lat (cena ulgowa online, z legitymacją)",
+        "requires_status": "ważna legitymacja studenta",
+        "source_url": "https://www.zoo-berlin.de/en/tickets/day-tickets",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
     }
   ],
   "_UWAGA_merge_42_49": "Scalono z PR #42/#49 (Hamburg/Monachium/Kolonia/Wrocław/Poznań, nowe miasta) zachowując zweryfikowane na żywo ceny Berlin/Gelsenkirchen/Kraków/Lublin/Dortmund/Essen z PR #48 (świeższa weryfikacja, 2026-10-10) dla wszystkich id obecnych w obu wersjach."
