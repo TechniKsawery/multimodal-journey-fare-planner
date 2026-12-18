@@ -21,6 +21,26 @@ def _cennik(travel_date: str | None) -> tuple[list[dict], dict, str]:
     return _BILETY, _TABLE, "2026"
 
 
+def _pl(kwota: float) -> str:
+    return f"{kwota:.2f}".replace(".", ",")
+
+
+def _wskazowka_wielokrotna(bilet: dict, ulgowy: bool) -> str:
+    """Podpowiedź o tańszych biletach na kilka przejazdów (4-Fahrten-Karte, 24-Stunden-Karte).
+    Tylko opis: kwota przejazdu zostaje ceną biletu jednorazowego."""
+    klucz = "ulgowy" if ulgowy else "normalny"
+    czesci = []
+    cztery = bilet.get("cztery_przejazdy", {}).get(klucz)
+    if cztery is not None:
+        czesci.append(f"4-Fahrten-Karte {_pl(cztery)} € (ok. {_pl(cztery / 4)} € za przejazd)")
+    doba = bilet.get("doba", {}).get(klucz)
+    if doba is not None:
+        czesci.append(f"24-Stunden-Karte {_pl(doba)} €")
+    if not czesci:
+        return ""
+    return " Przy kilku przejazdach taniej: " + " lub ".join(czesci) + "."
+
+
 def _wybierz_bilet(
     duration_min: float, strefa: str | None = None, bilety: list[dict] | None = None
 ) -> dict:
@@ -90,6 +110,7 @@ def estimate(segment: Segment) -> PriceEstimate:
                 if przekroczono
                 else ""
             )
+            + (_wskazowka_wielokrotna(bilet, ulgowy) if amount > 0 else "")
             + (
                 " Taryfa ulgowa z wieku (Ermäßigungstarif 6-14 lat)."
                 if wiek_ulgowy and not segment.discounts.bvg_berlin_ulgowy and not schwerbehindert

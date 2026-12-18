@@ -52,13 +52,24 @@
       "wazny_min": 120,
       "normalny": 4.0,
       "ulgowy": 2.5,
-      "strefa": "AB"
+      "strefa": "AB",
+      "cztery_przejazdy": {
+        "normalny": 12.4,
+        "ulgowy": 7.4
+      },
+      "doba": {
+        "normalny": 11.2
+      }
     },
     {
       "wazny_min": 120,
       "normalny": 5.0,
       "ulgowy": 3.5,
-      "strefa": "ABC"
+      "strefa": "ABC",
+      "cztery_przejazdy": {
+        "normalny": 16.8,
+        "ulgowy": 11.6
+      }
     }
   ],
   "taryfa_od_2027": {
@@ -72,21 +83,42 @@
         "wazny_min": 15,
         "normalny": 2.9,
         "ulgowy": 2.1,
-        "strefa": "Kurzstrecke"
+        "strefa": "Kurzstrecke",
+        "cztery_przejazdy": {
+          "normalny": 8.6,
+          "ulgowy": 6.8
+        }
       },
       {
         "wazny_min": 120,
         "normalny": 4.0,
         "ulgowy": 2.5,
-        "strefa": "AB"
+        "strefa": "AB",
+        "cztery_przejazdy": {
+          "normalny": 13.2,
+          "ulgowy": 8.0
+        },
+        "doba": {
+          "normalny": 11.5,
+          "ulgowy": 7.6
+        }
       },
       {
         "wazny_min": 120,
         "normalny": 5.2,
         "ulgowy": 3.6,
-        "strefa": "ABC"
+        "strefa": "ABC",
+        "cztery_przejazdy": {
+          "normalny": 17.6,
+          "ulgowy": 12.0
+        },
+        "doba": {
+          "normalny": 13.2,
+          "ulgowy": 8.2
+        }
       }
     ],
     "_ceny_nieuzyte_2027": "Ceny z PDF 2027 jeszcze niemodelowane (kalkulator liczy pojedyncze przejazdy): 4-Fahrten-Karte AB 13,20 € / ulg. 8,00 €, ABC 17,60 € / 12,00 €; 24-Stunden-Karte AB 11,50 € / ulg. 7,60 €, ABC 13,20 € / 8,20 €; Kleingruppe AB 36,00 €, ABC 39,10 €."
-  }
+  },
+  "_zrodlo_bilety_wielokrotne": "Pola cztery_przejazdy (4-Fahrten-Karte) i doba (24-Stunden-Karte) przy biletach służą tylko do podpowiedzi w opisie ceny, nie zmieniają kwoty przejazdu. 2027: BVG 'Preise 2027' (PDF, zweryfikowano 2026-12-18): 4-Fahrten-Karte Kurzstrecke 8,60/6,80, AB 13,20/8,00, ABC 17,60/12,00; 24-Stunden-Karte AB 11,50/7,60, ABC 13,20/8,20 (Regeltarif/Ermäßigungstarif). 2026: bvg.de/de/tickets-und-tarife/alle-tickets/einzelfahrscheine/4-fahrten-karte (AB 12,40 / ulgowy 7,40, ABC 16,80 / 11,60) i bvg.de/preise (24-Stunden-Karte od 11,20 € = AB, Regeltarif), zweryfikowano 2026-12-18; brak pozostałych cen 2026 w źródle, więc ich nie wpisano."
 }
