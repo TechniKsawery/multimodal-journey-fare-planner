@@ -21,6 +21,8 @@ export function baseDiscountProfile(p: Profile): DiscountProfile {
     out.pkp_ulga_kod = age !== null && age <= 26 ? PKP_STUDENT_CODE : "brak";
   } else if (p.status === "pupil") {
     out.pkp_ulga_kod = age !== null && age <= 24 ? PKP_PUPIL_CODE : "brak";
+    // Wrocław: pupils up to 21 ride free with a school ID (wroclaw.pl); from age alone only 8-17 is assumed.
+    if (age !== null && age <= 21) out.mpk_wroclaw_bezplatny = true;
   }
   return out;
 }

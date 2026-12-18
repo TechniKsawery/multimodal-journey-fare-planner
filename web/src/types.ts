@@ -29,11 +29,24 @@ export interface Transfer {
   risk: 'ok' | 'tight';
 }
 
+/** A walking section from the routing answer (access to the first stop, change between stops, egress). */
+export interface Walk {
+  /** Index of the leg this walk precedes; legs.length = after the last leg. */
+  before: number;
+  from: string;
+  to: string;
+  minutes: number;
+  /** Straight from the answer; absent when the service gave no distance. */
+  meters?: number;
+}
+
 export interface Itinerary {
   id: string;
   tag?: 'cheapest' | 'fastest' | 'safest';
   legs: Leg[];
   transfers: Transfer[];
+  /** Walking sections (not priced, not counted in legs). */
+  walks?: Walk[];
   totalPln: number;
   /** górna granica, gdy któryś odcinek ma widełki */
   totalPlnHigh?: number;

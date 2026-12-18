@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import type { Itinerary, Leg } from '../types';
+import type { Itinerary, Leg, Walk } from '../types';
 import { fmtDuration, tf, fmtMoney, type Dict, type Lang } from '../i18n';
 import { PriceBadge } from './PriceBadge';
 
@@ -42,6 +42,20 @@ function LegRow({ leg, t, lang }: { leg: Leg; t: Dict; lang: Lang }) {
         <b>{price}</b>
         <PriceBadge status={leg.status} t={t} />
       </div>
+    </li>
+  );
+}
+
+export function fmtMeters(m: number): string {
+  return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
+}
+
+function WalkRow({ w, t }: { w: Walk; t: Dict }) {
+  return (
+    <li class="walk">
+      🚶 {t.mode_walk}
+      {w.from !== w.to && `: ${w.from} → ${w.to}`} · {w.minutes} {t.minutes}
+      {w.meters !== undefined && ` · ${fmtMeters(w.meters)}`}
     </li>
   );
 }
@@ -128,6 +142,7 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
           <ol class="legs">
             {it.legs.map((leg, i) => (
               <>
+                {(it.walks ?? []).filter((w) => w.before === i && i === 0).map((w, k) => <WalkRow key={`w${i}-${k}`} w={w} t={t} />)}
                 <LegRow leg={leg} t={t} lang={lang} />
                 {it.transfers[i] && (
                   <li class={`transfer ${it.transfers[i].risk}`}>
@@ -135,6 +150,7 @@ export function ResultCard({ it, t, lang }: { it: Itinerary; t: Dict; lang: Lang
                     {it.transfers[i].risk === 'tight' && ` — ${t.tight}`}
                   </li>
                 )}
+                {(it.walks ?? []).filter((w) => w.before === i + 1).map((w, k) => <WalkRow key={`w${i + 1}-${k}`} w={w} t={t} />)}
               </>
             ))}
           </ol>
