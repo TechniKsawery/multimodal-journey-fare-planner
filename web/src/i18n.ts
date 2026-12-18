@@ -66,7 +66,7 @@ const STRING_KEYS = [
   'errTime', 'errPast', 'queryUsed', 'tryTomorrow', 'priceNote', 'noPrice', 'reason_crossBorder',
   'reason_premiumTrain', 'reason_unknownCategory', 'reason_flixbus', 'reason_local',
   'reason_otherCarrier', 'reason_calcError', 'reason_coreFallback', 'reason_noCoords',
-  'reason_noVerifiedDate', 'reason_dbModel', 'assumeTitle', 'assumeHint', 'assume_pkpYouth', 'assume_wroclawPupil', 'assume_lublinPupil', 'assume_zvonPupil', 'hubTitle', 'hubRun', 'hubRunning', 'hubNoBudget', 'hubCompareTitle', 'hubNoPrice', 'hubSame', 'hubNote', 'appError', 'reload', 'pageTitle', 'pageDescription',
+  'reason_noVerifiedDate', 'reason_dbModel', 'assumeTitle', 'assumeHint', 'assume_pkpYouth', 'assume_wroclawPupil', 'assume_lublinPupil', 'assume_zvonPupil', 'hubTitle', 'hubRun', 'hubRunning', 'hubNoBudget', 'hubCompareTitle', 'hubNoPrice', 'hubSame', 'hubNote', 'flightTitle', 'flightIntro', 'flightCarriers', 'flightPrice', 'flightSourceLink', 'flightRun', 'flightRunning', 'appError', 'reload', 'pageTitle', 'pageDescription',
 ] as const;
 
 type StringKey = (typeof STRING_KEYS)[number];

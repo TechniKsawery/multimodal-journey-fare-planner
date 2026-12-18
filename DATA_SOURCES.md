@@ -27,6 +27,7 @@ attribution rules; map data © OpenStreetMap contributors, ODbL).
 | OpenStreetMap extracts | https://download.geofabrik.de/ | ODbL, © OpenStreetMap contributors | `scripts/fetch_data.py` |
 | Fares, discounts, attractions, city cards | per-record `zrodlo_url` + `data_weryfikacji` in `data/fares/*.json`, `data/attractions/*.json` | facts with source links; operators' terms apply; entries with `price_verified: false` are unverified estimates | maintained by hand |
 | PKP Intercity "Super Promo International" prices | URL in `data/fares/pkp_spi_pl_de.json` (`_zrodlo_url`) | only numbers/rules are stored; full price-list text and PDF are not in the repo | maintained by hand |
+| Indicative flight routes (no prices) | `zrodlo` + `data_weryfikacji` per route in `data/flights/flight_routes.json` | which airlines fly a direct route and the typical flight time, from public route aggregators; no prices or timetables; verify with the airline | maintained by hand |
 
 Some research notes were produced with AI assistance and are marked "according to Gemini, not independently verified"
 until checked against the primary source.
