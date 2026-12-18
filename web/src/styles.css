@@ -254,6 +254,7 @@ legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; padding: 0;
 .note { font-size: 0.9rem; }
 .source { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .transfer { font-size: 0.85rem; color: var(--muted); padding-left: 64px; list-style: none; }
+.walk { font-size: 0.85rem; color: var(--muted); padding-left: 64px; list-style: none; }
 .transfer.tight { color: var(--warn-fg); font-weight: 600; }
 @media (min-width: 600px) {
   .leg { grid-template-columns: 56px 1fr auto; }
