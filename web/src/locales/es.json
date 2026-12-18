@@ -189,5 +189,11 @@
   "hubLonger": "{d} más largo",
   "hubShorter": "{d} más corto",
   "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
-  "hubNote": "La comparación solo usa variantes con precio completo. Los tramos se compran como billetes separados; los precios son estimaciones, como se indica en cada tramo."
+  "hubNote": "La comparación solo usa variantes con precio completo. Los tramos se compran como billetes separados; los precios son estimaciones, como se indica en cada tramo.",
+  "assumeTitle": "Este precio se basa en una suposición",
+  "assumeHint": "Marca el estado «Alumno» en el perfil o elige el descuento a mano en «Más opciones» para confirmar o quitar la suposición.",
+  "assume_pkpYouth": "PKP: por tu edad suponemos el descuento del 37 % para niños y escolares; exige carné escolar, y un niño de 4–6 años sin él puede recibir otro trato. Consulta las condiciones del operador.",
+  "assume_wroclawPupil": "Breslavia: por tu edad (8–17) suponemos que tienes carné escolar (los escolares viajan gratis). Sin él, el billete cuesta más.",
+  "assume_lublinPupil": "Lublin: por tu edad suponemos que eres escolar con carné (viaje gratis o con descuento). La edad sola no lo demuestra.",
+  "assume_zvonPupil": "Görlitz–Zgorzelec: el billete reducido es para escolares hasta los 15 años; suponemos la condición de escolar, que la edad sola no confirma."
 }

@@ -21,6 +21,8 @@ export interface Leg {
   note?: string;
   /** klucz powodu braku/niepewności ceny (tekst w i18n); gdy brak, cena jest w pełni potwierdzona */
   reason?: string;
+  /** Age-only discount assumptions this leg's price rests on (keys of `assume_*` in i18n). */
+  assumptions?: string[];
 }
 
 export interface Transfer {
@@ -44,6 +46,8 @@ export interface Itinerary {
   id: string;
   tag?: 'cheapest' | 'fastest' | 'safest';
   legs: Leg[];
+  /** Union of the legs' assumptions, shown once as a warning on the result. */
+  assumptions?: string[];
   transfers: Transfer[];
   /** Walking sections (not priced, not counted in legs). */
   walks?: Walk[];
