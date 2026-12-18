@@ -224,6 +224,21 @@ def test_berlin_znizki_ze_zrodlem_liczone_a_museumsinsel_classic_to_jawne_zero_b
         assert "niezweryfikowane" not in ev.summary
 
 
+def test_krakow_city_pass_wstep_wliczony_tylko_w_obiekty_z_listy_operatora():
+    # Lista 21 obiektów Krakow City Pass (discovercracow.com, 2026-12-18): Sukiennice, Czartoryski
+    # i Kopiec Kościuszki są wliczone (100% ze źródłem); Podziemia Rynku i Wawel to jawne 0%.
+    attrs = {a.id: a for a in get_attractions(city="Kraków")}
+    ids = ["krakow_mnk_sukiennice", "krakow_czartoryski", "krakow_kopiec_kosciuszki", "krakow_rynek_underground"]
+    assert all(i in attrs and attrs[i].price_verified for i in ids)
+    chosen = [attrs[i] for i in ids]
+    ev = evaluate_city_cards("Kraków", chosen, estimated_transit_cost=0.0)
+    card_eval = next(e for e in ev if e.variant.id == "krakow_card_1_dzien")
+    # bez karty 35 + 65 + 34 + 45 = 179 PLN; z kartą płaci się tylko Podziemia Rynku (45 PLN)
+    assert card_eval.attractions_price_without_card == 179.0
+    assert card_eval.attractions_price_with_card == 45.0
+    assert card_eval.unverified_discount_attraction_ids == []
+
+
 def test_warszawa_nowe_atrakcje_ze_zrodlem_i_ceny_sezonowe_zoo():
     # 2026-12-18: Zamek Królewski i Wilanów (cennik operatora), zoo z ceną sezonu jesień-zima jako "od".
     attrs = {a.id: a for a in get_attractions(city="Warszawa")}
