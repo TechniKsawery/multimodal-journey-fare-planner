@@ -43,7 +43,7 @@ export function defaultDiscountsForAge(age: number | null): AgeDefaults {
       vrs_koln_dziecko: false,
     };
   }
-  const pkp = age <= 4 ? "dzieci_do_4_lat" : age < 18 ? "dzieci_mlodziez_szkolna_do_24_lat" : "brak";
+  const pkp = age < 4 ? "dzieci_do_4_lat" : age < 18 ? "dzieci_mlodziez_szkolna_do_24_lat" : "brak";
   const child = 6 <= age && age <= 14;
   return {
     pkp_ulga_kod: pkp,
@@ -56,7 +56,7 @@ export function defaultDiscountsForAge(age: number | null): AgeDefaults {
     ztm_poznan_ulgowy: age < 18,
     ztm_poznan_bezplatny: age >= 70,
     mpk_wroclaw_ulgowy: age < 18,
-    mpk_wroclaw_bezplatny: age <= 7 || age <= 21 || age >= 65,
+    mpk_wroclaw_bezplatny: age <= 7 || (age >= 8 && age <= 17) || age >= 65,
     bvg_berlin_ulgowy: age < 18,
     vrr_dziecko: child,
     hvv_dziecko: child,
