@@ -1,7 +1,7 @@
 {
   "_zrodlo": "Oficjalny cennik PKP Intercity (ceny bazowe biletów jednorazowych 2. klasy, pociągi TLK/IC) — https://www.intercity.pl/pl/dokumenty/Przepisy%20i%20taryfy/Cennik_uslug_przewozowych_PKP_Intercity_tekst_ujednolicony_obowiazuje_od_23.07.2026_r.pdf (tekst ujednolicony obowiązujący od 23.07.2026) oraz oficjalna tabela ulg ustawowych — https://www.intercity.pl/pl/dokumenty/Przepisy%20i%20taryfy/Ulgi%20ustawowe/Tabele_ulg_ustawowych_11-02-2026.pdf (wg stanu na 11.02.2026), kolumna 'posp. TLK, IC'.",
   "zrodlo_url_cennik": "https://www.intercity.pl/pl/dokumenty/Przepisy%20i%20taryfy/Cennik_uslug_przewozowych_PKP_Intercity_tekst_ujednolicony_obowiazuje_od_23.07.2026_r.pdf",
-  "_uwaga_ulga_cudzoziemcy": "Ulga studencka/uczniowska a obywatelstwo (sprawdzono 2026-12-04): rozporządzenie MIiB z 20.04.2017, Dz.U. 2017 poz. 810, https://eli.gov.pl/eli/DU/2017/810/ogl. § 8 ust. 2 pkt 1 lit. a: studenci do 26 lat — 'legitymacja studencka wydana przez polską szkołę wyższą' (bez warunku obywatelstwa). § 8 ust. 4 pkt 1 (studiujący za granicą): obywatele polscy, obywatele UE z dokumentem stałego pobytu (art. 48 ust. 1 ustawy z 14.07.2006) i członkowie ich rodzin; obywateli spoza UE nie wymieniono. Potwierdza to tabela PKP IC 'Tabele_ulg_ustawowych_03-01-2025.pdf', poz. 19-20 (51%). Karta Polaka: osobna ulga 37% tylko na bilety jednorazowe (poz. 21) — NIE wdrożona.",
+  "_uwaga_ulga_cudzoziemcy": "Ulga studencka/uczniowska a obywatelstwo (sprawdzono 2026-12-04): rozporządzenie MIiB z 20.04.2017, Dz.U. 2017 poz. 810, https://eli.gov.pl/eli/DU/2017/810/ogl. § 8 ust. 2 pkt 1 lit. a: studenci do 26 lat — 'legitymacja studencka wydana przez polską szkołę wyższą' (bez warunku obywatelstwa). § 8 ust. 4 pkt 1 (studiujący za granicą): obywatele polscy, obywatele UE z dokumentem stałego pobytu (art. 48 ust. 1 ustawy z 14.07.2006) i członkowie ich rodzin; obywateli spoza UE nie wymieniono. Potwierdza to tabela PKP IC 'Tabele_ulg_ustawowych_03-01-2025.pdf', poz. 19-20 (51%). Karta Polaka: osobna ulga 37% tylko na bilety jednorazowe (poz. 21) — wdrożona 2026-12-18 jako kod 'karta_polaka'; podstawa prawna: art. 6 ust. 1 pkt 6 ustawy z 7.09.2007 o Karcie Polaka, tekst jednolity Dz.U. 2026 poz. 76 (https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000076, sprawdzono 2026-12-18): 'ulgi 37 % przy przejazdach ... kolejowego w pociągach osobowych, pospiesznych i ekspresowych, na podstawie biletów jednorazowych', na zasadach ustawy z 20.06.1992 o uprawnieniach do ulgowych przejazdów. Ulgi nie łączy się z innymi (wybierasz jedną).",
   "zrodlo_url_ulgi": "https://www.intercity.pl/pl/dokumenty/Przepisy%20i%20taryfy/Ulgi%20ustawowe/Tabele_ulg_ustawowych_11-02-2026.pdf",
   "data_weryfikacji": "2026-11-21",
   "_uwaga_data_weryfikacji": "2026-11-21: wszystkie 75 kwot pasm (do 40 km 15 zł … 961-1000 km 104 zł, 2. klasa, cena bazowa brutto) porównano z tabelą w cenniku PKP IC, tekst ujednolicony obowiązujący od 23.07.2026 (s. 8-10 PDF); zgodne co do złotówki. Wiersz z do_km = null (ponad 1000 km) NIE pochodzi z cennika, to przybliżenie (patrz _uwaga_powyzej_1000km). Tabela ulg ustawowych (ulgi_procent) nie była tą weryfikacją objęta.",
@@ -96,6 +96,7 @@
     "niezdolni_do_samodzielnej_egzystencji": 37,
     "niewidomi_niezdolni_do_samodzielnej_egzystencji": 51,
     "opiekun_lub_przewodnik_osoby_niepelnosprawnej": 95,
-    "zolnierze_niezawodowej_sluzby_wojskowej": 78
+    "zolnierze_niezawodowej_sluzby_wojskowej": 78,
+    "karta_polaka": 37
   }
 }
