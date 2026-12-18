@@ -130,6 +130,7 @@ TEXTS = {
     "pkp.niewidomi_niezdolni_do_samodzielnej_egzystencji": "Blinde persoon die niet zelfstandig kan leven (51% korting)",
     "pkp.opiekun_lub_przewodnik_osoby_niepelnosprawnej": "Begeleider of gids van een persoon met een beperking (95% korting)",
     "pkp.zolnierze_niezawodowej_sluzby_wojskowej": "Dienstplichtig militair (78% korting)",
+    "pkp.karta_polaka": "Houder van de Karta Polaka (Poolse Kaart) (37% korting, alleen enkele reizen)",
     "form.bahncard": "BahnCard",
     "bc.brak": "Geen DB-kaart",
     "bc.25": "BahnCard 25 / My BahnCard 25 (25% korting)",

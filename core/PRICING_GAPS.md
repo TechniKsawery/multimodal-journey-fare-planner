@@ -50,5 +50,5 @@ BahnCard 100 w pociągach DB Fernverkehr daje 0 EUR potwierdzone źródłem (cyt
 | Loty | poza zakresem (Travelpayouts to API afiliacyjne) | decyzja z planu: bez cen lotów na żywo |
 
 
-## PKP IC: Karta Polaka (odnotowane 2026-12-04, nie wdrożone)
-Tabele_ulg_ustawowych_03-01-2025.pdf, poz. 21: posiadacze ważnej Karty Polaka mają ulgę 37% tylko na bilety jednorazowe (TLK/IC/EIC/EIP, osob./posp.), bez biletów miesięcznych. Brak pola w profilu; wymaga decyzji Ksaviego.
+## PKP IC: Karta Polaka (wdrożone 2026-12-18)
+Ulga 37% dla posiadaczy ważnej Karty Polaka, tylko bilety jednorazowe w pociągach osobowych, pospiesznych i ekspresowych. Źródło: art. 6 ust. 1 pkt 6 ustawy z 7.09.2007 o Karcie Polaka, tekst jednolity Dz.U. 2026 poz. 76 (https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000076, sprawdzono 2026-12-18); zgodne z tabelą ulg PKP IC (poz. 21). W profilu: Więcej opcji → ulga PKP → „Karta Polaka” (wybór ręczny, bo nie da się jej wywnioskować). Ulgi się nie sumują: wybierasz jedną. Nie sprawdzono osobno, czy ulga działa na EIC/EIP w naszych cenach (te i tak nie mają u nas cen pasmowych).

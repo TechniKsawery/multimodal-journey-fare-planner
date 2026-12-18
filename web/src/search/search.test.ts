@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arriveDayOffset, buildResults, cleanNote, isValidItinerary } from "./adapt";
+import { arriveDayOffset, buildResults, cleanNote, isValidItinerary, walksOf } from "./adapt";
 import { toDiscountProfile } from "./profile";
 import { eicDomestic, iceDomestic, icDomestic, impossible, mixed } from "./fixtures/poznan-berlin";
 import type { Profile } from "../types";
@@ -231,5 +231,29 @@ describe("BahnCard tip on the result card", () => {
   });
   it("shows no tip for a connection without a DB Fernverkehr leg", () => {
     expect(buildResults([icDomestic], none)[0].bahncardTip).toBeUndefined();
+  });
+});
+
+describe("walksOf", () => {
+  it("reads walking sections from the answer and drops sub-minute ones", () => {
+    const base = { name: "X", lat: 52, lon: 14, tz: "Europe/Berlin" };
+    const it = {
+      startTime: "2026-11-23T06:00:00Z",
+      endTime: "2026-11-23T08:00:00Z",
+      legs: [
+        { mode: "WALK", from: { ...base, name: "Dom" }, to: { ...base, name: "Dworzec" }, startTime: "2026-11-23T06:00:00Z", endTime: "2026-11-23T06:10:00Z", duration: 600, distance: 740 },
+        { mode: "RAIL", from: { ...base, name: "Dworzec" }, to: { ...base, name: "Cel" }, startTime: "2026-11-23T06:10:00Z", endTime: "2026-11-23T07:50:00Z" },
+        { mode: "WALK", from: { ...base, name: "Cel" }, to: { ...base, name: "Cel" }, startTime: "2026-11-23T07:50:00Z", endTime: "2026-11-23T07:50:20Z", duration: 20 },
+        { mode: "WALK", from: { ...base, name: "Cel" }, to: { ...base, name: "Hotel" }, startTime: "2026-11-23T07:50:20Z", endTime: "2026-11-23T07:55:20Z" },
+      ],
+    };
+    expect(walksOf(it)).toEqual([
+      { before: 0, from: "Dom", to: "Dworzec", minutes: 10, meters: 740 },
+      { before: 1, from: "Cel", to: "Hotel", minutes: 5, meters: undefined },
+    ]);
+  });
+  it("is attached to built itineraries", () => {
+    const [r] = buildResults([mixed], none);
+    expect(r.walks?.some((w) => w.minutes === 5 && w.before === 1)).toBe(true);
   });
 });
