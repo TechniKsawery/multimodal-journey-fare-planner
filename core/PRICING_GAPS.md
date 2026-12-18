@@ -1,54 +1,56 @@
-# Luki w wycenie odcinków (PL↔DE) — stan na 2026-11-20
+English | Polski: [Polish version](PRICING_GAPS.pl.md)
 
-Analiza: `core/test/pricing.coverage.test.ts` (tabela 42 odcinków typowych tras: Lublin–Gelsenkirchen, Lublin–Berlin,
-Warszawa–Berlin, Kraków–Hamburg, Wrocław–Drezno). **Odcinki są syntetyczne** (nazwy agencji i tryby w formacie
-Transitous/MOTIS 2, współrzędne prawdziwych dworców), bo `api.transitous.org` jest niedostępny z chmury; nie ma tu
-nagranych odpowiedzi na żywo. Gdy ktoś zapisze prawdziwy JSON z `/plan`, trzeba go dodać jako fixture i porównać nazwy agencji.
-Tabela nie jest źródłem cen — to opis tego, który moduł i z jakim statusem wycenia odcinek dziś.
+# Gaps in segment pricing (PL↔DE) — status as of 2026-11-20
 
-## Naprawione (błąd detekcji, dane były)
+Analysis: `core/test/pricing.coverage.test.ts` (a table of 42 segments on typical routes: Lublin–Gelsenkirchen, Lublin–Berlin,
+Warsaw–Berlin, Kraków–Hamburg, Wrocław–Dresden). **The segments are synthetic** (agency names and modes use the
+Transitous/MOTIS 2 format, coordinates are those of real stations) because `api.transitous.org` is unreachable from the cloud
+environment; there are no recorded live responses here. Once someone saves a real `/plan` JSON, it should be added as a fixture
+and its agency names compared. The table is not a source of prices — it describes which module prices a segment today, and with what status.
 
-- **`LONG_DISTANCE` (IC/EC w MOTIS 2) był traktowany jak autobus.** `"RAIL" in mode` go nie łapało, więc odcinek
-  IC/EC/DB-IC tracił taryfę PKP/DB/międzynarodową i wpadał w „nieznany operator lokalny". Teraz jest koleją
-  (`RAIL_MODE_NAMES` w `core/src/routing/motis.ts` i w oraclu `routing/motis_client.py`, testy po obu stronach).
-  Uwaga: `web/src/search/adapt.ts` ma własny zbiór trybów i ten błąd już omija — ale jego własny adapter cen
-  (`web/src/search/pricing.ts`) nie używa jeszcze `core/src/routing/pricing.ts` (PR #26), a ten pokrywa dużo więcej.
+## Fixed (a detection bug; the data was there)
 
-## Da się wycenić z danych, które mamy (core/pricing.ts), a UI tego jeszcze nie używa
+- **`LONG_DISTANCE` (IC/EC in MOTIS 2) was treated like a bus.** `"RAIL" in mode` did not match it, so an IC/EC/DB-IC segment
+  lost its PKP/DB/international fare and fell into "unknown local operator". It is now treated as rail
+  (`RAIL_MODE_NAMES` in `core/src/routing/motis.ts` and in the oracle `routing/motis_client.py`, with tests on both sides).
+  Note: `web/src/search/adapt.ts` has its own set of modes and already avoids this bug — but its own price adapter
+  (`web/src/search/pricing.ts`) does not yet use `core/src/routing/pricing.ts` (PR #26), which covers a lot more.
 
-PKP IC krajowe (pasma TLK/IC), PKP IC/DB PL–DE jednym ciągiem (`international_pl_de`, wraz z zakresem SPI),
-regionalne i S-Bahn w NRW (eezy.nrw/VRR), taryfy miejskie (Berlin, Hamburg, Monachium, Kolonia, Lublin, Warszawa, Kraków,
-Poznań, Wrocław), POLREGIO/KD/KŚ krajowo, KM/KMŁ/SKM/ŁKA, Zgorzelec–Görlitz, Zasieki–Forst.
-Odcinki z `price_verified=false` (zapasowe PLN/km, ryczałt 4 zł) trzeba w UI traktować jak „niepotwierdzone"
-i nie wliczać do sumy (`priceVerified` / `priceStatus` w `routing/model.ts`).
+## Can be priced from the data we have (core/pricing.ts), but the UI does not use it yet
 
-## Deutschlandticket i BahnCard 100 (profil: `deutschlandticket`, `bahncard: "100"`)
+PKP IC domestic (TLK/IC bands), PKP IC/DB PL–DE as a single through fare (`international_pl_de`, including the SPI range),
+regional and S-Bahn in NRW (eezy.nrw/VRR), city fares (Berlin, Hamburg, Munich, Cologne, Lublin, Warsaw, Kraków,
+Poznań, Wrocław), POLREGIO/KD/KŚ domestic, KM/KMŁ/SKM/ŁKA, Zgorzelec–Görlitz, Zasieki–Forst.
+Segments with `price_verified=false` (fallback PLN/km, flat 4 PLN) must be treated in the UI as "unconfirmed"
+and left out of the total (`priceVerified` / `priceStatus` in `routing/model.ts`).
 
-Posiadacz Deutschlandticket (BahnCard 100 ma je wliczone) płaci 0 EUR dopłaty za odcinki lokalne i regionalne w Niemczech
-(RB/RE/S-Bahn/U-Bahn/tramwaj/autobus). Zakres wyłącznie z cytatów bahn.de w `data/fares/deutschlandticket.json::zakres_posiadacza`
-(sprawdzono 2026-11-20). Nie obejmuje: ICE/IC/EC (DB Fernverkehr), FlixTrain/FlixBus, trybów MOTIS HIGHSPEED_RAIL/LONG_DISTANCE/NIGHT_RAIL/COACH,
-gołego trybu `RAIL` (nie wiadomo, czy to Nahverkehr) ani przejazdów PL↔DE (źródło nie wspomina o Polsce). IRE uznajemy tylko przy BahnCard 100
-(jej źródło go wymienia, strona Deutschlandticket nie). Pociągi turystyczne/zabytkowe są wyłączone w źródle, ale nie umiemy ich rozpoznać.
-BahnCard 100 w pociągach DB Fernverkehr daje 0 EUR potwierdzone źródłem (cytat w tym samym pliku). Cena samego abonamentu: `cena_miesieczna`.
+## Deutschlandticket and BahnCard 100 (profile: `deutschlandticket`, `bahncard: "100"`)
 
-## Prawdziwe braki danych (bez zgadywania — co trzeba zweryfikować)
+A Deutschlandticket holder (BahnCard 100 includes it) pays EUR 0 extra for local and regional segments in Germany
+(RB/RE/S-Bahn/U-Bahn/tram/bus). The scope comes only from bahn.de quotations in `data/fares/deutschlandticket.json::zakres_posiadacza`
+(checked 2026-11-20). It does not cover: ICE/IC/EC (DB Fernverkehr), FlixTrain/FlixBus, the MOTIS modes HIGHSPEED_RAIL/LONG_DISTANCE/NIGHT_RAIL/COACH,
+the bare `RAIL` mode (it is unknown whether it is local transport) or PL↔DE journeys (the source does not mention Poland). IRE is accepted only with BahnCard 100
+(its source names it; the Deutschlandticket page does not). Tourist and heritage trains are excluded in the source, but we cannot recognise them.
+BahnCard 100 on DB Fernverkehr trains gives a source-confirmed EUR 0 (quotation in the same file). The price of the subscription itself: `cena_miesieczna`.
 
-| Przewoźnik / relacja | Dziś | Źródło do zweryfikowania |
+## Real data gaps (no guessing — what must be verified)
+
+| Operator / route | Today | Source to verify |
 |---|---|---|
-| DB Fernverkehr (ICE/IC) w DE | model Flexpreis (regresja), zawsze „szacunek" | ceny DB są dynamiczne, bahn.de blokuje boty; potrzebna decyzja: pokazywać „od–do" zamiast kwoty albo zostawić niepotwierdzone. Od 2026-12-04 pasmo 200–300 km skorygowane (97 → 82 EUR) wg 4 realnych cen z bahn.de; pozostałe pasma bez korekty, brak próbek |
-| PKP IC EC/EIC/EIP krajowe | pasma TLK/IC jako szacunek | cennik PKP IC per relacja (intercity.pl) |
-| PKP IC / DB Warszawa–Berlin i inne PL–DE | kategoria wg linii prostej, szacunek | oferty „Bilet międzynarodowy" / SPI PL–DE na intercity.pl i bahn.de, per relacja |
-| DB Fernverkehr: pasmo 200–300 km = 97 EUR (np. Hamburg→Münster) | wartość z regresji 46 + 0,17 EUR/km (`data/fares/db_flexpreis.json`), zgodna z kodem, ale ponad jedyną próbką w tym paśmie (Berlin–Hamburg 285 km: 80–90 EUR). Wynik bety 2026-12-04: wygląda na zawyżony | nie zmieniano bez źródła; potrzebna próbka cen Flexpreis dla relacji 200–300 km (np. Hamburg–Münster, Hannover–Köln) z datą, albo decyzja o widełkach „od–do" |
-| DB Regio, ODEG, metronom, trilex, Die Länderbahn poza NRW i obszarami miast | brak (0 EUR tylko dla posiadacza Deutschlandticket/BahnCard 100, patrz niżej) | taryfy landów: VBB (Berlin-Brandenburg), VVO/Sachsentarif, Niedersachsentarif/HVV-Umland |
-| Koleje Dolnośląskie Wrocław–Görlitz/Zgorzelec, DB Regio Szczecin–Angermünde/Berlin, ODEG Kostrzyn/Frankfurt(O)–Berlin | brak (odcinek transgraniczny przewoźnika spoza PKP IC/DB) | cenniki KD i POLREGIO dla relacji międzynarodowych, VBB/Brandenburg |
-| KD + Die Länderbahn: ciąg odcinków z Wrocławia Gł., Jeleniej Góry, Legnicy, Bolesławca, Zgorzelca do Drezna Hbf | szacunek (niepotwierdzony): oferta stała „Dresden Promotion" (np. Wrocław Gł. 90 PLN w jedną stronę), `price_verified=false`, bo źródła nie potwierdzają, że oferta jest dziś w sprzedaży | `data/fares/kd_dresden_promotion.json` (odczyt 2026-11-21); bezpośrednie pociągi Zgorzelec–Drezno poza ofertą (§3 ust. 3), inne stacje KD bez ceny |
-| Koleje Wielkopolskie, Arriva RP, inne spółki samorządowe w PL | brak | cenniki poszczególnych spółek (dziś tylko POLREGIO/KD/KŚ/KM/KMŁ/SKM/ŁKA) |
-| „Przewozy Regionalne" (nazwa w niektórych feedach) | brak | potwierdzić, że to ta sama spółka co POLREGIO (zmiana nazwy), dopiero wtedy dopisać do `PL_REGIONAL_RAIL_KEYWORDS` |
-| FlixBus | zapasowe 0,27 zł/km, niepotwierdzone | brak legalnego API w kliencie (nieoficjalne usunięte); cenniki FlixBus nie są publiczne |
-| FlixTrain, RegioJet, BlaBlaBus | brak | strony przewoźników; ceny dynamiczne |
-| Transport miejski poza 5 miastami PL i 4 miastami DE (np. Drezno, Lipsk, Hanower, Frankfurt, Stuttgart, Katowice, Łódź MPK, Szczecin, Gdańsk) | ryczałt 4 zł (niepotwierdzony) albo brak | taryfy VVO, MDV, GVH, RMV, VVS, KZK GOP, MPK Łódź, ZDiTM, ZTM Gdańsk |
-| Loty | poza zakresem (Travelpayouts to API afiliacyjne) | decyzja z planu: bez cen lotów na żywo |
+| DB Fernverkehr (ICE/IC) in Germany | Flexpreis model (regression), always an "estimate" | DB prices are dynamic and bahn.de blocks bots; a decision is needed: show a "from–to" range instead of a single amount, or leave it unconfirmed. Since 2026-12-04 the 200–300 km band is corrected (EUR 97 → 82) using 4 real bahn.de prices; the other bands are uncorrected, no samples |
+| PKP IC EC/EIC/EIP domestic | TLK/IC bands as an estimate | PKP IC price list per route (intercity.pl) |
+| PKP IC / DB Warsaw–Berlin and other PL–DE | category by straight-line distance, estimate | "International ticket" / SPI PL–DE offers on intercity.pl and bahn.de, per route |
+| DB Fernverkehr: 200–300 km band = EUR 97 (e.g. Hamburg→Münster) | value from the regression 46 + 0.17 EUR/km (`data/fares/db_flexpreis.json`), consistent with the code but above the only sample in this band (Berlin–Hamburg 285 km: EUR 80–90). Beta result of 2026-12-04: looks too high | not changed without a source; needs a dated sample of Flexpreis prices for 200–300 km routes (e.g. Hamburg–Münster, Hannover–Köln), or a decision to show "from–to" ranges |
+| DB Regio, ODEG, metronom, trilex, Die Länderbahn outside NRW and city areas | none (EUR 0 only for a Deutschlandticket/BahnCard 100 holder, see above) | state tariffs: VBB (Berlin-Brandenburg), VVO/Sachsentarif, Niedersachsentarif/HVV-Umland |
+| Koleje Dolnośląskie Wrocław–Görlitz/Zgorzelec, DB Regio Szczecin–Angermünde/Berlin, ODEG Kostrzyn/Frankfurt (Oder)–Berlin | none (a cross-border segment of an operator other than PKP IC/DB) | KD and POLREGIO price lists for international routes, VBB/Brandenburg |
+| KD + Die Länderbahn: through segments from Wrocław Gł., Jelenia Góra, Legnica, Bolesławiec, Zgorzelec to Dresden Hbf | estimate (unconfirmed): the fixed "Dresden Promotion" offer (e.g. Wrocław Gł. PLN 90 one way), `price_verified=false` because the sources do not confirm the offer is on sale today | `data/fares/kd_dresden_promotion.json` (read 2026-11-21); direct Zgorzelec–Dresden trains are outside the offer (§3 para. 3), other KD stations have no price |
+| Koleje Wielkopolskie, Arriva RP, other regional-government operators in Poland | none | price lists of the individual operators (today only POLREGIO/KD/KŚ/KM/KMŁ/SKM/ŁKA) |
+| "Przewozy Regionalne" (name used in some feeds) | none | confirm it is the same company as POLREGIO (a rename) before adding it to `PL_REGIONAL_RAIL_KEYWORDS` |
+| FlixBus | fallback PLN 0.27/km, unconfirmed | no legal API in the client (the unofficial one was removed); FlixBus price lists are not public |
+| FlixTrain, RegioJet, BlaBlaBus | none | operator websites; dynamic prices |
+| Local transport outside 5 Polish and 4 German cities (e.g. Dresden, Leipzig, Hanover, Frankfurt, Stuttgart, Katowice, Łódź MPK, Szczecin, Gdańsk) | flat PLN 4 (unconfirmed) or none | tariffs of VVO, MDV, GVH, RMV, VVS, KZK GOP, MPK Łódź, ZDiTM, ZTM Gdańsk |
+| Flights | out of scope (Travelpayouts is an affiliate API) | planning decision: no live flight prices |
 
+## PKP IC: Karta Polaka (implemented 2026-12-18)
 
-## PKP IC: Karta Polaka (wdrożone 2026-12-18)
-Ulga 37% dla posiadaczy ważnej Karty Polaka, tylko bilety jednorazowe w pociągach osobowych, pospiesznych i ekspresowych. Źródło: art. 6 ust. 1 pkt 6 ustawy z 7.09.2007 o Karcie Polaka, tekst jednolity Dz.U. 2026 poz. 76 (https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000076, sprawdzono 2026-12-18); zgodne z tabelą ulg PKP IC (poz. 21). W profilu: Więcej opcji → ulga PKP → „Karta Polaka” (wybór ręczny, bo nie da się jej wywnioskować). Ulgi się nie sumują: wybierasz jedną. Nie sprawdzono osobno, czy ulga działa na EIC/EIP w naszych cenach (te i tak nie mają u nas cen pasmowych).
+A 37% discount for holders of a valid Karta Polaka (Pole's Card), single tickets only, on stopping, fast and express trains. Source: Art. 6(1)(6) of the Act of 7 September 2007 on the Karta Polaka, consolidated text Dz.U. 2026 item 76 (https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000076, checked 2026-12-18); consistent with the PKP IC discount table (item 21). In the profile: More options → PKP discount → "Karta Polaka" (a manual choice, since it cannot be inferred). Discounts do not stack: you pick one. We did not separately check whether the discount applies to EIC/EIP at our prices (those have no band prices here anyway).
