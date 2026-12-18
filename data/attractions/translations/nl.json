@@ -86,12 +86,16 @@
     "berlin_humboldt_forum": "Het herbouwde Berlijnse Stadspaleis met etnologische en Aziatische kunstcollecties en de geschiedenis van Berlijn; sommige delen (o.a. de beeldenhal en de kasteelkelder) zijn gratis toegankelijk.",
     "berlin_dhm": "Het centrale museum over de Duitse geschiedenis aan Unter den Linden. De vaste tentoonstelling in het Zeughaus is wegens renovatie gesloten; in het Pei-gebouw zijn wisseltentoonstellingen geopend.",
     "berlin_dom": "Monumentale kathedraal op het Museumeiland; het ticket omvat een audiogids en toegang tot het interieur, een jaar geldig vanaf aankoop.",
-    "berlin_zoo": "De oudste dierentuin van Duitsland met een van de grootste soortencollecties ter wereld, in de Tiergarten bij Zoologischer Garten."
+    "berlin_zoo": "De oudste dierentuin van Duitsland met een van de grootste soortencollecties ter wereld, in de Tiergarten bij Zoologischer Garten.",
+    "warszawa_zamek_krolewski": "De herbouwde residentie van de Poolse koningen aan het Kasteelplein: Koninklijke Route en Museumroute met audiogids.",
+    "warszawa_wilanow": "De barokke residentie van koning Jan III Sobieski met tentoonstellingen en paleistuinen in het zuiden van Warschau."
   },
   "notes": {
     "essen_zeche_zollverein": "'vanaf'-prijs: de exploitant heeft meer dan 20 rondleidingsvarianten (1 uur vanaf 12,50 €, 2 uur vanaf 16,50 €); de ermäßigt-korting vanaf 9,50 € (1 uur) / 13,50 € (2 uur), maar wie er bij rondleidingen recht op heeft en de kinder-/gezinskortingen worden niet vermeld: kortingen mogelijk, bedrag onbevestigd",
     "berlin_fernsehturm": "'vanaf'-prijs: dynamische prijzen afhankelijk van tijd en dag (bijv. 24-29,50 € op één dag); kortingen (kinderen van 4-14 jaar enz.) bestaan, maar hun bedrag verandert mee met de prijs: kortingen mogelijk, bedrag onbevestigd, controleer aan de kassa/bij de reservering",
     "koln_zoo": "'vanaf'-prijs: onlineprijzen zijn dynamisch (volwassene 22,50-29,50 €; kind 10,50-15 €; gereduceerd/senior 63+ 16,10-23 €): kortingen mogelijk, het bedrag hangt af van de datum",
-    "berlin_zoo": "onlineprijs; aan de kassa kost een volwassenenticket 25 EUR (gereduceerd 14 EUR, kind 12,50 EUR)"
+    "berlin_zoo": "onlineprijs; aan de kassa kost een volwassenenticket 25 EUR (gereduceerd 14 EUR, kind 12,50 EUR)",
+    "warszawa_zoo": "Seizoensprijs: okt–mrt 35 PLN, apr–sep 45 PLN (gereduceerd 30/35 PLN).",
+    "warszawa_kopernik": "Vanaf 48 PLN doordeweeks; 50 PLN in het weekend en op feestdagen."
   }
 }

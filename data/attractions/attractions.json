@@ -709,7 +709,8 @@
         "verified_date": "2026-10-11",
         "price_verified": true
       },
-      "_weryfikacja_2026-10-11": "Przeglądarka: bilety.1944.pl/cennik.html i 1944.pl/en/article/visit-us,4993.html: normalny 35 PLN, ulgowy 30 PLN, w czwartki wstęp bezpłatny; 45 PLN to bilet 'joint tour with a guide'. Wcześniejsze 45 PLN, student 1 PLN i rodzinny 95 PLN nie mają potwierdzenia u operatora i zostały usunięte."
+      "_weryfikacja_2026-10-11": "Przeglądarka: bilety.1944.pl/cennik.html i 1944.pl/en/article/visit-us,4993.html: normalny 35 PLN, ulgowy 30 PLN, w czwartki wstęp bezpłatny; 45 PLN to bilet 'joint tour with a guide'. Wcześniejsze 45 PLN, student 1 PLN i rodzinny 95 PLN nie mają potwierdzenia u operatora i zostały usunięte.",
+      "_UWAGA_cena": "2026-12-18: 1944.pl/en/article/visit-us,4993.html: normalny 35 zł, ulgowy 30 zł (strona nie podaje, kto ma prawo do ulgi, więc nie wpisano), czwartki wstęp bezpłatny; Karta Dużej Rodziny 10 zł."
     },
     {
       "id": "warszawa_polin",
@@ -728,7 +729,21 @@
         "historia",
         "żydzi"
       ],
-      "price_verified": true
+      "price_verified": true,
+      "_UWAGA_cena": "2026-12-18: polin.pl/en/planning-your-visit/admission: normalny 45 zł, ulgowy 35 zł (strona odsyła do osobnego PDF po kryteria, więc ulgowy nie jest wpisany), czwartki wstęp bezpłatny, wtorki zamknięte. 'Muzeum za 1 zł': 1 zł dla osób 7–26 lat uczących się, z polską legitymacją szkolną lub studencką.",
+      "student_price": {
+        "price": 1.0,
+        "label": "„Muzeum za 1 zł” (7–26 lat, uczący się, polska legitymacja)",
+        "min_age": 7,
+        "max_age": 26,
+        "requires_status": "polska legitymacja szkolna/studencka",
+        "source_url": "https://polin.pl/en/planning-your-visit/admission",
+        "verified_date": "2026-12-18",
+        "price_verified": true,
+        "recognized_countries": [
+          "PL"
+        ]
+      }
     },
     {
       "id": "warszawa_zoo",
@@ -736,7 +751,7 @@
       "city": "warszawa",
       "category": "rozrywka",
       "description": "Jeden z najstarszych ogrodów zoologicznych w Polsce, ponad 5000 zwierząt, na Pradze.",
-      "normal_price": 45.0,
+      "normal_price": 35.0,
       "currency": "PLN",
       "default_card_discount_percent": 0.0,
       "address": "ul. Ratuszowa 1/3, Warszawa",
@@ -747,7 +762,27 @@
         "zwierzęta",
         "rodzina"
       ],
-      "price_verified": true
+      "price_verified": true,
+      "price_is_from": true,
+      "_UWAGA_cena": "2026-12-18: cennik sezonowy zoo.waw.pl/cennik: X–III normalny 35 zł, ulgowy 30 zł; IV–IX normalny 45 zł, ulgowy 35 zł. W danych stoi cena z sezonu jesień–zima (najniższa), dlatego 'od'. Wcześniej wpisane 45 zł dotyczyło tylko sezonu wiosna–lato.",
+      "variable_pricing_note": "Cena sezonowa: X–III 35 zł, IV–IX 45 zł (ulgowy 30/35 zł).",
+      "child_price": {
+        "price": 1.0,
+        "label": "Dzieci do 3 lat (1 zł)",
+        "max_age": 2,
+        "source_url": "https://zoo.waw.pl/cennik/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      },
+      "student_price": {
+        "price": 30.0,
+        "label": "Bilet ulgowy (uczeń/student do 26 lat, z legitymacją; X–III, w IV–IX 35 zł)",
+        "max_age": 26,
+        "requires_status": "ważna legitymacja szkolna/studencka",
+        "source_url": "https://zoo.waw.pl/cennik/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
     },
     {
       "id": "warszawa_kopernik",
@@ -766,7 +801,27 @@
         "rodzina",
         "planetarium"
       ],
-      "price_verified": true
+      "price_verified": true,
+      "_UWAGA_cena": "2026-12-18: kopernik.org.pl/en/visit/ticket-price: wystawy 48 zł (dni powszednie) / 50 zł (weekendy i święta), ulgowy 34 / 36 zł; ulgowy: dzieci, uczniowie, studenci i doktoranci do 26 lat, seniorzy 60+, osoby z niepełnosprawnością (z dokumentem). Dzieci do 2 lat wchodzą bezpłatnie.",
+      "price_is_from": true,
+      "variable_pricing_note": "Od 48 zł w dni powszednie; w weekendy i święta 50 zł.",
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci do 2 lat (bezpłatnie)",
+        "max_age": 1,
+        "source_url": "https://www.kopernik.org.pl/en/visit/ticket-price",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      },
+      "student_price": {
+        "price": 34.0,
+        "label": "Bilet ulgowy (uczeń/student/doktorant do 26 lat; dni powszednie, weekend 36 zł)",
+        "max_age": 26,
+        "requires_status": "ważna legitymacja",
+        "source_url": "https://www.kopernik.org.pl/en/visit/ticket-price",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
     },
     {
       "id": "warszawa_hala_koszyki",
@@ -825,6 +880,65 @@
         "natura"
       ],
       "price_verified": true
+    },
+    {
+      "id": "warszawa_zamek_krolewski",
+      "name": "Zamek Królewski w Warszawie",
+      "city": "warszawa",
+      "category": "turystyka_kultura",
+      "description": "Odbudowana rezydencja królów polskich na Placu Zamkowym: Trasa Królewska i Trasa Muzealna z audioprzewodnikiem.",
+      "normal_price": 60.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_cena": "2026-12-18: zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow (ceny na styczeń 2027; od 1.02.2027 audioprzewodnik 12 zł zamiast 10 zł): Trasa Królewska i Muzealna z audioprzewodnikiem normalny 60 zł, ulgowy 45 zł (strona nie podaje kryteriów ulgi). Bilet ulgowy specjalny (bez audioprzewodnika) 1 zł dla osób 8–26 lat, obywateli UE/Szwajcarii/EFTA, z dokumentem z datą urodzenia: obywatelstwa nie modelujemy, więc dotyczy tylko obywateli tych państw. Dzieci do 7 lat wchodzą bezpłatnie (wejściówka w kasie); w środy wstęp na trasę specjalną jest bezpłatny (limit wejściówek).",
+      "address": "Plac Zamkowy 4, 00-277 Warszawa",
+      "official_url": "https://www.zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "zamek",
+        "muzeum",
+        "Stare Miasto",
+        "historia"
+      ],
+      "child_price": {
+        "price": 1.0,
+        "label": "Bilet specjalny 1 zł (8–26 lat, obywatele UE/CH/EFTA; dzieci do 7 lat bezpłatnie)",
+        "max_age": 26,
+        "requires_status": "obywatelstwo UE/Szwajcarii/EFTA, dokument z datą urodzenia",
+        "source_url": "https://www.zamek-krolewski.pl/godziny-otwarcia-i-ceny-biletow",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "warszawa_wilanow",
+      "name": "Pałac w Wilanowie",
+      "city": "warszawa",
+      "category": "turystyka_kultura",
+      "description": "Barokowa rezydencja Jana III Sobieskiego z wystawami i ogrodami pałacowymi na południu Warszawy.",
+      "normal_price": 35.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_cena": "2026-12-18: wilanow-palac.pl/entrance_fees.html (strona nie podaje okresu obowiązywania): pałac normalny 35 zł, ulgowy 28 zł (kryteria ulgi niepodane), park normalny 10 zł, ulgowy 5 zł. Dzieci do 6 lat bezpłatnie, „Muzeum za 1 zł” dla 7–16 lat, w czwartki bezpłatna przepustka (limit, w kasie).",
+      "address": "ul. Stanisława Kostki Potockiego 10/16, 02-958 Warszawa",
+      "official_url": "https://wilanow-palac.pl/entrance_fees.html",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "pałac",
+        "barok",
+        "ogrody",
+        "Sobieski"
+      ],
+      "child_price": {
+        "price": 1.0,
+        "label": "„Muzeum za 1 zł” (7–16 lat; dzieci do 6 lat bezpłatnie)",
+        "max_age": 16,
+        "source_url": "https://wilanow-palac.pl/entrance_fees.html",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
     },
     {
       "id": "hamburg_st_michaelis",

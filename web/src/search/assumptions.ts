@@ -8,7 +8,7 @@ import { Carrier } from "../../../core/src/fares/model";
 import type { Profile } from "../types";
 
 /** Keys double as i18n suffixes: `assume_<key>` in web/src/locales. */
-export type AssumptionKey = "pkpYouth" | "wroclawPupil" | "lublinPupil" | "zvonPupil";
+export type AssumptionKey = "pkpYouth" | "wroclawPupil" | "lublinPupil" | "warszawaPupil" | "zvonPupil";
 
 interface Rule {
   key: AssumptionKey;
@@ -40,6 +40,13 @@ const RULES: readonly Rule[] = [
     ages: [7, 17],
     fields: ["ztm_lublin_bezplatny", "ztm_lublin_ulgowy"],
     without: (d) => ({ ...d, ztm_lublin_bezplatny: false, ztm_lublin_ulgowy: false }),
+  },
+  {
+    // Warszawa: ZTM's age-based half price (7 to the 16th birthday) ends at 16; a 16-17-year-old needs a school ID.
+    key: "warszawaPupil",
+    ages: [16, 17],
+    fields: ["ztm_warszawa_ulgowy"],
+    without: (d) => ({ ...d, ztm_warszawa_ulgowy: false }),
   },
   {
     key: "zvonPupil",
