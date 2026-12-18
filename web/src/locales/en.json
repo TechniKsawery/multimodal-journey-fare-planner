@@ -195,5 +195,6 @@
   "assume_pkpYouth": "PKP: from your age we assume the 37% discount for children and school pupils; it needs a school ID, and a child aged 4–6 without one may be treated differently. Check the carrier’s conditions.",
   "assume_wroclawPupil": "Wrocław: from your age (8–17) we assume you hold a school ID (pupils ride free). Without it the ticket costs more.",
   "assume_lublinPupil": "Lublin: from your age we assume you are a pupil with a school ID (free or reduced fare). Age alone does not prove it.",
+  "assume_krakowPupil": "Kraków: the age-based half price ends at 16; at 16–17 we assume you hold a school ID. Without it the ticket costs the adult fare.",
   "assume_zvonPupil": "Görlitz–Zgorzelec: the reduced ticket is for pupils up to their 15th birthday; we assume pupil status, which age alone does not confirm."
 }

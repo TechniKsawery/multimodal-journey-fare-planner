@@ -195,5 +195,6 @@
   "assume_pkpYouth": "PKP: Aus dem Alter nehmen wir die 37-%-Ermäßigung für Kinder und Schüler an; sie setzt einen Schülerausweis voraus, und ein Kind von 4–6 Jahren ohne Ausweis kann anders behandelt werden. Prüfe die Bedingungen des Verkehrsunternehmens.",
   "assume_wroclawPupil": "Breslau: Aus dem Alter (8–17) nehmen wir an, dass du einen Schülerausweis hast (Schüler fahren kostenlos). Ohne ihn kostet das Ticket mehr.",
   "assume_lublinPupil": "Lublin: Aus dem Alter nehmen wir an, dass du Schüler mit Schülerausweis bist (kostenlos oder ermäßigt). Das Alter allein beweist das nicht.",
+  "assume_krakowPupil": "Krakau: Die altersbedingte 50-%-Ermäßigung endet mit 16 Jahren; mit 16–17 Jahren gehen wir von einem Schülerausweis aus. Ohne ihn kostet das Ticket den Erwachsenenpreis.",
   "assume_zvonPupil": "Görlitz–Zgorzelec: Das ermäßigte Ticket gilt für Schüler bis zum 15. Geburtstag; wir nehmen den Schülerstatus an, den das Alter allein nicht belegt."
 }
