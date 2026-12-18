@@ -81,11 +81,17 @@
     "poznan_fotoplastykon": "Ein Gerät aus dem 19. Jahrhundert zur Betrachtung stereoskopischer 3D-Fotos, eines der wenigen noch funktionierenden in Europa.",
     "poznan_rogalowe_muzeum": "Ein interaktiver Workshop/eine Show zur Geschichte des Posener Martinshörnchens (rogal świętomarciński), mit Verkostung. Der Preis ist als 'ab' angegeben - er kann je nach Führungsvariante abweichen.",
     "poznan_palmiarnia": "Eines der größten Palmenhäuser Europas, im Wilson-Park, mit Sammlungen tropischer Pflanzen und einem kleinen Zoo (Vögel, Fische). Preisliste gültig ab 1.01.2025.",
-    "poznan_park_cytadela": "Posens größter Park auf dem Gelände der ehemaligen preußischen Zitadelle. Der Zutritt zum Park ist kostenlos (die Museen auf dem Gelände haben separate Tickets)."
+    "poznan_park_cytadela": "Posens größter Park auf dem Gelände der ehemaligen preußischen Zitadelle. Der Zutritt zum Park ist kostenlos (die Museen auf dem Gelände haben separate Tickets).",
+    "berlin_ddr_museum": "Interaktives Museum zum Alltag in der DDR gegenüber der Museumsinsel: im Trabi sitzen, eine Plattenbauwohnung betreten und Schubladen voller Exponate öffnen.",
+    "berlin_humboldt_forum": "Das wiederaufgebaute Berliner Schloss mit ethnologischen und asiatischen Kunstsammlungen sowie Berliner Stadtgeschichte; einige Bereiche (z. B. Skulpturenhalle und Schlosskeller) sind kostenlos zugänglich.",
+    "berlin_dhm": "Das zentrale Museum zur deutschen Geschichte Unter den Linden: Dauerausstellung vom Mittelalter bis zur Gegenwart und Wechselausstellungen.",
+    "berlin_dom": "Monumentale Kirche auf der Museumsinsel; im Ticket sind ein Audioguide und der Eintritt in den Innenraum enthalten, ein Jahr ab Kauf gültig.",
+    "berlin_zoo": "Der älteste Zoo Deutschlands mit einer der größten Artensammlungen der Welt, im Tiergarten am Zoologischen Garten."
   },
   "notes": {
     "essen_zeche_zollverein": "Preis 'ab': Der Betreiber hat über 20 Führungsvarianten (1 Std. ab 12,50 €, 2 Std. ab 16,50 €); die Ermäßigung ab 9,50 € (1 Std.) / ab 13,50 € (2 Std.), aber wer bei Führungen berechtigt ist und die Kinder-/Familienermäßigungen werden nicht genannt - Ermäßigungen möglich, Betrag unbestätigt",
     "berlin_fernsehturm": "Preis 'ab': dynamische Preise je nach Uhrzeit und Tag (z. B. 24-29,50 € an einem Tag); Ermäßigungen (Kinder 4-14 Jahre usw.) gibt es, aber ihr Betrag ändert sich mit dem Preis - Ermäßigungen möglich, Betrag unbestätigt, an der Kasse/bei der Buchung prüfen",
-    "koln_zoo": "Preis 'ab': Online-Preise sind dynamisch (Erwachsene 22,50-29,50 €; Kinder 10,50-15 €; ermäßigt/Senioren 63+ 16,10-23 €) - Ermäßigungen möglich, der Betrag hängt vom Termin ab"
+    "koln_zoo": "Preis 'ab': Online-Preise sind dynamisch (Erwachsene 22,50-29,50 €; Kinder 10,50-15 €; ermäßigt/Senioren 63+ 16,10-23 €) - Ermäßigungen möglich, der Betrag hängt vom Termin ab",
+    "berlin_zoo": "Online-Preis; an der Kasse kostet das Erwachsenenticket 25 EUR (ermäßigt 14 EUR, Kind 12,50 EUR)"
   }
 }

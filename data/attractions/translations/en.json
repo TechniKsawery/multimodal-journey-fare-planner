@@ -81,11 +81,17 @@
     "poznan_fotoplastykon": "A 19th-century device for viewing 3D stereoscopic photographs, one of the few still working in Europe.",
     "poznan_rogalowe_muzeum": "An interactive workshop/show on the history of the St. Martin's croissant (rogal świętomarciński), with a tasting. The price is given as 'from' - it may differ depending on the tour variant.",
     "poznan_palmiarnia": "One of the largest palm houses in Europe, in Wilson Park, with collections of tropical plants and a small zoo (birds, fish). Price list valid from 1 Jan 2025.",
-    "poznan_park_cytadela": "Poznań's largest park, on the grounds of the former Prussian citadel. Entry to the park is free (the museums on its grounds are ticketed separately)."
+    "poznan_park_cytadela": "Poznań's largest park, on the grounds of the former Prussian citadel. Entry to the park is free (the museums on its grounds are ticketed separately).",
+    "berlin_ddr_museum": "An interactive museum of everyday life in the GDR opposite Museum Island: sit in a Trabant, step into a prefab flat and open drawers full of exhibits.",
+    "berlin_humboldt_forum": "The rebuilt Berlin Palace housing ethnological and Asian art collections and Berlin's history; some areas (e.g. the sculpture hall and the castle cellar) are free to enter.",
+    "berlin_dhm": "The main museum of German history on Unter den Linden: a permanent exhibition from the Middle Ages to the present plus temporary exhibitions.",
+    "berlin_dom": "A monumental cathedral on Museum Island; the ticket includes an audio guide and entry to the interior, valid for one year from purchase.",
+    "berlin_zoo": "Germany's oldest zoo with one of the largest species collections in the world, in the Tiergarten next to Zoologischer Garten."
   },
   "notes": {
     "essen_zeche_zollverein": "'from' price: the operator has 20+ tour variants (1 h from 12.50 €, 2 h from 16.50 €); the ermäßigt discount from 9.50 € (1 h) / from 13.50 € (2 h), but who qualifies for it on tours and the child/family discounts are not given - discounts possible, amount unconfirmed",
     "berlin_fernsehturm": "'from' price: dynamic prices depending on time and day (e.g. 24-29.50 € on one day); discounts (children 4-14 years etc.) exist, but their amount changes along with the price - discounts possible, amount unconfirmed, check at the box office/booking",
-    "koln_zoo": "'from' price: online prices are dynamic (adult 22.50-29.50 €; child 10.50-15 €; reduced/senior 63+ 16.10-23 €) - discounts possible, the amount depends on the date"
+    "koln_zoo": "'from' price: online prices are dynamic (adult 22.50-29.50 €; child 10.50-15 €; reduced/senior 63+ 16.10-23 €) - discounts possible, the amount depends on the date",
+    "berlin_zoo": "online price; at the box office an adult ticket costs 25 EUR (reduced 14 EUR, child 12.50 EUR)"
   }
 }

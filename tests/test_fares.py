@@ -572,6 +572,24 @@ def test_bvg_berlin_kurzstrecke_normalny():
     assert result.amount == 2.80  # cennik VBB od 1.01.2026
 
 
+def test_bvg_berlin_cennik_2027_od_1_stycznia():
+    """Od 1.01.2027 VBB podnosi Kurzstrecke (2,90) i ABC (5,20/3,60); AB zostaje 4,00/2,50."""
+    def amount(date, zone=None, minutes=10, ulgowy=False):
+        seg = Segment(
+            Carrier.BVG_BERLIN, "A", "B", ride_duration_min=minutes, travel_date=date,
+            tariff_zone=zone, discounts=DiscountProfile(bvg_berlin_ulgowy=ulgowy),
+        )
+        return estimate_price(seg)
+
+    assert amount("2026-12-31").amount == 2.80
+    assert amount("2027-01-01").amount == 2.90
+    assert amount("2027-01-01", minutes=60).amount == 4.00
+    assert amount("2027-01-01", zone="ABC", minutes=60).amount == 5.20
+    assert amount("2027-01-01", zone="ABC", minutes=60, ulgowy=True).amount == 3.60
+    assert amount("2027-01-01").breakdown["data_weryfikacji"] == "2026-12-18"
+    assert amount("brak-daty").amount == 2.80  # błędna data: cennik 2026, nie zegar
+
+
 def test_bvg_berlin_strefa_ab_ulgowy():
     seg = Segment(
         Carrier.BVG_BERLIN,
