@@ -155,7 +155,7 @@
   "cit_poza_UE": "Outside the EU",
   "eligibilityTitle": "Do the discounts apply to you",
   "citizenshipHint": "Only affects eligibility warnings, never prices.",
-  "flightsNote": "Flights are not supported: we only search trains, buses and local transport.",
+  "flightsNote": "We do not search or price flights. Where a direct flight exists on the route, we show it as an indication only, with no prices or timetable.",
   "attrTitle": "Attractions and city cards",
   "attrHint": "Tick what you want to see and we show the best city card. Prices come from operators' price lists, with a link and the check date.",
   "attrFrom": "from",
@@ -197,5 +197,17 @@
   "assume_lublinPupil": "Lublin: from your age we assume you are a pupil with a school ID (free or reduced fare). Age alone does not prove it.",
   "assume_krakowPupil": "Kraków: the age-based half price ends at 16; at 16–17 we assume you hold a school ID. Without it the ticket costs the adult fare.",
   "assume_warszawaPupil": "Warsaw: the age-based half price ends at 16 (ZTM: until the 16th birthday); for 16–17-year-olds we assume you have a school ID. Without it the ticket costs the adult fare.",
-  "assume_zvonPupil": "Görlitz–Zgorzelec: the reduced ticket is for pupils up to their 15th birthday; we assume pupil status, which age alone does not confirm."
+  "assume_zvonPupil": "Görlitz–Zgorzelec: the reduced ticket is for pupils up to their 15th birthday; we assume pupil status, which age alone does not confirm.",
+  "flightTitle": "Indicative flight",
+  "flightIntro": "This trip can also be made by rail + flight + rail. It is only an indication: no live prices and no flight timetable, so it is left out of the price comparison.",
+  "flightRoute": "{from} → {to}: direct flight, typically {time}",
+  "flightCarriers": "Airlines:",
+  "flightPrice": "Price: check with the airline (we do not show flight prices).",
+  "flightSourceLink": "Route source",
+  "flightVerified": "checked {date}",
+  "flightHint": "I will check the rail to {a} and from {b}. That is {n} extra requests to the routing service (they count towards the daily limit).",
+  "flightRun": "Estimate the time",
+  "flightRunning": "Checking the rail to and from the airport…",
+  "flightNone": "I found no rail connection to {a} or from {b} on that day.",
+  "flightResult": "About {total} door to door: rail to the airport {access}, at the airport {before}, flight {flight}, after landing {after}, rail to the destination {egress} (including any wait for a train). Waiting for a particular flight is not included because we have no flight timetable."
 }

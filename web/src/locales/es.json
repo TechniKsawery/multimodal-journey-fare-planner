@@ -155,7 +155,7 @@
   "cit_poza_UE": "Fuera de la UE",
   "eligibilityTitle": "¿Te corresponden los descuentos?",
   "citizenshipHint": "Solo influye en los avisos de reconocimiento, nunca en los precios.",
-  "flightsNote": "No se admiten vuelos: solo buscamos trenes, autobuses y transporte urbano.",
+  "flightsNote": "No buscamos ni calculamos precios de vuelos. Si en la ruta hay un vuelo directo, lo mostramos solo como orientación, sin precios ni horarios.",
   "attrTitle": "Atracciones y tarjetas urbanas",
   "attrHint": "Marca lo que quieres ver y mostramos la mejor tarjeta urbana. Precios de las tarifas de los operadores, con enlace y fecha de comprobación.",
   "attrFrom": "desde",
@@ -197,5 +197,17 @@
   "assume_lublinPupil": "Lublin: por tu edad suponemos que eres escolar con carné (viaje gratis o con descuento). La edad sola no lo demuestra.",
   "assume_krakowPupil": "Cracovia: el medio precio por edad termina a los 16 años; con 16–17 años suponemos que tienes carné escolar. Sin él, el billete cuesta la tarifa de adulto.",
   "assume_warszawaPupil": "Varsovia: el descuento del 50 % por edad termina a los 16 años (ZTM: hasta cumplir 16); para 16–17 años suponemos que tienes carné escolar. Sin él, el billete cuesta como el de un adulto.",
-  "assume_zvonPupil": "Görlitz–Zgorzelec: el billete reducido es para escolares hasta los 15 años; suponemos la condición de escolar, que la edad sola no confirma."
+  "assume_zvonPupil": "Görlitz–Zgorzelec: el billete reducido es para escolares hasta los 15 años; suponemos la condición de escolar, que la edad sola no confirma.",
+  "flightTitle": "Vuelo orientativo",
+  "flightIntro": "Este viaje también se puede hacer en tren + avión + tren. Es solo orientativo: sin precios en directo ni horario de vuelos, por eso no entra en la comparación de precios.",
+  "flightRoute": "{from} → {to}: vuelo directo, normalmente {time}",
+  "flightCarriers": "Aerolíneas:",
+  "flightPrice": "Precio: consúltalo con la aerolínea (no mostramos precios de vuelos).",
+  "flightSourceLink": "Fuente de la ruta",
+  "flightVerified": "comprobado el {date}",
+  "flightHint": "Comprobaré el tren hasta {a} y desde {b}. Son {n} consultas adicionales al servicio de rutas (cuentan para el límite diario).",
+  "flightRun": "Calcular el tiempo",
+  "flightRunning": "Comprobando el tren de ida y vuelta al aeropuerto…",
+  "flightNone": "No he encontrado ese día ninguna conexión en tren hasta {a} ni desde {b}.",
+  "flightResult": "Unos {total} de puerta a puerta: tren al aeropuerto {access}, en el aeropuerto {before}, vuelo {flight}, tras aterrizar {after}, tren al destino {egress} (incluida la posible espera de un tren). No se cuenta la espera de un vuelo concreto porque no tenemos horario de vuelos."
 }

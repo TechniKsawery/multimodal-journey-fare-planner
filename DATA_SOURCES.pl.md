@@ -27,6 +27,7 @@ atrybucji; dane map © współtwórcy OpenStreetMap, ODbL).
 | Wyciągi OpenStreetMap | https://download.geofabrik.de/ | ODbL, © współtwórcy OpenStreetMap | `scripts/fetch_data.py` |
 | Taryfy, zniżki, atrakcje, karty miejskie | według rekordu: `zrodlo_url` + `data_weryfikacji` w `data/fares/*.json`, `data/attractions/*.json` | fakty ze źródłami; obowiązują warunki operatorów; wpisy z `price_verified: false` to niezweryfikowane szacunki | utrzymywane ręcznie |
 | Ceny PKP Intercity „Super Promo International” | URL w `data/fares/pkp_spi_pl_de.json` (`_zrodlo_url`) | przechowywane są tylko liczby i zasady; pełny tekst cennika oraz PDF nie znajdują się w repozytorium | utrzymywane ręcznie |
+| Loty orientacyjne (bez cen) | `zrodlo` + `data_weryfikacji` przy każdej trasie w `data/flights/flight_routes.json` | którzy przewoźnicy latają bezpośrednio i typowy czas lotu, z publicznych agregatorów tras; bez cen i rozkładów; sprawdź u przewoźnika | utrzymywane ręcznie |
 
 Niektóre notatki badawcze powstały z pomocą AI i są oznaczone jako „wg Gemini, niezweryfikowane
 niezależnie” do czasu sprawdzenia ich w źródle pierwotnym.

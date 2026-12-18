@@ -155,7 +155,7 @@
   "cit_poza_UE": "Buiten de EU",
   "eligibilityTitle": "Gelden de kortingen voor jou",
   "citizenshipHint": "Beïnvloedt alleen de waarschuwingen over erkenning, nooit de prijzen.",
-  "flightsNote": "Vluchten worden niet ondersteund: we zoeken alleen treinen, bussen en lokaal vervoer.",
+  "flightsNote": "We zoeken geen vluchten en berekenen geen vluchtprijzen. Is er op de route een directe vlucht, dan tonen we die alleen ter oriëntatie, zonder prijzen en dienstregeling.",
   "attrTitle": "Attracties en stadskaarten",
   "attrHint": "Vink aan wat je wilt zien en we tonen de beste stadskaart. Prijzen uit de prijslijsten van de aanbieders, met link en controledatum.",
   "attrFrom": "vanaf",
@@ -197,5 +197,17 @@
   "assume_lublinPupil": "Lublin: op basis van je leeftijd nemen we aan dat je scholier met schoolpas bent (gratis of met korting). Leeftijd alleen bewijst dat niet.",
   "assume_krakowPupil": "Krakau: de leeftijdskorting van 50% eindigt op 16 jaar; bij 16–17 jaar gaan we uit van een schoolpas. Zonder pas kost het kaartje het volwassenentarief.",
   "assume_warszawaPupil": "Warschau: de leeftijdskorting van 50 % eindigt op 16 jaar (ZTM: tot de 16e verjaardag); voor 16–17 jaar gaan we uit van een schoolpas. Zonder pas kost het ticket het volwassenentarief.",
-  "assume_zvonPupil": "Görlitz–Zgorzelec: het gereduceerde kaartje is voor leerlingen tot hun 15e verjaardag; we nemen de leerlingstatus aan, die leeftijd alleen niet bevestigt."
+  "assume_zvonPupil": "Görlitz–Zgorzelec: het gereduceerde kaartje is voor leerlingen tot hun 15e verjaardag; we nemen de leerlingstatus aan, die leeftijd alleen niet bevestigt.",
+  "flightTitle": "Vlucht ter oriëntatie",
+  "flightIntro": "Deze reis kan ook met trein + vlucht + trein. Dit is alleen een indicatie: geen actuele prijzen en geen vluchtschema, dus het telt niet mee in de prijsvergelijking.",
+  "flightRoute": "{from} → {to}: directe vlucht, doorgaans {time}",
+  "flightCarriers": "Maatschappijen:",
+  "flightPrice": "Prijs: check bij de maatschappij (we tonen geen vluchtprijzen).",
+  "flightSourceLink": "Bron van de route",
+  "flightVerified": "gecontroleerd op {date}",
+  "flightHint": "Ik controleer de trein naar {a} en vanaf {b}. Dat zijn {n} extra verzoeken aan de routeservice (ze tellen mee voor de daglimiet).",
+  "flightRun": "Tijd inschatten",
+  "flightRunning": "Trein naar en van het vliegveld controleren…",
+  "flightNone": "Ik vond die dag geen treinverbinding naar {a} of vanaf {b}.",
+  "flightResult": "Ongeveer {total} van deur tot deur: trein naar het vliegveld {access}, op het vliegveld {before}, vlucht {flight}, na de landing {after}, trein naar de bestemming {egress} (inclusief eventuele wachttijd op een trein). Wachten op een specifieke vlucht is niet meegerekend, omdat we geen vluchtschema hebben."
 }

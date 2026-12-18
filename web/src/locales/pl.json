@@ -159,7 +159,7 @@
   "cit_poza_UE": "Spoza UE",
   "eligibilityTitle": "Czy ulgi przysługują",
   "citizenshipHint": "Wpływa tylko na ostrzeżenia o uznawaniu ulg, nie na ceny.",
-  "flightsNote": "Loty nie są obsługiwane: szukamy tylko pociągów, autobusów i transportu miejskiego.",
+  "flightsNote": "Lotów nie wyszukujemy ani nie wyceniamy. Gdy na trasie jest lot bezpośredni, pokazujemy go tylko orientacyjnie, bez cen i rozkładu.",
   "attrTitle": "Atrakcje i karty miejskie",
   "attrHint": "Zaznacz, co chcesz zobaczyć: pokażemy najlepszą kartę miejską. Ceny z cenników operatorów, z linkiem i datą sprawdzenia.",
   "attrFrom": "od",
@@ -201,5 +201,17 @@
   "assume_lublinPupil": "Lublin: z wieku zakładamy, że jesteś uczniem z legitymacją szkolną (przejazd bezpłatny lub ulgowy). Wiek sam tego nie dowodzi.",
   "assume_krakowPupil": "Kraków: ulga 50% z wieku kończy się na 16. roku życia; w wieku 16–17 lat zakładamy, że masz legitymację szkolną. Bez niej bilet kosztuje tyle co dla dorosłych.",
   "assume_warszawaPupil": "Warszawa: ulga 50% z wieku kończy się na 16. roku życia (ZTM: do ukończenia 16 lat); w wieku 16–17 lat zakładamy, że masz legitymację szkolną. Bez niej bilet kosztuje tyle co dla dorosłych.",
-  "assume_zvonPupil": "Görlitz–Zgorzelec: bilet ulgowy dotyczy uczniów do 15. urodzin; zakładamy status ucznia, którego wiek sam nie potwierdza."
+  "assume_zvonPupil": "Görlitz–Zgorzelec: bilet ulgowy dotyczy uczniów do 15. urodzin; zakładamy status ucznia, którego wiek sam nie potwierdza.",
+  "flightTitle": "Lot orientacyjny",
+  "flightIntro": "Tę trasę można też pokonać koleją + lotem + koleją. To tylko orientacja: bez cen na żywo i bez rozkładu lotów, więc nie wchodzi do porównania cen.",
+  "flightRoute": "{from} → {to}: lot bezpośredni, typowo {time}",
+  "flightCarriers": "Przewoźnicy:",
+  "flightPrice": "Cena: sprawdź u przewoźnika (cen lotów nie podajemy).",
+  "flightSourceLink": "Źródło tras",
+  "flightVerified": "sprawdzone {date}",
+  "flightHint": "Sprawdzę kolej do {a} i z {b}. To {n} dodatkowe zapytania do usługi tras (liczą się do dziennego limitu).",
+  "flightRun": "Policz orientacyjny czas",
+  "flightRunning": "Liczę dojazd i odjazd z lotniska…",
+  "flightNone": "Nie znalazłem tego dnia połączenia kolejowego do {a} albo z {b}.",
+  "flightResult": "Około {total} od drzwi do drzwi: kolej do lotniska {access}, na lotnisku {before}, lot {flight}, po lądowaniu {after}, kolej do celu {egress} (w tym ewentualne czekanie na pociąg). Czekanie na konkretny rejs nie jest wliczone, bo nie mamy rozkładu lotów."
 }

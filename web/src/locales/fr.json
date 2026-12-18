@@ -155,7 +155,7 @@
   "cit_poza_UE": "Hors UE",
   "eligibilityTitle": "Les réductions s’appliquent-elles à vous ?",
   "citizenshipHint": "N’influence que les avertissements de reconnaissance, jamais les prix.",
-  "flightsNote": "Les vols ne sont pas pris en charge : nous cherchons uniquement des trains, des bus et les transports locaux.",
+  "flightsNote": "Nous ne cherchons ni ne chiffrons les vols. S’il existe un vol direct sur le trajet, nous l’affichons seulement à titre indicatif, sans prix ni horaires.",
   "attrTitle": "Attractions et cartes de ville",
   "attrHint": "Cochez ce que vous voulez voir et nous montrons la meilleure carte de ville. Prix issus des tarifs des opérateurs, avec lien et date de vérification.",
   "attrFrom": "dès",
@@ -197,5 +197,17 @@
   "assume_lublinPupil": "Lublin : d’après votre âge, nous supposons que vous êtes élève avec carte scolaire (trajet gratuit ou réduit). L’âge seul ne le prouve pas.",
   "assume_krakowPupil": "Cracovie : le demi-tarif lié à l'âge s'arrête à 16 ans ; à 16–17 ans nous supposons que tu as une carte scolaire. Sans elle, le billet coûte le tarif adulte.",
   "assume_warszawaPupil": "Varsovie : la réduction de 50 % liée à l'âge s'arrête à 16 ans (ZTM : jusqu'au 16e anniversaire) ; pour 16–17 ans, nous supposons que vous avez une carte scolaire. Sans elle, le billet coûte le tarif adulte.",
-  "assume_zvonPupil": "Görlitz–Zgorzelec : le billet réduit s’adresse aux élèves jusqu’à 15 ans ; nous supposons le statut d’élève, que l’âge seul ne confirme pas."
+  "assume_zvonPupil": "Görlitz–Zgorzelec : le billet réduit s’adresse aux élèves jusqu’à 15 ans ; nous supposons le statut d’élève, que l’âge seul ne confirme pas.",
+  "flightTitle": "Vol indicatif",
+  "flightIntro": "Ce trajet peut aussi se faire en train + avion + train. C’est uniquement indicatif : pas de prix en direct ni d’horaires de vol, donc il n’entre pas dans la comparaison des prix.",
+  "flightRoute": "{from} → {to} : vol direct, en général {time}",
+  "flightCarriers": "Compagnies :",
+  "flightPrice": "Prix : à vérifier auprès de la compagnie (nous n’affichons pas de prix de vols).",
+  "flightSourceLink": "Source de la liaison",
+  "flightVerified": "vérifié le {date}",
+  "flightHint": "Je vérifierai le train jusqu’à {a} et depuis {b}. Cela fait {n} requêtes supplémentaires au service d’itinéraires (elles comptent dans la limite quotidienne).",
+  "flightRun": "Estimer la durée",
+  "flightRunning": "Vérification du train vers et depuis l’aéroport…",
+  "flightNone": "Je n’ai trouvé ce jour-là aucune liaison en train jusqu’à {a} ni depuis {b}.",
+  "flightResult": "Environ {total} de porte à porte : train jusqu’à l’aéroport {access}, à l’aéroport {before}, vol {flight}, après l’atterrissage {after}, train jusqu’à la destination {egress} (y compris l’attente éventuelle d’un train). L’attente d’un vol précis n’est pas comptée, faute d’horaires de vol."
 }
