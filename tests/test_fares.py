@@ -590,6 +590,19 @@ def test_bvg_berlin_cennik_2027_od_1_stycznia():
     assert amount("brak-daty").amount == 2.80  # błędna data: cennik 2026, nie zegar
 
 
+def test_bvg_berlin_podpowiedz_biletu_wielokrotnego_nie_zmienia_kwoty():
+    seg = Segment(Carrier.BVG_BERLIN, "A", "B", ride_duration_min=60, travel_date="2027-01-01")
+    r = estimate_price(seg)
+    assert r.amount == 4.00
+    assert "4-Fahrten-Karte 13,20 € (ok. 3,30 € za przejazd)" in r.notes
+    assert "24-Stunden-Karte 11,50 €" in r.notes
+    seg = Segment(
+        Carrier.BVG_BERLIN, "A", "B", ride_duration_min=60, travel_date="2027-01-01",
+        discounts=DiscountProfile(bvg_berlin_schwerbehindert=True),
+    )
+    assert "4-Fahrten" not in estimate_price(seg).notes  # bezpłatny przejazd: bez podpowiedzi
+
+
 def test_bvg_berlin_strefa_ab_ulgowy():
     seg = Segment(
         Carrier.BVG_BERLIN,

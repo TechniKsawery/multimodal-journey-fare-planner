@@ -19,7 +19,10 @@
         "berlin_fernsehturm": 25.0,
         "berlin_olympiastadion": 22.7,
         "berlin_museumsinsel": 0.0,
-        "berlin_dom": 26.7
+        "berlin_dom": 26.7,
+        "berlin_ddr_museum": 25.0,
+        "berlin_humboldt_forum": 25.0,
+        "berlin_dhm": 25.0
       },
       "variants": [
         {
@@ -85,6 +88,18 @@
         "berlin_dom": {
           "source_url": "https://www.berlinerdom.de/en/visiting/visitor-offers/",
           "verified_date": "2026-12-18"
+        },
+        "berlin_ddr_museum": {
+          "source_url": "https://www.berlin-welcomecard.de/de/partner/ddr-museum",
+          "verified_date": "2026-12-18"
+        },
+        "berlin_humboldt_forum": {
+          "source_url": "https://www.berlin-welcomecard.de/de/partner/humboldt-forum",
+          "verified_date": "2026-12-18"
+        },
+        "berlin_dhm": {
+          "source_url": "https://www.berlin-welcomecard.de/de/partner/deutsches-historisches-museum",
+          "verified_date": "2026-12-18"
         }
       },
       "_zrodla_znizek_2026_10_12": {
@@ -116,6 +131,29 @@
           "znizka_proc": 26.7,
           "cytat": "Standard 15 EUR; Berlin WelcomeCard 11 EUR (oficjalna strona katedry, zakładka oferta dla zwiedzających)",
           "uwaga": "(15-11)/15 = 26,7%; zniżkę zweryfikowano na stronie operatora katedry, nie na liście partnerów WelcomeCard."
+        },
+        "partnerzy": {
+          "berlin_ddr_museum": {
+            "znizka_proc": 25.0,
+            "cytat": "25% auf das Vollzahlerticket, 20% auf das ermäßigte Ticket. Der Rabatt wird an der Kasse gewährt.",
+            "uwaga": "25% dotyczy biletu normalnego; na bilet ulgowy (student) jest 20%, czego model jednej zniżki procentowej nie rozróżnia, więc cena studencka zostaje bez zniżki. Odczyt kopii strony z 2026-10-05."
+          },
+          "berlin_humboldt_forum": {
+            "znizka_proc": 25.0,
+            "cytat": "25% (Berlin WelcomeCard Classic); bilet 'Erwachsener (Berlin WelcomeCard)' online lub na miejscu",
+            "uwaga": "Dotyczy regularnej ceny bieżącej wystawy specjalnej oraz stałych ekspozycji Muzeum Etnologicznego i Muzeum Sztuki Azjatyckiej."
+          },
+          "berlin_dhm": {
+            "znizka_proc": 25.0,
+            "cytat": "25 % auf den regulären Vollzahlerpreis (Einzelticket oder Hausticket), Kasse, Berlin Tourist Infos oder online",
+            "uwaga": "Dotyczy wystaw czasowych w Pei-Bau; Zeughaus i wystawa stała są zamknięte."
+          },
+          "berlin_zoo": {
+            "znizka_proc": 0.0,
+            "cytat": "Unfortunately, this partner is no longer participating in the Berlin WelcomeCard.",
+            "uwaga": "Zoo/Aquarium Berlin wycofało się z programu WelcomeCard (strona partnera, kopia z 2026-10-27), więc zniżki 0%.",
+            "url": "https://www.berlin-welcomecard.de/en/partner/zoological-garden-zoo-aquarium"
+          }
         }
       }
     },
