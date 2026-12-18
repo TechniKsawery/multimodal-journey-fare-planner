@@ -195,6 +195,7 @@
   "assume_pkpYouth": "PKP: por tu edad suponemos el descuento del 37 % para niños y escolares; exige carné escolar, y un niño de 4–6 años sin él puede recibir otro trato. Consulta las condiciones del operador.",
   "assume_wroclawPupil": "Breslavia: por tu edad (8–17) suponemos que tienes carné escolar (los escolares viajan gratis). Sin él, el billete cuesta más.",
   "assume_lublinPupil": "Lublin: por tu edad suponemos que eres escolar con carné (viaje gratis o con descuento). La edad sola no lo demuestra.",
+  "assume_krakowPupil": "Cracovia: el medio precio por edad termina a los 16 años; con 16–17 años suponemos que tienes carné escolar. Sin él, el billete cuesta la tarifa de adulto.",
   "assume_zvonPupil": "Görlitz–Zgorzelec: el billete reducido es para escolares hasta los 15 años; suponemos la condición de escolar, que la edad sola no confirma.",
   "flightTitle": "Vuelo orientativo",
   "flightIntro": "Este viaje también se puede hacer en tren + avión + tren. Es solo orientativo: sin precios en directo ni horario de vuelos, por eso no entra en la comparación de precios.",

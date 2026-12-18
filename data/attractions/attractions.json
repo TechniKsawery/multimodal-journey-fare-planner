@@ -522,6 +522,105 @@
       }
     },
     {
+      "id": "krakow_mnk_sukiennice",
+      "name": "Galeria Sztuki Polskiej XIX wieku w Sukiennicach (MNK)",
+      "city": "krakow",
+      "category": "turystyka_kultura",
+      "description": "Oddział Muzeum Narodowego w Krakowie w Sukiennicach na Rynku Głównym: polskie malarstwo i rzeźba XIX wieku, w tym obrazy Matejki, Chełmońskiego i Siemiradzkiego.",
+      "normal_price": 35.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_cena": "2026-12-18: cennik MNK (strona zmieniona 1.09.2026): normalny 35 zł, ulgowy 25 zł, rodzinny 70 zł; wystawy stałe oddziałów MNK są bezpłatne we wtorki. Strona pokazuje też pozycję 'Uczniowie i studenci: 1 zł' bez warunków (wiek, dokument, które oddziały), więc student_price nie jest wpisane.",
+      "address": "Rynek Główny 3, 31-042 Kraków",
+      "official_url": "https://mnk.pl/en/price-list-and-tickets/",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "muzeum",
+        "sztuka",
+        "Rynek Główny",
+        "Matejko"
+      ],
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci do 7 lat (bezpłatnie)",
+        "max_age": 6,
+        "source_url": "https://mnk.pl/en/price-list-and-tickets/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "krakow_czartoryski",
+      "name": "Muzeum Książąt Czartoryskich (Dama z gronostajem)",
+      "city": "krakow",
+      "category": "turystyka_kultura",
+      "description": "Oddział Muzeum Narodowego w Krakowie przy ul. Pijarskiej: kolekcja książąt Czartoryskich z „Damą z gronostajem” Leonarda da Vinci.",
+      "normal_price": 65.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_cena": "2026-12-18: cennik MNK dla oddziału Muzeum Książąt Czartoryskich: normalny 65 zł, ulgowy 50 zł, rodzinny 130 zł; wystawy stałe oddziałów MNK są bezpłatne we wtorki. Pozycja 'Uczniowie i studenci: 1 zł' jest bez warunków na stronie, więc student_price nie jest wpisane.",
+      "address": "ul. Pijarska 15, 31-015 Kraków",
+      "official_url": "https://mnk.pl/en/price-list-and-tickets/",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "muzeum",
+        "sztuka",
+        "Leonardo da Vinci"
+      ],
+      "child_price": {
+        "price": 0.0,
+        "label": "Dzieci do 7 lat (bezpłatnie)",
+        "max_age": 6,
+        "source_url": "https://mnk.pl/en/price-list-and-tickets/",
+        "verified_date": "2026-12-18",
+        "price_verified": true
+      }
+    },
+    {
+      "id": "krakow_kopiec_kosciuszki",
+      "name": "Kopiec Kościuszki",
+      "city": "krakow",
+      "category": "turystyka_kultura",
+      "description": "Kopiec z 1823 roku z tarasem widokowym nad miastem; na miejscu fort, kaplica i wystawa o Kościuszce.",
+      "normal_price": 34.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_cena": "2026-12-18: cennik obowiązujący od 1.04.2026: normalny 34 zł, ulgowy 26 zł, rodzinny mały 68 zł. Strona nie podaje, kto ma prawo do ulgowego, ani osobnej ceny dla dzieci, więc child_price i student_price nie są wpisane.",
+      "address": "al. Waszyngtona, Kraków",
+      "official_url": "https://kopieckosciuszki.pl/en/tickets/",
+      "price_verified": true,
+      "highlight": false,
+      "tags": [
+        "widok",
+        "historia",
+        "Kościuszko"
+      ]
+    },
+    {
+      "id": "krakow_rynek_underground",
+      "name": "Podziemia Rynku (Muzeum Krakowa)",
+      "city": "krakow",
+      "category": "turystyka_kultura",
+      "description": "Multimedialna wystawa pod płytą Rynku Głównego z odkrytymi średniowiecznymi kramami, ulicami i cmentarzem.",
+      "normal_price": 45.0,
+      "currency": "PLN",
+      "default_card_discount_percent": 0.0,
+      "_UWAGA_zniezka_karty": "2026-12-18: Podziemia Rynku nie występują na liście 21 obiektów Krakow City Pass (discovercracow.com), więc zniżki karty nie liczymy (strona obiektu pokazuje logo innej karty, Karty Krakowskiej, bez kwoty).",
+      "_UWAGA_cena": "2026-12-18: normalny 45 zł, ulgowy 35 zł, rodzinny 90 zł; wtorki z ograniczoną liczbą bezpłatnych biletów w kasie. Strona nie podaje, kto ma prawo do ulgowego, ani osobnej ceny dla dzieci, więc child_price i student_price nie są wpisane.",
+      "address": "Rynek Główny 1, 31-042 Kraków",
+      "official_url": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+      "price_verified": true,
+      "highlight": true,
+      "tags": [
+        "muzeum",
+        "historia",
+        "Rynek Główny",
+        "multimedia"
+      ]
+    },
+    {
       "id": "lublin_arena_lublin",
       "name": "Arena Lublin",
       "city": "lublin",
