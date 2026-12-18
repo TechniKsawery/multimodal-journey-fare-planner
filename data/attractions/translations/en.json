@@ -90,12 +90,16 @@
     "krakow_mnk_sukiennice": "A branch of the National Museum in the Sukiennice (Cloth Hall) on the Main Square: 19th-century Polish painting and sculpture, including works by Matejko, Chełmoński and Siemiradzki.",
     "krakow_czartoryski": "A branch of the National Museum on Pijarska Street: the Czartoryski princes' collection, with Leonardo da Vinci's 'Lady with an Ermine'.",
     "krakow_kopiec_kosciuszki": "A mound built in 1823 with a viewing terrace over the city; on site there is a fort, a chapel and an exhibition about Kościuszko.",
-    "krakow_rynek_underground": "A multimedia exhibition beneath the Main Square with uncovered medieval market stalls, streets and a cemetery."
+    "krakow_rynek_underground": "A multimedia exhibition beneath the Main Square with uncovered medieval market stalls, streets and a cemetery.",
+    "warszawa_zamek_krolewski": "The rebuilt residence of Polish kings on Castle Square: the Royal Route and the Museum Route with an audio guide.",
+    "warszawa_wilanow": "The baroque residence of King John III Sobieski with exhibitions and palace gardens in south Warsaw."
   },
   "notes": {
     "essen_zeche_zollverein": "'from' price: the operator has 20+ tour variants (1 h from 12.50 €, 2 h from 16.50 €); the ermäßigt discount from 9.50 € (1 h) / from 13.50 € (2 h), but who qualifies for it on tours and the child/family discounts are not given - discounts possible, amount unconfirmed",
     "berlin_fernsehturm": "'from' price: dynamic prices depending on time and day (e.g. 24-29.50 € on one day); discounts (children 4-14 years etc.) exist, but their amount changes along with the price - discounts possible, amount unconfirmed, check at the box office/booking",
     "koln_zoo": "'from' price: online prices are dynamic (adult 22.50-29.50 €; child 10.50-15 €; reduced/senior 63+ 16.10-23 €) - discounts possible, the amount depends on the date",
-    "berlin_zoo": "online price; at the box office an adult ticket costs 25 EUR (reduced 14 EUR, child 12.50 EUR)"
+    "berlin_zoo": "online price; at the box office an adult ticket costs 25 EUR (reduced 14 EUR, child 12.50 EUR)",
+    "warszawa_zoo": "Seasonal price: Oct–Mar 35 PLN, Apr–Sep 45 PLN (reduced 30/35 PLN).",
+    "warszawa_kopernik": "From 48 PLN on weekdays; 50 PLN on weekends and public holidays."
   }
 }

@@ -196,6 +196,7 @@
   "assume_wroclawPupil": "Wrocław : d’après votre âge (8–17 ans), nous supposons que vous avez une carte scolaire (les élèves voyagent gratuitement). Sans elle, le billet coûte plus cher.",
   "assume_lublinPupil": "Lublin : d’après votre âge, nous supposons que vous êtes élève avec carte scolaire (trajet gratuit ou réduit). L’âge seul ne le prouve pas.",
   "assume_krakowPupil": "Cracovie : le demi-tarif lié à l'âge s'arrête à 16 ans ; à 16–17 ans nous supposons que tu as une carte scolaire. Sans elle, le billet coûte le tarif adulte.",
+  "assume_warszawaPupil": "Varsovie : la réduction de 50 % liée à l'âge s'arrête à 16 ans (ZTM : jusqu'au 16e anniversaire) ; pour 16–17 ans, nous supposons que vous avez une carte scolaire. Sans elle, le billet coûte le tarif adulte.",
   "assume_zvonPupil": "Görlitz–Zgorzelec : le billet réduit s’adresse aux élèves jusqu’à 15 ans ; nous supposons le statut d’élève, que l’âge seul ne confirme pas.",
   "flightTitle": "Vol indicatif",
   "flightIntro": "Ce trajet peut aussi se faire en train + avion + train. C’est uniquement indicatif : pas de prix en direct ni d’horaires de vol, donc il n’entre pas dans la comparaison des prix.",

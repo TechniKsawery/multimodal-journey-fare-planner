@@ -90,12 +90,16 @@
     "krakow_mnk_sukiennice": "Annexe du Musée national dans les Halles aux draps (Sukiennice), sur la place du Marché : peinture et sculpture polonaises du XIXe siècle, dont des œuvres de Matejko, Chełmoński et Siemiradzki.",
     "krakow_czartoryski": "Annexe du Musée national rue Pijarska : la collection des princes Czartoryski, avec « La Dame à l'hermine » de Léonard de Vinci.",
     "krakow_kopiec_kosciuszki": "Un tertre édifié en 1823 avec une terrasse panoramique sur la ville ; sur place, un fort, une chapelle et une exposition sur Kościuszko.",
-    "krakow_rynek_underground": "Une exposition multimédia sous la place du Marché, avec des étals, des rues et un cimetière médiévaux mis au jour."
+    "krakow_rynek_underground": "Une exposition multimédia sous la place du Marché, avec des étals, des rues et un cimetière médiévaux mis au jour.",
+    "warszawa_zamek_krolewski": "La résidence reconstruite des rois de Pologne sur la place du Château : parcours royal et parcours du musée avec audioguide.",
+    "warszawa_wilanow": "La résidence baroque du roi Jean III Sobieski avec expositions et jardins, au sud de Varsovie."
   },
   "notes": {
     "essen_zeche_zollverein": "prix 'à partir de' : l'exploitant propose plus de 20 formules de visite (1 h à partir de 12,50 €, 2 h à partir de 16,50 €) ; la réduction ermäßigt à partir de 9,50 € (1 h) / 13,50 € (2 h), mais les bénéficiaires de la réduction sur les visites et les réductions enfants/familles ne sont pas indiqués : réductions possibles, montant non confirmé",
     "berlin_fernsehturm": "prix 'à partir de' : tarifs dynamiques selon l'heure et le jour (par ex. 24-29,50 € le même jour) ; des réductions (enfants de 4 à 14 ans, etc.) existent, mais leur montant varie avec le prix : réductions possibles, montant non confirmé, à vérifier au guichet/à la réservation",
     "koln_zoo": "prix 'à partir de' : les prix en ligne sont dynamiques (adulte 22,50-29,50 € ; enfant 10,50-15 € ; réduit/senior 63+ 16,10-23 €) : réductions possibles, le montant dépend de la date",
-    "berlin_zoo": "prix en ligne ; au guichet, le billet adulte coûte 25 EUR (réduit 14 EUR, enfant 12,50 EUR)"
+    "berlin_zoo": "prix en ligne ; au guichet, le billet adulte coûte 25 EUR (réduit 14 EUR, enfant 12,50 EUR)",
+    "warszawa_zoo": "Prix saisonnier : oct–mars 35 PLN, avr–sept 45 PLN (réduit 30/35 PLN).",
+    "warszawa_kopernik": "À partir de 48 PLN en semaine ; 50 PLN le week-end et les jours fériés."
   }
 }

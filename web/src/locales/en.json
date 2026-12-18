@@ -196,6 +196,7 @@
   "assume_wroclawPupil": "Wrocław: from your age (8–17) we assume you hold a school ID (pupils ride free). Without it the ticket costs more.",
   "assume_lublinPupil": "Lublin: from your age we assume you are a pupil with a school ID (free or reduced fare). Age alone does not prove it.",
   "assume_krakowPupil": "Kraków: the age-based half price ends at 16; at 16–17 we assume you hold a school ID. Without it the ticket costs the adult fare.",
+  "assume_warszawaPupil": "Warsaw: the age-based half price ends at 16 (ZTM: until the 16th birthday); for 16–17-year-olds we assume you have a school ID. Without it the ticket costs the adult fare.",
   "assume_zvonPupil": "Görlitz–Zgorzelec: the reduced ticket is for pupils up to their 15th birthday; we assume pupil status, which age alone does not confirm.",
   "flightTitle": "Indicative flight",
   "flightIntro": "This trip can also be made by rail + flight + rail. It is only an indication: no live prices and no flight timetable, so it is left out of the price comparison.",

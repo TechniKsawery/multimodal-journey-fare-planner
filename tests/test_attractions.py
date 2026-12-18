@@ -239,6 +239,20 @@ def test_krakow_city_pass_wstep_wliczony_tylko_w_obiekty_z_listy_operatora():
     assert card_eval.unverified_discount_attraction_ids == []
 
 
+def test_warszawa_nowe_atrakcje_ze_zrodlem_i_ceny_sezonowe_zoo():
+    # 2026-12-18: Zamek Królewski i Wilanów (cennik operatora), zoo z ceną sezonu jesień-zima jako "od".
+    attrs = {a.id: a for a in get_attractions(city="Warszawa")}
+    for i in ("warszawa_zamek_krolewski", "warszawa_wilanow"):
+        assert attrs[i].price_verified
+        assert attrs[i].child_price is not None and attrs[i].child_price.source_url
+    assert attrs["warszawa_zamek_krolewski"].normal_price == 60.0
+    assert attrs["warszawa_wilanow"].normal_price == 35.0
+    zoo = attrs["warszawa_zoo"]
+    assert zoo.normal_price == 35.0 and zoo.price_is_from
+    # Warsaw Pass nie ma potwierdzonych zniżek: żadna z atrakcji nie dostaje 'zniżki karty' ze źródłem
+    assert all(a.default_card_discount_percent == 0.0 for a in attrs.values())
+
+
 def test_special_variant_discount_museumsinsel():
     # Berlin WelcomeCard 72h + Museumsinsel daje 100% zniżki na muzea wyspy
     attrs = get_attractions(city="Berlin")

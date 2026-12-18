@@ -25,11 +25,12 @@
     "cytat": "Dzieci i młodzież od 1 października roku kalendarzowego, w którym kończą 7 lat do ukończenia 16 roku życia",
     "data_weryfikacji": "2026-10-15"
   },
+  "_zrodlo_okresowe_2026_12_18": "Ponowny odczyt 2026-12-18 (warszawa19115.pl/en/-/bilety-krótkookresowe-w-komunikacji-miejskiej, strona zaktualizowana 20.11.2025, uchwała Rady Warszawy z 17.03.2022): ceny 20/75/90 min bez zmian (3,40/4,40/7,00 zł; ulgowe 50%). Poza silnikiem (nie modelowane, bilet czasowy liczony per przejazd): dobowy 24 h strefa 1 15 zł (ulg. 7,50), 1+2 26 zł (13); 72 h strefa 1 36 zł (18), 1+2 57 zł (28,50); weekendowy 1+2 24 zł (12). ZTM: podwyżki cen nie przewidziano (se.pl, 6.03.2025); nowy system biletowy dopiero w 2027.",
   "waluta": "PLN",
   "nazwa_przewoznika": "ZTM Warszawa (WTP)",
-  "as_of": "2026-10-06",
+  "as_of": "2026-12-18",
   "zrodlo_url": "https://warszawa19115.pl/-/bilety-kr%C3%B3tkookresowe-w-komunikacji-miejskiej",
-  "data_weryfikacji": "2026-10-06",
+  "data_weryfikacji": "2026-12-18",
   "typ_ceny": "oficjalna_taryfa",
   "bilety_czasowe": [
     {"wazny_min": 20, "normalny": 3.40, "ulgowy": 1.70, "strefa": "1+2"},

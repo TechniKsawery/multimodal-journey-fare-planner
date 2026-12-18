@@ -90,12 +90,16 @@
     "krakow_mnk_sukiennice": "Eine Zweigstelle des Nationalmuseums in den Tuchhallen (Sukiennice) am Hauptmarkt: polnische Malerei und Skulptur des 19. Jahrhunderts, darunter Werke von Matejko, Chełmoński und Siemiradzki.",
     "krakow_czartoryski": "Eine Zweigstelle des Nationalmuseums in der Pijarska-Straße: die Sammlung der Fürsten Czartoryski mit Leonardo da Vincis „Dame mit dem Hermelin“.",
     "krakow_kopiec_kosciuszki": "Ein 1823 aufgeschütteter Hügel mit Aussichtsterrasse über der Stadt; vor Ort gibt es ein Fort, eine Kapelle und eine Ausstellung über Kościuszko.",
-    "krakow_rynek_underground": "Eine Multimedia-Ausstellung unter dem Hauptmarkt mit freigelegten mittelalterlichen Marktständen, Straßen und einem Friedhof."
+    "krakow_rynek_underground": "Eine Multimedia-Ausstellung unter dem Hauptmarkt mit freigelegten mittelalterlichen Marktständen, Straßen und einem Friedhof.",
+    "warszawa_zamek_krolewski": "Die wiederaufgebaute Residenz der polnischen Könige am Schlossplatz: Königsroute und Museumsroute mit Audioguide.",
+    "warszawa_wilanow": "Die barocke Residenz von König Johann III. Sobieski mit Ausstellungen und Schlossgärten im Süden Warschaus."
   },
   "notes": {
     "essen_zeche_zollverein": "Preis 'ab': Der Betreiber hat über 20 Führungsvarianten (1 Std. ab 12,50 €, 2 Std. ab 16,50 €); die Ermäßigung ab 9,50 € (1 Std.) / ab 13,50 € (2 Std.), aber wer bei Führungen berechtigt ist und die Kinder-/Familienermäßigungen werden nicht genannt - Ermäßigungen möglich, Betrag unbestätigt",
     "berlin_fernsehturm": "Preis 'ab': dynamische Preise je nach Uhrzeit und Tag (z. B. 24-29,50 € an einem Tag); Ermäßigungen (Kinder 4-14 Jahre usw.) gibt es, aber ihr Betrag ändert sich mit dem Preis - Ermäßigungen möglich, Betrag unbestätigt, an der Kasse/bei der Buchung prüfen",
     "koln_zoo": "Preis 'ab': Online-Preise sind dynamisch (Erwachsene 22,50-29,50 €; Kinder 10,50-15 €; ermäßigt/Senioren 63+ 16,10-23 €) - Ermäßigungen möglich, der Betrag hängt vom Termin ab",
-    "berlin_zoo": "Online-Preis; an der Kasse kostet das Erwachsenenticket 25 EUR (ermäßigt 14 EUR, Kind 12,50 EUR)"
+    "berlin_zoo": "Online-Preis; an der Kasse kostet das Erwachsenenticket 25 EUR (ermäßigt 14 EUR, Kind 12,50 EUR)",
+    "warszawa_zoo": "Saisonpreis: Okt–März 35 PLN, Apr–Sep 45 PLN (ermäßigt 30/35 PLN).",
+    "warszawa_kopernik": "Ab 48 PLN werktags; am Wochenende und an Feiertagen 50 PLN."
   }
 }
