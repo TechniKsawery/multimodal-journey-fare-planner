@@ -26,7 +26,7 @@ Aplikacja łączy publiczne dane rozkładowe, trasy piesze, taryfy kolejowe i mi
 | Transport | Kolej, wybrana komunikacja miejska, FlixBus i opcjonalne loty | Zakres zależy od dostępnych feedów i API |
 | Ceny | PKP Intercity, wybrane taryfy polskie i niemieckie, taryfy miejskie, ulgi i karty | Szacunki mogą być niepełne lub nieaktualne |
 | Profile pasażerów | Dorosły, student, senior, dziecko oraz wybrane opcje BahnCard/PKP/VRR | Wielu pasażerów i część kart nie jest modelowana |
-| Dodatki | Wybrane karty miejskie i 91 atrakcji w 10 miastach | Ceny są orientacyjne i nie zawsze niezależnie zweryfikowane |
+| Dodatki | Wybrane karty miejskie i 93 atrakcje w 10 miastach | Ceny są orientacyjne i nie zawsze niezależnie zweryfikowane |
 | Rezerwacja | Wyszukiwanie trasy i szacowanie ceny | Zakup i płatność nie są zaimplementowane |
 
 Konfiguracja domyślna obejmuje polską kolej, niemiecką kolej dalekobieżną i regionalną, Lublin oraz NRW. Wariant zbliżony do produkcyjnego dodaje Warszawę, Hamburg, Monachium i Kolonię/Bonn. Lista feedów, licencji i informacji o aktualności znajduje się w [`DATA_SOURCES.md`](DATA_SOURCES.md).
@@ -128,7 +128,7 @@ Weryfikacja end-to-end na czystej maszynie została wykonana 2026-11-12 na Windo
 
 _Ostatnia aktualizacja README: 2026-12-18._
 
-**Gdzie się zatrzymaliśmy.** Rdzeń routingu i wyceny został przeniesiony z Pythona do TypeScriptu (`core/`), a wersja beta aplikacji (`web/`, PWA w sześciu językach) wyszukuje połączenia na żywo przez publiczne API [Transitous](https://transitous.org/) i wycenia je z `core/` na podstawie tabel w `data/`. Beta jest dostępna pod adresem <https://techniksawery.github.io/multimodal-journey-fare-planner/>. Implementacja w Pythonie zostaje jako wzorzec i wyrocznia testowa. Ostatnio doszło: porównanie tej samej podróży przez inne węzły przesiadkowe (na żądanie), odcinki piesze w szczegółach trasy, ulga 37% PKP dla posiadaczy Karty Polaka, ostrzeżenia tam, gdzie cena zakłada ulgę z wieku, orientacyjny panel lotów (Warszawa–Düsseldorf/Dortmund; tylko trasa i czas, bez cen) oraz domknięcie miast Berlin i Kraków (taryfy, atrakcje, karty miejskie). Jeszcze otwarte: wersja na Androida to niepodpisana powłoka Capacitor (bez wydania w sklepie), działanie na żywo z Transitous w przeglądarce i Capacitorze jest sprawdzane ręcznie, loty w aplikacji webowej nie mają żadnych cen, a znane luki cenowe opisuje [`core/PRICING_GAPS.pl.md`](core/PRICING_GAPS.pl.md).
+**Gdzie się zatrzymaliśmy.** Rdzeń routingu i wyceny został przeniesiony z Pythona do TypeScriptu (`core/`), a wersja beta aplikacji (`web/`, PWA w sześciu językach) wyszukuje połączenia na żywo przez publiczne API [Transitous](https://transitous.org/) i wycenia je z `core/` na podstawie tabel w `data/`. Beta jest dostępna pod adresem <https://techniksawery.github.io/multimodal-journey-fare-planner/>. Implementacja w Pythonie zostaje jako wzorzec i wyrocznia testowa. Ostatnio doszło: porównanie tej samej podróży przez inne węzły przesiadkowe (na żądanie), odcinki piesze w szczegółach trasy, ulga 37% PKP dla posiadaczy Karty Polaka, ostrzeżenia tam, gdzie cena zakłada ulgę z wieku, orientacyjny panel lotów (Warszawa–Düsseldorf/Dortmund; tylko trasa i czas, bez cen) oraz domknięcie miast Berlin, Kraków i Warszawa (taryfy, atrakcje, karty miejskie). Jeszcze otwarte: wersja na Androida to niepodpisana powłoka Capacitor (bez wydania w sklepie), działanie na żywo z Transitous w przeglądarce i Capacitorze jest sprawdzane ręcznie, loty w aplikacji webowej nie mają żadnych cen, a znane luki cenowe opisuje [`core/PRICING_GAPS.pl.md`](core/PRICING_GAPS.pl.md).
 
 **Daty danych.**
 
@@ -140,8 +140,8 @@ _Ostatnia aktualizacja README: 2026-12-18._
 | Deutschlandticket, Trilex, VBB (taryfa dojazdowa PL, miasta Brandenburgii), VVO | 2026-11-20 |
 | PKP Intercity, pasma regionalne VBB, promocja KD Dresden | 2026-11-21 |
 | ZTM Lublin | 2026-11-03 (price_verified: true) |
-| BVG (taryfa od 1.01.2027) | 2026-12-18 |
-| MPK Kraków, ZTM Warszawa, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 do 2026-10-15 |
+| BVG (taryfa od 1.01.2027), ZTM Warszawa | 2026-12-18 |
+| MPK Kraków, ZTM Poznań, Koleje Małopolskie, Koleje Mazowieckie, ŁKA, VRR | 2026-10-12 do 2026-10-15 |
 | HVV, MVV, VRS, MPK Wrocław | 2026-10-07 do 2026-10-11 |
 | DB Flexpreis, BahnCard, FlixBus, PKP SPI PL–DE, PolRegio, SKM Trójmiasto, ZVON i inne | brak zapisanej daty weryfikacji: traktować jako szacunki (dla Flexpreis sprawdzono tylko pasma 150–300 km, 4.12 i 18.12, na kilku próbkach; krótsze pasma nie mają publicznego źródła) |
 
