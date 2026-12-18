@@ -3,33 +3,86 @@
   "trasy": [
     {
       "id": "waw-dus",
-      "a": { "iata": "WAW", "miasto": "Warszawa", "stacja": { "name": "Warszawa Lotnisko Chopina", "lat": 52.1657, "lon": 20.9671 } },
-      "b": { "iata": "DUS", "miasto": "Düsseldorf", "stacja": { "name": "Düsseldorf Hbf", "lat": 51.22, "lon": 6.7944 } },
-      "czas_lotu_min": 105,
+      "a": {
+        "iata": "WAW",
+        "miasto": "Warszawa",
+        "stacja": {
+          "name": "Warszawa Lotnisko Chopina",
+          "lat": 52.1657,
+          "lon": 20.9671
+        }
+      },
+      "b": {
+        "iata": "DUS",
+        "miasto": "Düsseldorf",
+        "stacja": {
+          "name": "Düsseldorf Hbf",
+          "lat": 51.22,
+          "lon": 6.7944
+        }
+      },
+      "czas_lotu_min": 110,
       "przewoznicy": [
-        { "iata": "LO", "nazwa": "LOT Polish Airlines", "url": "https://www.lot.com/" },
-        { "iata": "EW", "nazwa": "Eurowings", "url": "https://www.eurowings.com/" }
+        {
+          "iata": "LO",
+          "nazwa": "LOT Polish Airlines",
+          "url": "https://www.lot.com/"
+        },
+        {
+          "iata": "EW",
+          "nazwa": "Eurowings",
+          "url": "https://www.eurowings.com/"
+        }
       ],
-      "zrodlo": "https://www.flightconnections.com/flights-from-waw-to-dus",
+      "zrodlo": "https://www.lot.com/de/de/flights/flights-to-europe/flights-to-poland/flights-to-warsaw/flights-from-dusseldorf-to-warsaw",
       "data_weryfikacji": "2026-12-18",
-      "uwaga_zrodla": "Źródło (agregator) podaje 2 przewoźników, ok. 1 h 45 min, ok. 16 rejsów tygodniowo (stan z grudnia 2026). Wcześniejsza weryfikacja LOT + Eurowings: 2026-10-03."
+      "uwaga_zrodla": "Źródło pierwotne dla LOT: strona LOT Düsseldorf-Warschau (bezpośrednie, ok. 1 h 50 min, codziennie, w dni robocze 3 rejsy; sprawdzono 2026-12-18). Eurowings: potwierdzony tylko przez agregator flightconnections (stan z grudnia 2026) i wcześniejszą weryfikację z 2026-10-03; strona Eurowings była niedostępna dla naszego narzędzia."
     },
     {
       "id": "waw-dtm",
-      "a": { "iata": "WAW", "miasto": "Warszawa", "stacja": { "name": "Warszawa Lotnisko Chopina", "lat": 52.1657, "lon": 20.9671 } },
-      "b": { "iata": "DTM", "miasto": "Dortmund", "stacja": { "name": "Dortmund Hbf", "lat": 51.5172, "lon": 7.4595 } },
+      "a": {
+        "iata": "WAW",
+        "miasto": "Warszawa",
+        "stacja": {
+          "name": "Warszawa Lotnisko Chopina",
+          "lat": 52.1657,
+          "lon": 20.9671
+        }
+      },
+      "b": {
+        "iata": "DTM",
+        "miasto": "Dortmund",
+        "stacja": {
+          "name": "Dortmund Hbf",
+          "lat": 51.5172,
+          "lon": 7.4595
+        }
+      },
       "czas_lotu_min": 110,
       "przewoznicy": [
-        { "iata": "W6", "nazwa": "Wizz Air", "url": "https://www.wizzair.com/" }
+        {
+          "iata": "W6",
+          "nazwa": "Wizz Air",
+          "url": "https://www.wizzair.com/"
+        }
       ],
       "zrodlo": "https://www.flightconnections.com/flights-from-waw-to-dtm",
       "data_weryfikacji": "2026-12-18",
-      "uwaga_zrodla": "Źródło (agregator) podaje jednego przewoźnika (Wizz Air), ok. 1 h 50 min, ok. 5 rejsów tygodniowo (stan z listopada 2026); inny agregator podaje 1 h 55 min."
+      "uwaga_zrodla": "Wizz Air: agregator flightconnections (jeden przewoźnik, ok. 1 h 50 min, ok. 5 rejsów tygodniowo, stan z listopada 2026) oraz doniesienie prasowe aerotelegraph o starcie trasy Dortmund-Warszawa 10.06.2025, 5 razy w tygodniu. Strony Wizz Air i lotniska Dortmund były niedostępne dla naszego narzędzia, więc to nie jest źródło pierwotne; sprawdź u przewoźnika."
     }
   ],
   "odrzucone": [
-    { "id": "krk-dtm", "powod": "Agregator (2026-12-18) nie pokazuje już lotów bezpośrednich KRK-DTM (tylko z przesiadką); wcześniejsza weryfikacja z 2026-10-03 jest nieaktualna. Nie pokazujemy." },
-    { "id": "waw-cgn", "powod": "Brak lotów bezpośrednich (sprawdzone 2026-10-03)." },
-    { "id": "luz-dtm", "powod": "Brak lotów bezpośrednich z Lublina do Niemiec." }
+    {
+      "id": "krk-dtm",
+      "powod": "Agregator (2026-12-18) nie pokazuje już lotów bezpośrednich KRK-DTM (tylko z przesiadką); wcześniejsza weryfikacja z 2026-10-03 jest nieaktualna. Nie pokazujemy."
+    },
+    {
+      "id": "waw-cgn",
+      "powod": "Brak lotów bezpośrednich (sprawdzone 2026-10-03)."
+    },
+    {
+      "id": "luz-dtm",
+      "powod": "Brak lotów bezpośrednich z Lublina do Niemiec."
+    }
   ]
 }
