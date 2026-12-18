@@ -298,6 +298,7 @@ legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; padding: 0;
 
 .check { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
 .check input { width: 1.25rem; height: 1.25rem; }
+.tag-via { background: var(--accent-bg, #e6eefc); color: var(--accent-fg, #1d3a73); }
 .tag-other { background: var(--warn-bg, #fff3cd); color: var(--warn-fg, #5c4400); }
 .extras { margin-top: 0.75rem; } .extras > summary { cursor: pointer; font-weight: 600; } .extras label { display: block; margin-top: 0.5rem; } .extras .check { display: flex; }
 .day-offset { font-size: 0.7em; font-weight: 700; color: var(--warn, var(--muted)); }

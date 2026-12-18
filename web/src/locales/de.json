@@ -173,5 +173,21 @@
   "cat_rozrywka": "Unterhaltung und Aussichtspunkte",
   "cat_gastronomia": "Essen",
   "cat_natura": "Natur und Parks",
-  "bcTip": "Tipp: {name} ({card}/Jahr) kann sich lohnen. Das DB-Ticket auf dieser Strecke: ca. {with} statt {without} (Schätzung, Flexpreis-Obergrenze). Bei {n} Reisen im Jahr sparst du etwa {saving} pro Jahr nach Abzug des Kartenpreises."
+  "bcTip": "Tipp: {name} ({card}/Jahr) kann sich lohnen. Das DB-Ticket auf dieser Strecke: ca. {with} statt {without} (Schätzung, Flexpreis-Obergrenze). Bei {n} Reisen im Jahr sparst du etwa {saving} pro Jahr nach Abzug des Kartenpreises.",
+  "hubTitle": "Über andere Knoten vergleichen",
+  "hubHint": "Ich prüfe dieselbe Reise mit Umstieg in: {hubs}. Das sind bis zu {n} zusätzliche Anfragen an den Routing-Dienst (sie zählen zum Tageslimit). Die Ergebnisse kommen in die Liste.",
+  "hubRun": "Vergleichen",
+  "hubRunning": "Knoten werden geprüft…",
+  "hubNoBudget": "Zu wenige Anfragen im Tageslimit übrig, um weitere Knoten zu prüfen.",
+  "hubVia": "über {hub}",
+  "hubNone": "Über {hubs} gibt es keine eigene Verbindung am selben Tag (oder sie wiederholt ein direktes Ergebnis).",
+  "hubCompareTitle": "Knoten im Vergleich zur direkten Strecke",
+  "hubNoPrice": "kein vollständiger Preis zum Vergleichen",
+  "hubSame": "gleich",
+  "hubCheaper": "{d} günstiger",
+  "hubDearer": "{d} teurer",
+  "hubLonger": "{d} länger",
+  "hubShorter": "{d} kürzer",
+  "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
+  "hubNote": "Verglichen werden nur Varianten mit vollständigem Preis. Die Abschnitte werden als einzelne Tickets gekauft; die Preise sind Schätzungen, wie an den Abschnitten gekennzeichnet."
 }

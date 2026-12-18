@@ -66,7 +66,7 @@ const STRING_KEYS = [
   'errTime', 'errPast', 'queryUsed', 'tryTomorrow', 'priceNote', 'noPrice', 'reason_crossBorder',
   'reason_premiumTrain', 'reason_unknownCategory', 'reason_flixbus', 'reason_local',
   'reason_otherCarrier', 'reason_calcError', 'reason_coreFallback', 'reason_noCoords',
-  'reason_noVerifiedDate', 'reason_dbModel', 'appError', 'reload', 'pageTitle', 'pageDescription',
+  'reason_noVerifiedDate', 'reason_dbModel', 'hubTitle', 'hubRun', 'hubRunning', 'hubNoBudget', 'hubCompareTitle', 'hubNoPrice', 'hubSame', 'hubNote', 'appError', 'reload', 'pageTitle', 'pageDescription',
 ] as const;
 
 type StringKey = (typeof STRING_KEYS)[number];
@@ -103,6 +103,9 @@ function build(lang: Lang): Dict {
     otherDayLabel: (date, offset) => fill(offset > 0 ? r.otherDayLater : r.otherDayEarlier, { date, n: Math.abs(offset) }),
   };
 }
+
+/** Fills a locale string that has {placeholders} (keys not in the typed dictionary). */
+export const tf = (lang: Lang, key: string, p: Params): string => fill(RAW[lang][key] ?? RAW.en[key] ?? key, p);
 
 export const dict = Object.fromEntries(LANGS.map((l) => [l, build(l)])) as Record<Lang, Dict>;
 

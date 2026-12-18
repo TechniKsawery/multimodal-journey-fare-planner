@@ -177,5 +177,21 @@
   "cat_rozrywka": "Rozrywka i punkty widokowe",
   "cat_gastronomia": "Gastronomia",
   "cat_natura": "Natura i parki",
-  "bcTip": "Wskazówka: karta {name} ({card}/rok) może się opłacać. Bilet DB na przykładowej trasie z wyników: ok. {with} zamiast {without} (szacunek, górna granica Flexpreis). Przy {n} podróżach/rok oszczędzisz ok. {saving}/rok po odjęciu ceny karty."
+  "bcTip": "Wskazówka: karta {name} ({card}/rok) może się opłacać. Bilet DB na przykładowej trasie z wyników: ok. {with} zamiast {without} (szacunek, górna granica Flexpreis). Przy {n} podróżach/rok oszczędzisz ok. {saving}/rok po odjęciu ceny karty.",
+  "hubTitle": "Porównaj przez inne węzły",
+  "hubHint": "Sprawdzę tę samą podróż z przesiadką w: {hubs}. To do {n} dodatkowych zapytań do usługi tras (liczą się do dziennego limitu). Wyniki dołączą do listy.",
+  "hubRun": "Porównaj",
+  "hubRunning": "Sprawdzam węzły…",
+  "hubNoBudget": "Za mało zapytań w dziennym limicie, żeby sprawdzić kolejne węzły.",
+  "hubVia": "przez {hub}",
+  "hubNone": "Przez {hubs} nie ma osobnego połączenia tego samego dnia (albo powtarza ono wynik bezpośredni).",
+  "hubCompareTitle": "Węzły w porównaniu z trasą bezpośrednią",
+  "hubNoPrice": "brak pełnej ceny do porównania",
+  "hubSame": "tyle samo",
+  "hubCheaper": "{d} taniej",
+  "hubDearer": "{d} drożej",
+  "hubLonger": "{d} dłużej",
+  "hubShorter": "{d} krócej",
+  "hubRow": "{hub}: {price} ({pd}), {time} ({td})",
+  "hubNote": "Porównanie liczy tylko warianty z pełną ceną. Bilety na odcinki kupuje się osobno; cena to szacunek zgodny z oznaczeniami przy odcinkach."
 }

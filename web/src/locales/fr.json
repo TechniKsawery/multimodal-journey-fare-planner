@@ -173,5 +173,21 @@
   "cat_rozrywka": "Loisirs et points de vue",
   "cat_gastronomia": "Gastronomie",
   "cat_natura": "Nature et parcs",
-  "bcTip": "Astuce : la {name} ({card}/an) peut être rentable. Le billet DB sur ce trajet : environ {with} au lieu de {without} (estimation, plafond Flexpreis). Avec {n} voyages par an, vous économiseriez environ {saving} par an, prix de la carte déduit."
+  "bcTip": "Astuce : la {name} ({card}/an) peut être rentable. Le billet DB sur ce trajet : environ {with} au lieu de {without} (estimation, plafond Flexpreis). Avec {n} voyages par an, vous économiseriez environ {saving} par an, prix de la carte déduit.",
+  "hubTitle": "Comparer via d'autres nœuds",
+  "hubHint": "Je vérifierai le même trajet avec correspondance à : {hubs}. Cela fait jusqu'à {n} requêtes de plus au service d'itinéraires (elles comptent dans la limite quotidienne). Les résultats s'ajoutent à la liste.",
+  "hubRun": "Comparer",
+  "hubRunning": "Vérification des nœuds…",
+  "hubNoBudget": "Pas assez de requêtes restantes dans la limite quotidienne pour vérifier d'autres nœuds.",
+  "hubVia": "via {hub}",
+  "hubNone": "Via {hubs}, il n'y a pas de liaison distincte le même jour (ou elle répète un résultat direct).",
+  "hubCompareTitle": "Nœuds comparés au trajet direct",
+  "hubNoPrice": "pas de prix complet à comparer",
+  "hubSame": "identique",
+  "hubCheaper": "{d} moins cher",
+  "hubDearer": "{d} plus cher",
+  "hubLonger": "{d} plus long",
+  "hubShorter": "{d} plus court",
+  "hubRow": "{hub} : {price} ({pd}), {time} ({td})",
+  "hubNote": "La comparaison n'utilise que les variantes avec un prix complet. Les tronçons s'achètent comme billets séparés ; les prix sont des estimations, comme indiqué sur chaque tronçon."
 }
