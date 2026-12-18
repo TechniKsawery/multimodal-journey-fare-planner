@@ -128,7 +128,7 @@ Weryfikacja end-to-end na czystej maszynie została wykonana 2026-11-12 na Windo
 
 _Ostatnia aktualizacja README: 2026-12-04._
 
-**Gdzie się zatrzymaliśmy.** Rdzeń routingu i wyceny został przeniesiony z Pythona do TypeScriptu (`core/`), a wersja beta aplikacji (`web/`, PWA w sześciu językach) wyszukuje połączenia na żywo przez publiczne API [Transitous](https://transitous.org/) i wycenia je z `core/` na podstawie tabel w `data/`. Beta jest dostępna pod adresem <https://techniksawery.github.io/multimodal-journey-fare-planner/>. Implementacja w Pythonie zostaje jako wzorzec i wyrocznia testowa. Jeszcze otwarte: wersja na Androida to niepodpisana powłoka Capacitor (bez wydania w sklepie), działanie na żywo z Transitous w przeglądarce i Capacitorze jest sprawdzane ręcznie, loty nie mają cen na żywo, a znane luki cenowe opisuje [`core/PRICING_GAPS.md`](core/PRICING_GAPS.md).
+**Gdzie się zatrzymaliśmy.** Rdzeń routingu i wyceny został przeniesiony z Pythona do TypeScriptu (`core/`), a wersja beta aplikacji (`web/`, PWA w sześciu językach) wyszukuje połączenia na żywo przez publiczne API [Transitous](https://transitous.org/) i wycenia je z `core/` na podstawie tabel w `data/`. Beta jest dostępna pod adresem <https://techniksawery.github.io/multimodal-journey-fare-planner/>. Implementacja w Pythonie zostaje jako wzorzec i wyrocznia testowa. Jeszcze otwarte: wersja na Androida to niepodpisana powłoka Capacitor (bez wydania w sklepie), działanie na żywo z Transitous w przeglądarce i Capacitorze jest sprawdzane ręcznie, loty nie mają cen na żywo, a znane luki cenowe opisuje [`core/PRICING_GAPS.pl.md`](core/PRICING_GAPS.pl.md).
 
 **Daty danych.**
 
