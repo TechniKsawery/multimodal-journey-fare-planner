@@ -9,7 +9,7 @@
     "open": "cap open android"
   },
   "dependencies": {
-    "@capacitor/android": "8.6.3",
+    "@capacitor/android": "9.1.0",
     "@capacitor/core": "8.6.0"
   },
   "devDependencies": {
