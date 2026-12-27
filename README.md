@@ -2,6 +2,8 @@
 
 🇺🇸 English · 🇵🇱 [Wersja polska → README.pl.md](README.pl.md)
 
+> ▶️ **[Open the live demo](https://techniksawery.github.io/multimodal-journey-fare-planner/)** (beta web app, runs in the browser)
+
 **A portfolio project for searching multimodal journeys between Poland and Germany and estimating their real-world cost.**
 
 The application combines public timetable data, walking routes, rail and local-transit fares, passenger profiles, discounts, city cards, attractions, buses and optional flights. Instead of returning only a route, it explains the estimated total and the assumptions behind it.

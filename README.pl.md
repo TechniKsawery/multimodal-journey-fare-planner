@@ -2,6 +2,8 @@
 
 🇵🇱 Polska wersja · 🇺🇸 [English version → README.md](README.md)
 
+> ▶️ **[Otwórz demo na żywo](https://techniksawery.github.io/multimodal-journey-fare-planner/)** (beta aplikacji webowej, działa w przeglądarce)
+
 **Projekt portfolio do wyszukiwania multimodalnych podróży między Polską a Niemcami i szacowania ich rzeczywistego kosztu.**
 
 Aplikacja łączy publiczne dane rozkładowe, trasy piesze, taryfy kolejowe i miejskie, profile pasażerów, ulgi, karty miejskie, atrakcje, autobusy oraz opcjonalne loty. Zamiast zwracać wyłącznie trasę, pokazuje szacowany koszt i założenia użyte do jego obliczenia.
