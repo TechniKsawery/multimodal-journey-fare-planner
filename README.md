@@ -1,8 +1,10 @@
 # Multimodal Fare Planner
 
-🇺🇸 English · 🇵🇱 [Wersja polska → README.pl.md](README.pl.md)
+🇬🇧 English · 🇵🇱 [Polski](README.pl.md) · 🇩🇪 [Deutsch](README.de.md)
 
 > ▶️ **[Open the live demo](https://techniksawery.github.io/multimodal-journey-fare-planner/)** (beta web app, runs in the browser)
+
+![Search results for Warsaw to Berlin](docs/demo.png)
 
 **A portfolio project for searching multimodal journeys between Poland and Germany and estimating their real-world cost.**
 
